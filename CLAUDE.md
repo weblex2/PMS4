@@ -10,6 +10,7 @@ Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 - Arbeit läuft über GSD: `/gsd-plan-phase`, `/gsd-execute-phase` (Stand: `.planning/STATE.md`, Phase: `.planning/ROADMAP.md`, Phasen-Kontext: `.planning/phases/01-fundament/01-CONTEXT.md`).
 - Aufgabenblätter liegen unter `.planning/phases/01-fundament/tasks/` (`Txx.md`, Vorlage `.planning/MICROTASK-TEMPLATE.md`): ≤ ~80 Zeilen Code, Pest-Test im Blatt.
 - Fertig = `php artisan test` grün. Ein Commit pro Task, Commit-Messages für Task-Arbeit beginnen weiterhin mit `Txx:`.
+- Aufgaben so schneiden, dass ein Teil vom lokalen Modell Gwen (Qwen3.5-9B, PS4) erledigt werden kann: Regeln in `.planning/GWEN-TASK-RULES.md`, jedes Blatt trägt `Ausführung: gwen|claude`.
 - Bei rotem Test oder unklarem Blatt: anhalten, nicht raten. Architekturfragen → Alex fragen.
 - `.env` nie committen. `APP_DEBUG` erst beim öffentlichen Freischalten auf `false`.
 
