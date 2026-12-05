@@ -1,47 +1,34 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# PMS – Property Management System (Hotels & Hostels mit Gruppen)
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+Laravel 13.45 · PHP 8.4 · MariaDB 10.11 · Pest · Filament 5 + Livewire 4 (ab T10) · nginx.
+Läuft in CT 105 „PMS“ (Debian 12, arm64) auf dem Pimox-Host 192.168.178.76. Webroot `/var/www/pms/public`.
+Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 
-## Prerequisites
+**Vollständige Übergabe (Stand, Entscheidungen, offene Punkte): `.planning/HANDOFF.md` – zuerst lesen.**
 
-Verify that PHP and Composer are available:
+## Arbeitsweise
+- Micro-Tasks nach Aufgabenblatt `.planning/phase-1/Txx.md` (Vorlage `.planning/MICROTASK-TEMPLATE.md`): ≤ ~80 Zeilen Code, Pest-Test im Blatt.
+- Fertig = `php artisan test` grün. Ein Commit pro Task, Message beginnt mit `Txx:`.
+- Bei rotem Test oder unklarem Blatt: anhalten, nicht raten. Architekturfragen → Alex fragen.
+- `.env` nie committen. `APP_DEBUG` erst beim öffentlichen Freischalten auf `false`.
 
-```sh
-php -v
-composer -V
-```
+## Mehrhaus-Architektur (entschieden, eigene Lösung, KEIN stancl/tenancy)
+- Zentrale DB `pms`: users, Rollen (spatie/laravel-permission), houses, house_user.
+- Je Haus eigene DB `pms_house_<id>` (Präfix aus `PMS_HOUSE_DB_PREFIX`), Verbindung `house` in `config/database.php`.
+- Fachdaten (units, Preise, Reservierungen, Gäste, Rechnungen, Audit-Log) liegen in der Haus-DB, Migrationen in `database/migrations/house`.
+- Hotel- und Hostel-Zimmer/Betten einheitlich als `units`.
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+## Tests – harte Regeln
+- Nur gegen `pms_test` (MariaDB, nie SQLite, nie `pms`). Haus-Test-DBs: Präfix `pms_test_house_` (in `phpunit.xml`).
+- Cleanup-Helper in `tests/Pest.php` löscht nach jedem Test alle `pms_test_house_*`; bricht ab, wenn Präfix nicht mit `pms_test_` beginnt.
+- Keine parallelen Tests. `CREATE DATABASE` beendet die RefreshDatabase-Transaktion → Aufräumen nur über den Helper.
+- Produktions-Code löscht nie Datenbanken.
 
-macOS:
+## Fachliche Leitplanken
+- GoBD: Rechnungen unveränderlich, Korrektur nur per Stornorechnung. Audit-Log 10 Jahre.
+- Rollen: Admin, Rezeption, Housekeeping, Buchhaltung. 2FA optional, Standard aus.
+- MVP enthält Meldeschein und City-Tax. Roadmap Phase 1–8: `.planning/ROADMAP.md`.
 
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
-
-Windows PowerShell:
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+## Zugriff
+- Vom Pi: `ssh pi@192.168.178.76` → `sudo pct exec 105 -- bash -c "cd /var/www/pms && …"`.
+- CT 107 (mysql-server) auf dem Host nicht anfassen.

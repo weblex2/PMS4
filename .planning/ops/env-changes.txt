@@ -1,0 +1,3 @@
+# CT 105 /var/www/pms/.env
+APP_URL=https://pms.noppenberger.org
+# bootstrap/app.php: ->withMiddleware(fn($m) => $m->trustProxies(at: ['192.168.178.11']))
