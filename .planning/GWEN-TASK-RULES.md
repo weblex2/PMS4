@@ -27,7 +27,7 @@ Jedes Aufgabenblatt (Vorlage `.planning/MICROTASK-TEMPLATE.md`) bekommt oben die
 1. Claude (Planner/Coder) schreibt Blatt + roten Test, committet beides (`Txx: test …`).
 2. Gwen setzt um – nacheinander, nie parallel (PS4 = 1 Request).
 3. Claude prüft: Test grün, ganze Suite grün, Diff nur in erlaubten Dateien, Code-Review. Dann Commit `Txx: …`.
-4. Nach **2 roten Versuchen** oder Diff außerhalb erlaubter Dateien → Blatt geht zurück an Claude (Blatt ggf. weiter zerlegen).
+4. `gwen-task` macht intern bis zu **3 Versuche** und spielt Gwen nach jedem roten Test die Testausgabe zurück (Test 05.12.: typischer Fehler im 1. Versuch, im 2. grün). Endet es mit `GWEN-RESULT: RED` oder Diff außerhalb erlaubter Dateien → Blatt geht zurück an Claude (ggf. weiter zerlegen); kein zweiter gwen-task-Lauf.
 
 ## Zerlegungshilfe
 Lieber 3 Blätter mit je 1 Methode als 1 Blatt mit Klasse. Typische Gwen-Happen:
