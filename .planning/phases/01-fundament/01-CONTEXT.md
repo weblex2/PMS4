@@ -162,3 +162,7 @@ Die Aufteilung in GSD-Plans (Reihenfolge, Gruppierung der Micro-Tasks) liegt bei
 - **D-R3 Zentrales Audit-Log zusätzlich:** Tabelle `audits` auch in der zentralen DB `pms` für User-, Rollen-, Haus- und Hauszuordnungs-Änderungen; gleiche Technik (Trait `Auditable`) wie in den Haus-DBs.
 - **D-R4 (aus Research, PM):** Keine Filament-Tenancy. Hauswahl über Session `house_id` + Middleware `SetCurrentHouse` (persistent auth middleware); User ohne Haus werden durchgelassen.
 - **D-R5 (aus Research, PM):** DDL (`CREATE DATABASE`) über eigene Verbindung (`DB::connectUsing('house_admin', …)`), nie über die Default-Verbindung.
+- **D-R6 Branding:** Name „PMS“ als Text + Heroicon Gebäude, kein Logo-File. Akzent `#115E59` (dunkles Petrol). Nur Light Mode.
+- **D-R7 Passwort:** mindestens 8 Zeichen, keine Komplexitätsregeln. Kein „Passwort vergessen“/Mail-Reset in Phase 1; Admin setzt Passwörter.
+- **D-R8 Admins sehen alle Häuser:** Rolle Admin sieht im Hausumschalter alle aktiven Häuser und darf in jedes wechseln, auch ohne `house_user`-Zuordnung (Middleware `SetCurrentHouse` prüft für Admin nur Existenz/aktiv). Alle anderen Rollen: nur zugeordnete Häuser (D-04 gilt für Nicht-Admins).
+- **D-R9 Länderliste Hausformular:** DE, AT, CH, IT, FR, NL, ES, CZ, PL (fest).
