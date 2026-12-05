@@ -147,7 +147,7 @@ Die Aufteilung in GSD-Plans (Reihenfolge, Gruppierung der Micro-Tasks) liegt bei
 
 - Inventar, Preise, Reservierungen — Phase 2 ff.
 - Hausübergreifende Ansicht in einer gemeinsamen Oberfläche — später (v2).
-- Englische Oberfläche — später.
+- ~~Englische Oberfläche — später.~~ → superseded by D-R10 (DE + EN bereits in Phase 1).
 
 </deferred>
 

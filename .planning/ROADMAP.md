@@ -43,9 +43,29 @@ Jede Phase ab Phase 3 hat ein Success Criterion: **Die Funktionen dieser Phase s
   6. `php artisan test` ist grün; Tests laufen nur gegen `pms_test` und `pms_test_house_*`
   7. Fachlogik liegt in Action-/Service-Klassen (`app/Actions/…`); Filament-Resources und Livewire enthalten keine Fachlogik und rufen nur diese Actions auf (Basis für API/MCP, D-R14)
   8. Ein Benutzer kann im Profil Deutsch oder Englisch wählen; die Oberfläche (inkl. Filament-Texte) wechselt ohne hart codierte Texte; Standard ist Deutsch
-**Plans**: TBD
+**Plans**: 20 plans (11 waves; Gwen-Pläne nie parallel)
 
 Plans:
+- [ ] 01-01-PLAN.md — Wave 0 Test-Sicherheit (Cleanup, Guard, auto_provision) + HouseDatabase create/connect (T00, T04, T05)
+- [ ] 01-02-PLAN.md — house_user-Pivot + Relationen User↔House (T03a–c, Gwen)
+- [ ] 01-03-PLAN.md — audits-Migrationen Haus-DB + zentral (T15a, T15b, Gwen)
+- [ ] 01-04-PLAN.md — Filament-Panel /admin, deutscher Login, is_active/locale, Theme (T10, T10b)
+- [ ] 01-05-PLAN.md — house:migrate + ProvisionHouseDatabase + HouseObserver (T06, T07)
+- [ ] 01-06-PLAN.md — UserFactory-States, lang/{de,en}/pms.php + Parity, Role::label() (T10a, T10d, T09a, Gwen)
+- [ ] 01-07-PLAN.md — Sprache pro Benutzer (SetLocale, Profil), Titel (T10e, T10f)
+- [ ] 01-08-PLAN.md — Audit-Modell + Trait Auditable, House/User zentral auditiert (T15, T15c)
+- [ ] 01-09-PLAN.md — SetCurrentHouse + AccessibleHouses, Hauswechsel POST (T08, T11)
+- [ ] 01-10-PLAN.md — Übersetzungen dashboard/switcher/errors + validation.php (T11a, T10g, T10i, Gwen)
+- [ ] 01-11-PLAN.md — Hausumschalter-UI, Dashboard, Fehlerseiten (T11b, T11c, T10h)
+- [ ] 01-12-PLAN.md — audit:prune + Scheduler (T16, T16a, Gwen)
+- [ ] 01-13-PLAN.md — Haus-Actions + Häuser-Übersetzungen (T12, T12a, T12b)
+- [ ] 01-14-PLAN.md — Optionale 2FA (T14)
+- [ ] 01-15-PLAN.md — Häuser-Resource + Tabelle (T12c, T12d)
+- [ ] 01-16-PLAN.md — Benutzer-Actions + Benutzer-Übersetzungen (T13, T13a, T13b)
+- [ ] 01-17-PLAN.md — Benutzer-Resource + Tabelle (T13c, T13d, T13e)
+- [ ] 01-18-PLAN.md — Abnahmetest, Deployment, visuelle Abnahme (T99, Checkpoint)
+- [ ] 01-19-PLAN.md — Filament-Overrides Login/Benutzermenü/Passwort + UI-SPEC-Keys (T10c, Wave 3)
+- [ ] 01-20-PLAN.md — 2FA-Texte de/en (T14b, Wave 8)
 
 *Hinweis Rechte:* Phase 1 kennt nur die vier festen Rollen mit grob codierten Zugriffsregeln (Policies je Rolle). Die feingranulare Rechte-Matrix folgt in Phase 11 (AUTH-05/06), weil erst dann alle Ressourcen und damit alle Permissions existieren; jede Phase benennt ihre Permissions ab Phase 3 nach dem Schema `<ressource>.<aktion>` vor.
 

@@ -371,14 +371,20 @@ Exakte 5.x-Klassen/Namespaces (`Filament\Schemas\Schema`, `Filament\Forms\Compon
 | A6 | Filament deutsche Übersetzung vollständig | Pattern 4 | Fehlende Strings -> `lang/vendor` ergänzen |
 | A7 | Updated-Event: `getOriginal()`/`getChanges()` liefern Alt/Neu | Pattern 8 | Audit-Diff falsch; Test fängt ab |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Filament-Tenancy vs. eigener Umschalter** - Empfehlung: Eigenlösung (siehe oben). Weicht nicht von locked ab; Alex nur informieren.
-2. **House-Observer in Tests** - Auto-Provisioning per Config-Flag abschaltbar (`pms.auto_provision`)? Empfehlung: ja, Default `true` in Prod, `false` in `phpunit.xml`; T07-Test schaltet an. Das ist eine Architekturentscheidung für T07 (Alex/Claude).
-3. **Theme-Build ohne Node** - Phase 1 nur Default-Theme + Farben; Designer-Theme später (Node auf Pi-Host bauen oder im CT installieren). Entscheidung Alex.
-4. **Audit-Reichweite** - zentrale Modelle (House, User) werden nicht in der Haus-DB auditiert; DB-Trigger-Unveränderlichkeit nicht in Phase 1. Fachlich ungeprüft (GoBD). Alex bestätigen.
-5. **Cron `schedule:run` im CT 105** - vorhanden? Per `ssh ... crontab -l` im Plan prüfen (nicht verifiziert).
-6. **User ohne Haus** (z. B. neuer Admin) - Verhalten Panel: Häuser/User-Resource erreichbar, Haus-Resources ausgeblendet. Muss im T08-Blatt festgelegt werden.
+   RESOLVED: D-R4 – eigener Umschalter (Session `house_id` + persistente Middleware `SetCurrentHouse`), kein `->tenant()`. Umgesetzt in Plan 01-09 / 01-11.
+2. **House-Observer in Tests** - Auto-Provisioning per Config-Flag abschaltbar (`pms.auto_provision`)? Empfehlung: ja, Default `true` in Prod, `false` in `phpunit.xml`; T07-Test schaltet an.
+   RESOLVED: D-R1 – `config('pms.auto_provision')`, Prod `true`, `phpunit.xml` `false`. Umgesetzt in Plan 01-01 (Config) und 01-05 (Observer).
+3. **Theme-Build ohne Node** - Phase 1 nur Default-Theme + Farben; Designer-Theme später.
+   RESOLVED: D-R2 – eigenes Vite-Theme bereits in Phase 1; Node 22 ist in CT 105 installiert (v22.23.5 / npm 10.9.9), Build im Container. Umgesetzt in Plan 01-04 (T10b).
+4. **Audit-Reichweite** - zentrale Modelle (House, User) werden nicht in der Haus-DB auditiert; DB-Trigger-Unveränderlichkeit nicht in Phase 1. Fachlich ungeprüft (GoBD).
+   RESOLVED: D-R3 – House/User werden in der zentralen DB `pms` auditiert (gleiche Tabelle `audits`). PM-Entscheidung: Unveränderlichkeit auf Anwendungsebene (append-only, `Audit`-Modell wirft bei update/delete), KEIN DB-Trigger in Phase 1 – Restrisiko akzeptiert, Alex informiert. Umgesetzt in Plan 01-03 / 01-08.
+5. **Cron `schedule:run` im CT 105** - vorhanden? (nicht verifiziert).
+   RESOLVED: Plan 01-12 Task 2 prüft `crontab -l -u www-data` und ergänzt die Zeile bei Bedarf (als www-data); Plan 01-18 prüft erneut.
+6. **User ohne Haus** (z. B. neuer Admin) - Verhalten Panel.
+   RESOLVED: Plan 01-09 (T08) – Benutzer ohne erlaubtes Haus erreichen `/admin` (200, kein 403); Admins sehen alle aktiven Häuser ohne Zuordnung (D-R8); Dashboard/Umschalter zeigen „Kein Haus zugeordnet“ bzw. „Kein Haus vorhanden“ (Plan 01-11).
 
 ## Environment Availability
 
