@@ -4,6 +4,7 @@
 **Core Value:** Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unveränderlich.
 
 Quelle: `.planning/REQUIREMENTS-CATALOG.md` (Einträge mit Priorität MVP) und `.planning/ROADMAP.md`.
+**API/MCP (D-R14):** Das ganze PMS soll per REST-API und MCP steuerbar sein.
 **Fokus:** Jugendherbergen und Hostels (Gruppen/Schulklassen, Verpflegung); Hotels bleiben möglich. Neue Anforderungen von Alex vom 05.12.2026 sind aufgenommen (I18N, AUTH-05/06, MD, ACC, NUM, PRICE-05/06, GUEST, GRP, MEAL, CAL-03).
 **Hinweis:** Alle rechtlichen Angaben (Meldeschein, City-Tax, GoBD, DSGVO, MwSt.) sind **fachlich ungeprüft** (Katalog von KI erstellt) und vor Produktivbetrieb prüfen zu lassen.
 
@@ -14,6 +15,18 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 ### Test-Basis
 
 - [ ] **TEST-01**: Pest läuft gegen eigene MariaDB `pms_test` (nie `pms`, nie SQLite); Haus-Test-DBs mit Präfix `pms_test_house_` werden nach jedem Test über einen abgesicherten Helper gelöscht (Setup bereits committet `5a18f8e`, Helper wird ab T04 genutzt)
+
+### API und MCP
+
+- [ ] **API-01**: Admin erstellt und widerruft API-Tokens je Benutzer (laravel/sanctum); Token-Rechte = Rollen des Benutzers (D-R14)
+- [ ] **API-02**: REST-API unter `/api/v1` mit Token-Auth; Haus-Auswahl per Header `X-House-Id` mit derselben Prüfung wie `SetCurrentHouse` (D-R8)
+- [ ] **API-03**: Einheitliches JSON-Fehlerformat und Versionierung der API
+- [ ] **API-04**: OpenAPI-Dokumentation der API abrufbar
+- [ ] **API-05**: API- und MCP-Zugriffe werden mit Benutzer/Token im Audit-Log protokolliert
+- [ ] **API-06**: Rate-Limit pro Token
+- [ ] **MCP-01**: MCP-Server mit offiziellem `laravel/mcp` (Version bei Einführung prüfen), Auth über dieselben Tokens
+- [ ] **MCP-02**: MCP-Tools für Phase-1-Funktionen (Häuser, Benutzer, Hauswahl); Tools rufen dieselben Actions wie Filament und REST-API
+- [ ] **MCP-03**: Querschnitt ab Phase 3: Jede Phase liefert ihre Funktionen auch als REST-Endpunkt und MCP-Tool mit gleichen Rechten (Abnahme je Phase; Fachlogik in Actions, keine Logik in Filament-Resources)
 
 ### Mehrsprachigkeit
 
@@ -26,7 +39,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [ ] **AUTH-02**: Es gibt die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung (spatie/laravel-permission, Enum `Role`, `RoleSeeder`, `HasRoles` am User) (T09)
 - [ ] **AUTH-03**: Admin kann Benutzer inkl. Rollen und Haus-Zuordnung in Filament verwalten (T13)
 - [ ] **AUTH-04**: Benutzer kann 2FA optional aktivieren; Standard ist aus, auch für Admins (T14)
-- [ ] **AUTH-05**: Admin sieht in einer Rechte-Matrix, welche Rechte (Permissions) jede Rolle hat (read-only; erst nach Phase 8 sinnvoll, da erst dann alle Ressourcen existieren)
+- [ ] **AUTH-05**: Admin sieht in einer Rechte-Matrix, welche Rechte (Permissions) jede Rolle hat (read-only; erst nach Phase 9 sinnvoll, da erst dann alle Ressourcen existieren)
 - [ ] **AUTH-06**: Admin kann feingranulare Rechte („User Level“) je Rolle zuweisen/entziehen (spatie/laravel-permission); Änderungen wirken sofort und werden auditiert. Phase 1 kennt nur die vier festen Rollen (Begründung: Permissions entstehen erst mit den Fachressourcen)
 
 ### Häuser und Mehrhaus-Datenbanken
@@ -70,8 +83,8 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 
 ### Artikelbasierte Buchhaltung
 
-- [ ] **ACC-01**: Alle abrechenbaren Leistungen (Übernachtung, Verpflegung, Extras, City-Tax) sind Artikel mit Preis, Steuersatz und Konto. **Detailklärung mit Alex vor Phase-Planung nötig.** Auswirkung: prägt Preismodell Phase 3
-- [ ] **ACC-02**: Folio- und Rechnungspositionen entstehen aus Artikeln (Steuersatz und Konto je Position). **Detailklärung mit Alex vor Phase-Planung nötig.** Auswirkung: Abrechnung Phase 9
+- [ ] **ACC-01**: Alle abrechenbaren Leistungen (Übernachtung, Verpflegung, Extras, City-Tax) sind Artikel mit Preis, Steuersatz und Konto. **Detailklärung mit Alex vor Phase-Planung nötig.** Auswirkung: prägt Preismodell Phase 4
+- [ ] **ACC-02**: Folio- und Rechnungspositionen entstehen aus Artikeln (Steuersatz und Konto je Position). **Detailklärung mit Alex vor Phase-Planung nötig.** Auswirkung: Abrechnung Phase 10
 
 ### Gäste und Reservierungen
 
@@ -123,7 +136,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [ ] **BILL-03**: Zahlungen erfassen (bar, Karte, Überweisung), Teilzahlungen
 - [ ] **BILL-04**: Anzahlungen erfassen und auf die Rechnung anrechnen
 - [ ] **BILL-05**: Gruppen: Sammelrechnung oder Einzelrechnungen
-- [ ] **NUM-03**: Rechnungsnummern kommen aus einem Nummernkreis (haus- oder firmenweit); vergebene, nicht verwendete Nummern (Lücken) werden protokolliert (GoBD-Umgang fachlich ungeprüft, vor Phase 9 klären)
+- [ ] **NUM-03**: Rechnungsnummern kommen aus einem Nummernkreis (haus- oder firmenweit); vergebene, nicht verwendete Nummern (Lücken) werden protokolliert (GoBD-Umgang fachlich ungeprüft, vor Phase 10 klären)
 
 ### Housekeeping
 
@@ -165,7 +178,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 - **INT-V2-01**: Channel-Manager
 - **INT-V2-02**: Eigene Buchungsmaschine
 - **INT-V2-03**: Zahlungsanbieter (Stripe, Adyen)
-- **INT-V2-04**: REST-API für Drittsysteme
+- **INT-V2-04**: Öffentliche REST-API für Drittsysteme (interne API/MCP: API-*/MCP-* in v1)
 - **LEGAL-V2-01**: TSE / KassenSichV (nur bei elektronischer Barkasse)
 
 ## Out of Scope
@@ -195,79 +208,88 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | HOUSE-06 | Phase 1 | Pending |
 | AUDIT-01 | Phase 1 | Pending |
 | AUDIT-02 | Phase 1 | Pending |
-| INV-01 | Phase 2 | Pending |
-| INV-02 | Phase 2 | Pending |
-| INV-03 | Phase 2 | Pending |
-| INV-04 | Phase 2 | Pending |
-| INV-05 | Phase 2 | Pending |
-| PRICE-01 | Phase 3 | Pending |
-| PRICE-02 | Phase 3 | Pending |
-| PRICE-03 | Phase 3 | Pending |
-| PRICE-04 | Phase 3 | Pending |
-| RES-01 | Phase 4 | Pending |
-| RES-02 | Phase 4 | Pending |
-| RES-03 | Phase 4 | Pending |
-| RES-04 | Phase 4 | Pending |
-| RES-05 | Phase 4 | Pending |
-| RES-06 | Phase 4 | Pending |
-| RES-07 | Phase 4 | Pending |
-| RES-08 | Phase 4 | Pending |
-| CAL-01 | Phase 7 | Pending |
-| CAL-02 | Phase 7 | Pending |
-| FO-01 | Phase 8 | Pending |
-| FO-02 | Phase 8 | Pending |
-| FO-03 | Phase 8 | Pending |
-| FO-04 | Phase 8 | Pending |
-| FO-05 | Phase 8 | Pending |
-| LEGAL-01 | Phase 8 | Pending |
-| BILL-01 | Phase 9 | Pending |
-| BILL-02 | Phase 9 | Pending |
-| BILL-03 | Phase 9 | Pending |
-| BILL-04 | Phase 9 | Pending |
-| BILL-05 | Phase 9 | Pending |
-| HK-01 | Phase 10 | Pending |
-| HK-02 | Phase 10 | Pending |
-| HK-03 | Phase 10 | Pending |
-| REP-01 | Phase 10 | Pending |
-| REP-02 | Phase 10 | Pending |
-| REP-03 | Phase 10 | Pending |
-| DSGVO-01 | Phase 10 | Pending |
-| DSGVO-02 | Phase 10 | Pending |
-| DSGVO-03 | Phase 10 | Pending |
-| LEGAL-02 | Phase 10 | Pending |
+| API-01 | Phase 2 | Pending |
+| API-02 | Phase 2 | Pending |
+| API-03 | Phase 2 | Pending |
+| API-04 | Phase 2 | Pending |
+| API-05 | Phase 2 | Pending |
+| API-06 | Phase 2 | Pending |
+| MCP-01 | Phase 2 | Pending |
+| MCP-02 | Phase 2 | Pending |
+| MCP-03 | Phase 2 | Pending |
+| INV-01 | Phase 3 | Pending |
+| INV-02 | Phase 3 | Pending |
+| INV-03 | Phase 3 | Pending |
+| INV-04 | Phase 3 | Pending |
+| INV-05 | Phase 3 | Pending |
+| PRICE-01 | Phase 4 | Pending |
+| PRICE-02 | Phase 4 | Pending |
+| PRICE-03 | Phase 4 | Pending |
+| PRICE-04 | Phase 4 | Pending |
+| RES-01 | Phase 5 | Pending |
+| RES-02 | Phase 5 | Pending |
+| RES-03 | Phase 5 | Pending |
+| RES-04 | Phase 5 | Pending |
+| RES-05 | Phase 5 | Pending |
+| RES-06 | Phase 5 | Pending |
+| RES-07 | Phase 5 | Pending |
+| RES-08 | Phase 5 | Pending |
+| CAL-01 | Phase 8 | Pending |
+| CAL-02 | Phase 8 | Pending |
+| FO-01 | Phase 9 | Pending |
+| FO-02 | Phase 9 | Pending |
+| FO-03 | Phase 9 | Pending |
+| FO-04 | Phase 9 | Pending |
+| FO-05 | Phase 9 | Pending |
+| LEGAL-01 | Phase 9 | Pending |
+| BILL-01 | Phase 10 | Pending |
+| BILL-02 | Phase 10 | Pending |
+| BILL-03 | Phase 10 | Pending |
+| BILL-04 | Phase 10 | Pending |
+| BILL-05 | Phase 10 | Pending |
+| HK-01 | Phase 11 | Pending |
+| HK-02 | Phase 11 | Pending |
+| HK-03 | Phase 11 | Pending |
+| REP-01 | Phase 11 | Pending |
+| REP-02 | Phase 11 | Pending |
+| REP-03 | Phase 11 | Pending |
+| DSGVO-01 | Phase 11 | Pending |
+| DSGVO-02 | Phase 11 | Pending |
+| DSGVO-03 | Phase 11 | Pending |
+| LEGAL-02 | Phase 11 | Pending |
 | I18N-01 | Phase 1 | Pending |
 | I18N-02 | Phase 1 | Pending |
-| AUTH-05 | Phase 10 | Pending |
-| AUTH-06 | Phase 10 | Pending |
-| MD-01 | Phase 2 | Pending |
-| MD-02 | Phase 2 | Pending |
-| MD-03 | Phase 2 | Pending |
-| MD-04 | Phase 2 | Pending |
-| NUM-01 | Phase 2 | Pending |
-| PRICE-05 | Phase 3 | Pending |
-| PRICE-06 | Phase 3 | Pending |
-| ACC-01 | Phase 3 | Pending |
-| GUEST-01 | Phase 4 | Pending |
-| GUEST-02 | Phase 4 | Pending |
-| NUM-02 | Phase 4 | Pending |
-| NUM-04 | Phase 4 | Pending |
-| GRP-01 | Phase 5 | Pending |
-| GRP-02 | Phase 5 | Pending |
-| GRP-03 | Phase 5 | Pending |
-| MEAL-01 | Phase 6 | Pending |
-| MEAL-02 | Phase 6 | Pending |
-| MEAL-03 | Phase 6 | Pending |
-| CAL-03 | Phase 7 | Pending |
-| ACC-02 | Phase 9 | Pending |
-| NUM-03 | Phase 9 | Pending |
+| AUTH-05 | Phase 11 | Pending |
+| AUTH-06 | Phase 11 | Pending |
+| MD-01 | Phase 3 | Pending |
+| MD-02 | Phase 3 | Pending |
+| MD-03 | Phase 3 | Pending |
+| MD-04 | Phase 3 | Pending |
+| NUM-01 | Phase 3 | Pending |
+| PRICE-05 | Phase 4 | Pending |
+| PRICE-06 | Phase 4 | Pending |
+| ACC-01 | Phase 4 | Pending |
+| GUEST-01 | Phase 5 | Pending |
+| GUEST-02 | Phase 5 | Pending |
+| NUM-02 | Phase 5 | Pending |
+| NUM-04 | Phase 5 | Pending |
+| GRP-01 | Phase 6 | Pending |
+| GRP-02 | Phase 6 | Pending |
+| GRP-03 | Phase 6 | Pending |
+| MEAL-01 | Phase 7 | Pending |
+| MEAL-02 | Phase 7 | Pending |
+| MEAL-03 | Phase 7 | Pending |
+| CAL-03 | Phase 8 | Pending |
+| ACC-02 | Phase 10 | Pending |
+| NUM-03 | Phase 10 | Pending |
 
 **Coverage:**
-- v1 requirements: 78 total
-- Mapped to phases: 78
+- v1 requirements: 87 total
+- Mapped to phases: 87
 - Unmapped: 0 ✓
 
 **Phase 1 – Abdeckung der Micro-Tasks:** T01 → HOUSE-03 · T02 → HOUSE-01 · T03 → HOUSE-02 · T04 → HOUSE-04, TEST-01 · T05 → HOUSE-03 · T06 → HOUSE-04 · T07 → HOUSE-04 · T08 → HOUSE-05 · T09 → AUTH-02 · T10 → AUTH-01 · T11 → HOUSE-05 · T12 → HOUSE-06 · T13 → AUTH-03 · T14 → AUTH-04 · T15 → AUDIT-01 · T16 → AUDIT-02
 
 ---
 *Requirements defined: 2026-12-05*
-*Last updated: 2026-12-05 after neue Anforderungen (i18n, Gästestamm, Gruppen, Verpflegung, Artikel, Nummernkreise); Phasen neu nummeriert (10)*
+*Last updated: 2026-12-05 after neue Anforderungen (i18n, Gästestamm, Gruppen, Verpflegung, Artikel, Nummernkreise); API & MCP (D-R14) als neue Phase 2, Phasen neu nummeriert (11)*

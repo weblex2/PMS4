@@ -20,16 +20,17 @@ Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unverä
 
 <!-- Current scope. Building toward these. Details und IDs: REQUIREMENTS.md -->
 
-- [ ] Fundament: Login, Rollen, Filament-Panel, DE/EN (Sprache pro Benutzer), Mehrhaus-Datenbanken (je Haus eigene DB), Audit-Log (Phase 1)
-- [ ] Stammdaten & Inventar: Zimmertypen, Zimmer, Betten als `units`, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikel, Nummernkreise (Phase 2)
-- [ ] Preise & Artikel: artikelbasiert (Preis/Steuersatz/Konto), Saisons, Extras, City-Tax-Regel, automatische Preisberechnung (Phase 3)
-- [ ] Reservierungen, Gästestamm (per Haus oder firmenweit) mit Blacklist, Gruppen + Rooming-List, Verfügbarkeit ohne Überbuchung (Phase 4)
-- [ ] Automatische Zimmerbelegung für Gruppen/Schulklassen (Phase 5)
-- [ ] Verpflegung: Arten pro Gast/Gruppe und Tag, Allergien/Diäten, Küchenliste (Phase 6)
-- [ ] Belegungskalender, An-/Abreiselisten, Tagesübersicht pro Raum (Phase 7)
-- [ ] Front Office: Check-in/out, Meldeschein, City-Tax, Folio, Night Audit (Phase 8)
-- [ ] Abrechnung: Rechnungen (GoBD), Stornorechnung, Zahlungen, Anzahlungen, PDF (Phase 9)
-- [ ] Housekeeping, Reports, DSGVO-Export/Löschung, Rechte-Matrix je Rolle (Phase 10 – MVP fertig)
+- [ ] Fundament: Login, Rollen, Filament-Panel, Fachlogik in Actions, DE/EN (Sprache pro Benutzer), Mehrhaus-Datenbanken (je Haus eigene DB), Audit-Log (Phase 1)
+- [ ] API & MCP-Grundlage: Sanctum-Token, `/api/v1`, OpenAPI, MCP-Server, Audit, Rate-Limit (Phase 2)
+- [ ] Stammdaten & Inventar: Zimmertypen, Zimmer, Betten als `units`, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikel, Nummernkreise (Phase 3)
+- [ ] Preise & Artikel: artikelbasiert (Preis/Steuersatz/Konto), Saisons, Extras, City-Tax-Regel, automatische Preisberechnung (Phase 4)
+- [ ] Reservierungen, Gästestamm (per Haus oder firmenweit) mit Blacklist, Gruppen + Rooming-List, Verfügbarkeit ohne Überbuchung (Phase 5)
+- [ ] Automatische Zimmerbelegung für Gruppen/Schulklassen (Phase 6)
+- [ ] Verpflegung: Arten pro Gast/Gruppe und Tag, Allergien/Diäten, Küchenliste (Phase 7)
+- [ ] Belegungskalender, An-/Abreiselisten, Tagesübersicht pro Raum (Phase 8)
+- [ ] Front Office: Check-in/out, Meldeschein, City-Tax, Folio, Night Audit (Phase 9)
+- [ ] Abrechnung: Rechnungen (GoBD), Stornorechnung, Zahlungen, Anzahlungen, PDF (Phase 10)
+- [ ] Housekeeping, Reports, DSGVO-Export/Löschung, Rechte-Matrix je Rolle (Phase 11 – MVP fertig)
 
 ### Out of Scope
 
@@ -90,11 +91,12 @@ Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unverä
 | Oberfläche Deutsch (`APP_LOCALE=de`), Englisch später | Überholt durch D-R10 | Superseded (D-R10) |
 | **D-R10** Mehrsprachigkeit DE + EN ab Phase 1; Sprache pro Benutzer (`users.locale`, Default `de`, Fallback `de`); keine hart codierten Texte | Alex 05.12.2026; Zielgruppe Jugendherbergen mit internationalen Gästen | — Pending |
 | **D-R11** Eine Installation = eine Firma (zentrale DB `pms`), Häuser mit je eigener DB; kein Mandanten-Objekt; Admins sehen alle Häuser der Firma | Alex 05.12.2026; andere Kunden = getrennte Installationen | — Pending |
-| **D-R12** Gästestamm-Modus `guest_pool` = `per_house` (Default) \| `shared` (zentral, mit gemeinsamer Blacklist); Zugriff nur über Repository/Service | Alex 05.12.2026; Umsetzung Phase 4 | — Pending |
-| **D-R13** Nummernkreise (Debitor, Rechnung, Reservierung) mit Scope `house` \| `shared`, zentral, atomar vergeben; Rechnungs-Lücken protokollieren (GoBD fachlich ungeprüft) | Alex 05.12.2026; Umsetzung Phase 2, Nutzung Phase 4/9 | — Pending |
-| Rechte: Phase 1 nur vier feste Rollen; feingranulare Rechte-Matrix (spatie permissions) in Phase 10 | Permissions entstehen erst mit den Fachressourcen; Vorschlag, Bestätigung durch Alex offen | — Pending |
-| Artikelbasierte Buchhaltung: jede Leistung ist Artikel mit Preis, Steuersatz, Konto | Alex 05.12.2026; **Detailklärung mit Alex vor Planung Phase 3 und 9 nötig** | ⚠️ Revisit |
-| Roadmap auf 10 Phasen erweitert: Gruppen-Zimmerbelegung (5) und Verpflegung (6) als eigene Phasen nach Reservierungen | Eigener Umfang und eigene Arbeitsabläufe (Rezeption bzw. Küche) | — Pending |
+| **D-R12** Gästestamm-Modus `guest_pool` = `per_house` (Default) \| `shared` (zentral, mit gemeinsamer Blacklist); Zugriff nur über Repository/Service | Alex 05.12.2026; Umsetzung Phase 5 | — Pending |
+| **D-R13** Nummernkreise (Debitor, Rechnung, Reservierung) mit Scope `house` \| `shared`, zentral, atomar vergeben; Rechnungs-Lücken protokollieren (GoBD fachlich ungeprüft) | Alex 05.12.2026; Umsetzung Phase 3, Nutzung Phase 5/10 | — Pending |
+| **D-R14** API + MCP: Fachlogik in Actions/Services (`app/Actions`), von Filament, REST-API (`/api/v1`, Sanctum, `X-House-Id`) und MCP (`laravel/mcp`) gemeinsam genutzt; gleiche Rechte, Audit protokolliert API/MCP-Benutzer; Grundlage als Phase 2, ab Phase 3 liefert jede Phase API + MCP-Tools mit | Alex 05.12.2026; ganzes PMS per MCP steuerbar | — Pending |
+| Rechte: Phase 1 nur vier feste Rollen; feingranulare Rechte-Matrix (spatie permissions) in Phase 11 | Permissions entstehen erst mit den Fachressourcen; Vorschlag, Bestätigung durch Alex offen | — Pending |
+| Artikelbasierte Buchhaltung: jede Leistung ist Artikel mit Preis, Steuersatz, Konto | Alex 05.12.2026; **Detailklärung mit Alex vor Planung Phase 4 und 10 nötig** | ⚠️ Revisit |
+| Roadmap auf 11 Phasen erweitert (API & MCP als Phase 2): Gruppen-Zimmerbelegung (6) und Verpflegung (7) als eigene Phasen nach Reservierungen | Eigener Umfang und eigene Arbeitsabläufe (Rezeption bzw. Küche) | — Pending |
 | DATEV-Export nicht v1 | Alex 05.12.2026 | ✓ Good |
 | Veröffentlichung unter `pms.noppenberger.org` (eigene Subdomain), erst nach Login (T10); Dashboard home.noppenberger.org bleibt unverändert | Entscheidung Alex; Caddy-Block vorbereitet, nicht aktiv (`.planning/ops/`) | — Pending |
 | Arbeit über GSD; Task-Arbeit weiter in Micro-Tasks nach Aufgabenblatt, Commit-Message `Txx:` | Übergang von Hermes-Gruppenchat zu Claude Code | — Pending |
