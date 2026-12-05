@@ -1,8 +1,8 @@
-# PMS – Property Management System für Hotels & Hostels
+# PMS – Property Management System für Jugendherbergen, Hostels & Hotels
 
 ## What This Is
 
-Webbasiertes Property Management System (PMS) für Hotels und Hostels inklusive Gruppenbuchungen, von Anfang an mehrhausfähig. Die Oberfläche (Filament + Livewire) ist deutsch und richtet sich an Rezeption, Housekeeping, Buchhaltung und Verwaltung. Inhaber und Entscheider ist Alex.
+Webbasiertes Property Management System (PMS) mit **Fokus auf Jugendherbergen und Hostels** (Gruppen/Schulklassen, Verpflegung, Schlafsäle); Hotels bleiben über dasselbe Modell möglich. Von Anfang an mehrhausfähig. Eine Installation gehört einer Firma (D-R11). Die Oberfläche (Filament + Livewire) ist zweisprachig (Deutsch/Englisch, Sprache pro Benutzer) und richtet sich an Rezeption, Küche, Housekeeping, Buchhaltung und Verwaltung. Inhaber und Entscheider ist Alex.
 
 ## Core Value
 
@@ -20,14 +20,16 @@ Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unverä
 
 <!-- Current scope. Building toward these. Details und IDs: REQUIREMENTS.md -->
 
-- [ ] Fundament: Login, Rollen, Filament-Panel, Mehrhaus-Datenbanken (je Haus eigene DB), Audit-Log (Phase 1)
-- [ ] Inventar: Zimmertypen, Zimmer, Betten als buchbare `units`, Sperren (Phase 2)
-- [ ] Preise: Ratenpläne, Saisons, Tagespreise, Extras, Preisberechnungs-Service (Phase 3)
-- [ ] Reservierungen, Gäste, Gruppen + Rooming-List, Verfügbarkeit ohne Überbuchung (Phase 4)
-- [ ] Belegungskalender, An-/Abreiselisten (Phase 5)
-- [ ] Front Office: Check-in/out, Meldeschein, City-Tax, Folio, Night Audit (Phase 6)
-- [ ] Abrechnung: Rechnungen (GoBD), Stornorechnung, Zahlungen, Anzahlungen, PDF (Phase 7)
-- [ ] Housekeeping, Reports, DSGVO-Export/Löschung (Phase 8 – MVP fertig)
+- [ ] Fundament: Login, Rollen, Filament-Panel, DE/EN (Sprache pro Benutzer), Mehrhaus-Datenbanken (je Haus eigene DB), Audit-Log (Phase 1)
+- [ ] Stammdaten & Inventar: Zimmertypen, Zimmer, Betten als `units`, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikel, Nummernkreise (Phase 2)
+- [ ] Preise & Artikel: artikelbasiert (Preis/Steuersatz/Konto), Saisons, Extras, City-Tax-Regel, automatische Preisberechnung (Phase 3)
+- [ ] Reservierungen, Gästestamm (per Haus oder firmenweit) mit Blacklist, Gruppen + Rooming-List, Verfügbarkeit ohne Überbuchung (Phase 4)
+- [ ] Automatische Zimmerbelegung für Gruppen/Schulklassen (Phase 5)
+- [ ] Verpflegung: Arten pro Gast/Gruppe und Tag, Allergien/Diäten, Küchenliste (Phase 6)
+- [ ] Belegungskalender, An-/Abreiselisten, Tagesübersicht pro Raum (Phase 7)
+- [ ] Front Office: Check-in/out, Meldeschein, City-Tax, Folio, Night Audit (Phase 8)
+- [ ] Abrechnung: Rechnungen (GoBD), Stornorechnung, Zahlungen, Anzahlungen, PDF (Phase 9)
+- [ ] Housekeeping, Reports, DSGVO-Export/Löschung, Rechte-Matrix je Rolle (Phase 10 – MVP fertig)
 
 ### Out of Scope
 
@@ -37,11 +39,10 @@ Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unverä
 - Stornoregeln und -gebühren — Später (v2)
 - MinLOS / Anreise-/Abreisesperren — Später (v2)
 - E-Rechnung (XRechnung/ZUGFeRD) — Später (v2), Pflicht erst ab 2027/28 beim Versand
-- DATEV-Export — Später (v2)
 - Channel-Manager und Online-Buchungsmaschine — Später (v2), MVP ohne Online-Buchung
 - Payment-Provider (Stripe, Adyen) — Später (v2)
 - TSE / KassenSichV — im MVP keine Barkasse im System, daher keine TSE-Pflicht (steuerlich prüfen lassen)
-- Englische Oberfläche — später; Texte liegen aber von Anfang an in Übersetzungsdateien
+- DATEV-Export — nicht v1 (Entscheidung Alex 05.12.2026); Debitorennummern über Nummernkreise sind in v1 vorbereitet
 
 ## Context
 
@@ -86,9 +87,17 @@ Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unverä
 | Haus-Stammdaten: name, adresse, steuernr, ustid, logo, waehrung (EUR), zeitzone (Europe/Berlin), checkin/out-Zeiten | Entscheidung Alex (siehe T02) | ✓ Good (T02) |
 | GoBD: Rechnungen unveränderlich, Korrektur nur per Stornorechnung | gesetzliche Vorgabe (fachlich ungeprüft) | — Pending |
 | MVP = Phasen 1–8 inkl. Meldeschein und City-Tax; Channel-Manager/Online-Buchung später | Entscheidung Alex | — Pending |
-| Oberfläche Deutsch (`APP_LOCALE=de`), Englisch später; Texte in Übersetzungsdateien | Umsetzung wie geplant; ausdrückliche Bestätigung durch Alex nicht dokumentiert | ⚠️ Revisit |
+| Oberfläche Deutsch (`APP_LOCALE=de`), Englisch später | Überholt durch D-R10 | Superseded (D-R10) |
+| **D-R10** Mehrsprachigkeit DE + EN ab Phase 1; Sprache pro Benutzer (`users.locale`, Default `de`, Fallback `de`); keine hart codierten Texte | Alex 05.12.2026; Zielgruppe Jugendherbergen mit internationalen Gästen | — Pending |
+| **D-R11** Eine Installation = eine Firma (zentrale DB `pms`), Häuser mit je eigener DB; kein Mandanten-Objekt; Admins sehen alle Häuser der Firma | Alex 05.12.2026; andere Kunden = getrennte Installationen | — Pending |
+| **D-R12** Gästestamm-Modus `guest_pool` = `per_house` (Default) \| `shared` (zentral, mit gemeinsamer Blacklist); Zugriff nur über Repository/Service | Alex 05.12.2026; Umsetzung Phase 4 | — Pending |
+| **D-R13** Nummernkreise (Debitor, Rechnung, Reservierung) mit Scope `house` \| `shared`, zentral, atomar vergeben; Rechnungs-Lücken protokollieren (GoBD fachlich ungeprüft) | Alex 05.12.2026; Umsetzung Phase 2, Nutzung Phase 4/9 | — Pending |
+| Rechte: Phase 1 nur vier feste Rollen; feingranulare Rechte-Matrix (spatie permissions) in Phase 10 | Permissions entstehen erst mit den Fachressourcen; Vorschlag, Bestätigung durch Alex offen | — Pending |
+| Artikelbasierte Buchhaltung: jede Leistung ist Artikel mit Preis, Steuersatz, Konto | Alex 05.12.2026; **Detailklärung mit Alex vor Planung Phase 3 und 9 nötig** | ⚠️ Revisit |
+| Roadmap auf 10 Phasen erweitert: Gruppen-Zimmerbelegung (5) und Verpflegung (6) als eigene Phasen nach Reservierungen | Eigener Umfang und eigene Arbeitsabläufe (Rezeption bzw. Küche) | — Pending |
+| DATEV-Export nicht v1 | Alex 05.12.2026 | ✓ Good |
 | Veröffentlichung unter `pms.noppenberger.org` (eigene Subdomain), erst nach Login (T10); Dashboard home.noppenberger.org bleibt unverändert | Entscheidung Alex; Caddy-Block vorbereitet, nicht aktiv (`.planning/ops/`) | — Pending |
 | Arbeit über GSD; Task-Arbeit weiter in Micro-Tasks nach Aufgabenblatt, Commit-Message `Txx:` | Übergang von Hermes-Gruppenchat zu Claude Code | — Pending |
 
 ---
-*Last updated: 2026-12-05 after Migration von .planning auf GSD-Layout*
+*Last updated: 2026-12-05 after neue Anforderungen von Alex (Jugendherbergen/Hostels, D-R10..D-R13)*

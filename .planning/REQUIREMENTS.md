@@ -4,6 +4,7 @@
 **Core Value:** Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unveränderlich.
 
 Quelle: `.planning/REQUIREMENTS-CATALOG.md` (Einträge mit Priorität MVP) und `.planning/ROADMAP.md`.
+**Fokus:** Jugendherbergen und Hostels (Gruppen/Schulklassen, Verpflegung); Hotels bleiben möglich. Neue Anforderungen von Alex vom 05.12.2026 sind aufgenommen (I18N, AUTH-05/06, MD, ACC, NUM, PRICE-05/06, GUEST, GRP, MEAL, CAL-03).
 **Hinweis:** Alle rechtlichen Angaben (Meldeschein, City-Tax, GoBD, DSGVO, MwSt.) sind **fachlich ungeprüft** (Katalog von KI erstellt) und vor Produktivbetrieb prüfen zu lassen.
 
 ## v1 Requirements
@@ -14,12 +15,19 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 
 - [ ] **TEST-01**: Pest läuft gegen eigene MariaDB `pms_test` (nie `pms`, nie SQLite); Haus-Test-DBs mit Präfix `pms_test_house_` werden nach jedem Test über einen abgesicherten Helper gelöscht (Setup bereits committet `5a18f8e`, Helper wird ab T04 genutzt)
 
+### Mehrsprachigkeit
+
+- [ ] **I18N-01**: Oberfläche ist in Deutsch und Englisch verfügbar; keine hart codierten UI-Texte, eigene Strings in `lang/de/pms.php` + `lang/en/pms.php`, Filament-Overrides je Sprache; Fallback `de` (D-R10)
+- [ ] **I18N-02**: Sprache wird pro Benutzer gespeichert (`users.locale`, Default `de`) und im Profil gewählt (D-R10)
+
 ### Authentifizierung und Rollen
 
 - [ ] **AUTH-01**: Benutzer kann sich unter `/admin` (Filament-Panel, deutsche Oberfläche) mit E-Mail und Passwort anmelden; Benutzer mit `is_active = false` kommen nicht hinein (T10)
 - [ ] **AUTH-02**: Es gibt die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung (spatie/laravel-permission, Enum `Role`, `RoleSeeder`, `HasRoles` am User) (T09)
 - [ ] **AUTH-03**: Admin kann Benutzer inkl. Rollen und Haus-Zuordnung in Filament verwalten (T13)
 - [ ] **AUTH-04**: Benutzer kann 2FA optional aktivieren; Standard ist aus, auch für Admins (T14)
+- [ ] **AUTH-05**: Admin sieht in einer Rechte-Matrix, welche Rechte (Permissions) jede Rolle hat (read-only; erst nach Phase 8 sinnvoll, da erst dann alle Ressourcen existieren)
+- [ ] **AUTH-06**: Admin kann feingranulare Rechte („User Level“) je Rolle zuweisen/entziehen (spatie/laravel-permission); Änderungen wirken sofort und werden auditiert. Phase 1 kennt nur die vier festen Rollen (Begründung: Permissions entstehen erst mit den Fachressourcen)
 
 ### Häuser und Mehrhaus-Datenbanken
 
@@ -35,6 +43,14 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [ ] **AUDIT-01**: Änderungen an Stammdaten (später Reservierungen, Rechnungen) werden mit Benutzer und Zeitpunkt in der Haus-DB protokolliert (Tabelle + Trait `Auditable`) (T15)
 - [ ] **AUDIT-02**: Audit-Einträge werden 10 Jahre aufbewahrt; Command `audit:prune` entfernt ältere und ist im Schedule (T16)
 
+### Stammdaten
+
+- [ ] **MD-01**: Steuersätze je Haus pflegbar (Bezeichnung, Satz; Vorbelegung 7 %/19 %, fachlich ungeprüft)
+- [ ] **MD-02**: Verpflegungsarten pflegbar (Frühstück, Lunchpaket, Mittag, Abend, Halbpension, Vollpension)
+- [ ] **MD-03**: Gästekategorien pflegbar (Schüler, Lehrer, Begleiter, Erwachsene, Familie) mit Kennzeichen für Begleitpersonen (Grundlage für Preis und Gruppen-Zimmerbelegung)
+- [ ] **MD-04**: Artikelstamm pflegbar (Name, Artikelgruppe, Einheit, Steuersatz); Detailumfang hängt an ACC-01 (**Detailklärung mit Alex vor Phase-Planung nötig**). Haus-Stammdaten selbst: HOUSE-01 (Phase 1)
+- [ ] **NUM-01**: Nummernkreise konfigurierbar (Präfix, Startwert, Stellen, Geltungsbereich `house` | `shared` firmenweit); Definition und Zähler zentral, atomare Vergabe per Row-Lock (D-R13)
+
 ### Inventar
 
 - [ ] **INV-01**: Zimmertypen (EZ, DZ, Schlafsaal usw.) mit maximaler Belegung und Ausstattung pflegbar
@@ -49,8 +65,20 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [ ] **PRICE-02**: Saisons und Tagespreise
 - [ ] **PRICE-03**: Zusatzleistungen/Extras (Frühstück, Bettwäsche, Handtuch, Spind) und Altersgruppen (Kinder)
 - [ ] **PRICE-04**: Preisberechnungs-Service liefert für einen Zeitraum den korrekten Preis (Geld als Integer in Cent, Nächte = [Anreise, Abreise))
+- [ ] **PRICE-05**: Automatische Gesamtpreisberechnung aus Artikeln, Saisons, Gästekategorien, Gruppenrabatten, Verpflegung und City-Tax, mit Aufschlüsselung je Artikel
+- [ ] **PRICE-06**: City-Tax als konfigurierbare Regel je Haus (Prozent oder Pauschale pro Person/Nacht, Befreiungen), im Preisservice berechnet (fachlich ungeprüft); Buchung als Folio-Posten: FO-03
+
+### Artikelbasierte Buchhaltung
+
+- [ ] **ACC-01**: Alle abrechenbaren Leistungen (Übernachtung, Verpflegung, Extras, City-Tax) sind Artikel mit Preis, Steuersatz und Konto. **Detailklärung mit Alex vor Phase-Planung nötig.** Auswirkung: prägt Preismodell Phase 3
+- [ ] **ACC-02**: Folio- und Rechnungspositionen entstehen aus Artikeln (Steuersatz und Konto je Position). **Detailklärung mit Alex vor Phase-Planung nötig.** Auswirkung: Abrechnung Phase 9
 
 ### Gäste und Reservierungen
+
+- [ ] **GUEST-01**: Gästestamm-Modus firmenweit einstellbar: `per_house` (Default, Gäste in Haus-DB) | `shared` (Gäste zentral, von allen Häusern genutzt); Zugriff nur über Repository/Service (D-R12)
+- [ ] **GUEST-02**: Blacklist: Gast mit Grund sperren; Warnung bei Reservierung; Geltungsbereich folgt dem Gästestamm-Modus (fachlich ungeprüft, DSGVO)
+- [ ] **NUM-02**: Jeder Gast/jede Firma erhält eine Debitorennummer aus einem Nummernkreis (haus- oder firmenweit); Vorbereitung für einen späteren Export, DATEV-Export selbst nicht v1
+- [ ] **NUM-04**: Reservierungen erhalten eine Reservierungsnummer aus einem Nummernkreis
 
 - [ ] **RES-01**: Gastprofil (Kontakt, Nationalität, Ausweis, Geburtsdatum, Notizen, Historie)
 - [ ] **RES-02**: Reservierung anlegen, ändern, stornieren mit Status (angefragt, bestätigt, eingecheckt, ausgecheckt, storniert, No-Show)
@@ -61,16 +89,29 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [ ] **RES-07**: Buchungsquelle erfassen (Telefon, Walk-in, E-Mail, OTA)
 - [ ] **RES-08**: Bestätigungs-E-Mail mit PDF
 
+### Gruppen-Zimmerbelegung
+
+- [ ] **GRP-01**: Automatischer Verteilungsvorschlag für Gruppen/Schulklassen auf Zimmer und Betten nach Geschlecht und Zimmergrößen; Lehrer/Begleiter getrennt von Schülern (Aufsichts-/Jugendschutzregeln fachlich ungeprüft)
+- [ ] **GRP-02**: Zimmerwünsche (zusammen/getrennt) werden berücksichtigt; nicht erfüllbare Wünsche werden angezeigt
+- [ ] **GRP-03**: Vorschlag ist manuell korrigierbar (verschieben/tauschen) und wird erst bei Übernahme gebucht; RES-04 bleibt gewahrt
+
+### Verpflegung
+
+- [ ] **MEAL-01**: Verpflegungsarten (MD-02) pro Gast oder Gruppe und Tag zuordenbar, inkl. HP/VP-Pakete
+- [ ] **MEAL-02**: Allergien/Diäten je Gast (vegetarisch, vegan, halal, Allergene; Gesundheitsdaten-Einstufung fachlich ungeprüft)
+- [ ] **MEAL-03**: Küchenliste pro Tag mit Portionen je Mahlzeit sowie Diäten/Allergien, druckbar
+
 ### Kalender und Listen
 
 - [ ] **CAL-01**: Belegungskalender (Units × Tage) zeigt die Belegung je Unit
 - [ ] **CAL-02**: An-/Abreiseliste und In-House-Liste
+- [ ] **CAL-03**: Tagesübersicht pro Raum: wer ist an einem Datum in welchem Raum/Bett, An-/Abreisen, Belegung
 
 ### Front Office
 
 - [ ] **FO-01**: Check-in (Ausweis erfassen, Unit zuweisen) und Check-out (Folio ausgleichen)
 - [ ] **FO-02**: Meldeschein pro Gast/Familie, Sammelmeldeschein für Gruppen, digital mit Unterschrift (fachlich ungeprüft: § 29–30 BMG, Pflicht seit 2025 nicht für deutsche Staatsangehörige, Aufbewahrung 1 Jahr, Löschung innerhalb 3 Monate danach)
-- [ ] **FO-03**: City-Tax als konfigurierbare Regel je Haus (Prozent oder Pauschale pro Person/Nacht, Befreiungen) mit eigenem Folio-Posten (fachlich ungeprüft)
+- [ ] **FO-03**: City-Tax (Regel aus PRICE-06) wird als eigener Folio-Posten gebucht (fachlich ungeprüft)
 - [ ] **FO-04**: Gastfolio mit Übernachtung, Extras und Kurtaxe; mehrere Folios pro Reservierung (Split)
 - [ ] **FO-05**: Night Audit bucht Übernachtungen automatisch und markiert No-Shows
 - [ ] **LEGAL-01**: Angebote und Preisangaben zeigen Endpreise inkl. MwSt. und City-Tax (fachlich ungeprüft)
@@ -82,6 +123,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [ ] **BILL-03**: Zahlungen erfassen (bar, Karte, Überweisung), Teilzahlungen
 - [ ] **BILL-04**: Anzahlungen erfassen und auf die Rechnung anrechnen
 - [ ] **BILL-05**: Gruppen: Sammelrechnung oder Einzelrechnungen
+- [ ] **NUM-03**: Rechnungsnummern kommen aus einem Nummernkreis (haus- oder firmenweit); vergebene, nicht verwendete Nummern (Lücken) werden protokolliert (GoBD-Umgang fachlich ungeprüft, vor Phase 9 klären)
 
 ### Housekeeping
 
@@ -111,7 +153,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 - **RES-V2-01**: Stornobedingungen und -gebühren
 - **RES-V2-02**: Kontingente/Allotments für Reiseveranstalter mit Abruffrist
 - **PRICE-V2-01**: Mindestaufenthalt (MinLOS), geschlossen für An-/Abreise
-- **PRICE-V2-02**: Gruppen- und Firmenpreise, Rabatte, Wochenendaufschlag
+- **PRICE-V2-02**: Firmenpreise, Wochenendaufschlag (Gruppenrabatte sind in v1: PRICE-05)
 - **CAL-V2-01**: Drag & Drop im Belegungskalender
 - **INV-V2-01**: Zimmer kombinieren/teilen
 
@@ -119,7 +161,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 
 - **BILL-V2-01**: E-Rechnung (XRechnung/ZUGFeRD)
 - **BILL-V2-02**: Offene Posten, Mahnungen, Debitorenkonto
-- **BILL-V2-03**: DATEV-Export
+- **BILL-V2-03**: DATEV-Export (nicht v1, evtl. später; Debitorennummern NUM-02 sind vorbereitet)
 - **INT-V2-01**: Channel-Manager
 - **INT-V2-02**: Eigene Buchungsmaschine
 - **INT-V2-03**: Zahlungsanbieter (Stripe, Adyen)
@@ -134,7 +176,6 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | E-Rechnung, DATEV | Später (v2) |
 | Channel-Manager, Buchungsmaschine, Payment-Provider | Später (v2), MVP ohne Online-Buchung |
 | TSE | Im MVP keine Barkasse im System |
-| Englische Oberfläche | Später; Übersetzungsdateien von Anfang an |
 | Mehrere Häuser in einer gemeinsamen Oberfläche (hausübergreifende Ansicht) | Später; im MVP wählt der Benutzer ein Haus |
 
 ## Traceability
@@ -171,37 +212,62 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | RES-06 | Phase 4 | Pending |
 | RES-07 | Phase 4 | Pending |
 | RES-08 | Phase 4 | Pending |
-| CAL-01 | Phase 5 | Pending |
-| CAL-02 | Phase 5 | Pending |
-| FO-01 | Phase 6 | Pending |
-| FO-02 | Phase 6 | Pending |
-| FO-03 | Phase 6 | Pending |
-| FO-04 | Phase 6 | Pending |
-| FO-05 | Phase 6 | Pending |
-| LEGAL-01 | Phase 6 | Pending |
-| BILL-01 | Phase 7 | Pending |
-| BILL-02 | Phase 7 | Pending |
-| BILL-03 | Phase 7 | Pending |
-| BILL-04 | Phase 7 | Pending |
-| BILL-05 | Phase 7 | Pending |
-| HK-01 | Phase 8 | Pending |
-| HK-02 | Phase 8 | Pending |
-| HK-03 | Phase 8 | Pending |
-| REP-01 | Phase 8 | Pending |
-| REP-02 | Phase 8 | Pending |
-| REP-03 | Phase 8 | Pending |
-| DSGVO-01 | Phase 8 | Pending |
-| DSGVO-02 | Phase 8 | Pending |
-| DSGVO-03 | Phase 8 | Pending |
-| LEGAL-02 | Phase 8 | Pending |
+| CAL-01 | Phase 7 | Pending |
+| CAL-02 | Phase 7 | Pending |
+| FO-01 | Phase 8 | Pending |
+| FO-02 | Phase 8 | Pending |
+| FO-03 | Phase 8 | Pending |
+| FO-04 | Phase 8 | Pending |
+| FO-05 | Phase 8 | Pending |
+| LEGAL-01 | Phase 8 | Pending |
+| BILL-01 | Phase 9 | Pending |
+| BILL-02 | Phase 9 | Pending |
+| BILL-03 | Phase 9 | Pending |
+| BILL-04 | Phase 9 | Pending |
+| BILL-05 | Phase 9 | Pending |
+| HK-01 | Phase 10 | Pending |
+| HK-02 | Phase 10 | Pending |
+| HK-03 | Phase 10 | Pending |
+| REP-01 | Phase 10 | Pending |
+| REP-02 | Phase 10 | Pending |
+| REP-03 | Phase 10 | Pending |
+| DSGVO-01 | Phase 10 | Pending |
+| DSGVO-02 | Phase 10 | Pending |
+| DSGVO-03 | Phase 10 | Pending |
+| LEGAL-02 | Phase 10 | Pending |
+| I18N-01 | Phase 1 | Pending |
+| I18N-02 | Phase 1 | Pending |
+| AUTH-05 | Phase 10 | Pending |
+| AUTH-06 | Phase 10 | Pending |
+| MD-01 | Phase 2 | Pending |
+| MD-02 | Phase 2 | Pending |
+| MD-03 | Phase 2 | Pending |
+| MD-04 | Phase 2 | Pending |
+| NUM-01 | Phase 2 | Pending |
+| PRICE-05 | Phase 3 | Pending |
+| PRICE-06 | Phase 3 | Pending |
+| ACC-01 | Phase 3 | Pending |
+| GUEST-01 | Phase 4 | Pending |
+| GUEST-02 | Phase 4 | Pending |
+| NUM-02 | Phase 4 | Pending |
+| NUM-04 | Phase 4 | Pending |
+| GRP-01 | Phase 5 | Pending |
+| GRP-02 | Phase 5 | Pending |
+| GRP-03 | Phase 5 | Pending |
+| MEAL-01 | Phase 6 | Pending |
+| MEAL-02 | Phase 6 | Pending |
+| MEAL-03 | Phase 6 | Pending |
+| CAL-03 | Phase 7 | Pending |
+| ACC-02 | Phase 9 | Pending |
+| NUM-03 | Phase 9 | Pending |
 
 **Coverage:**
-- v1 requirements: 53 total
-- Mapped to phases: 53
+- v1 requirements: 78 total
+- Mapped to phases: 78
 - Unmapped: 0 ✓
 
 **Phase 1 – Abdeckung der Micro-Tasks:** T01 → HOUSE-03 · T02 → HOUSE-01 · T03 → HOUSE-02 · T04 → HOUSE-04, TEST-01 · T05 → HOUSE-03 · T06 → HOUSE-04 · T07 → HOUSE-04 · T08 → HOUSE-05 · T09 → AUTH-02 · T10 → AUTH-01 · T11 → HOUSE-05 · T12 → HOUSE-06 · T13 → AUTH-03 · T14 → AUTH-04 · T15 → AUDIT-01 · T16 → AUDIT-02
 
 ---
 *Requirements defined: 2026-12-05*
-*Last updated: 2026-12-05 after Migration von .planning auf GSD-Layout*
+*Last updated: 2026-12-05 after neue Anforderungen (i18n, Gästestamm, Gruppen, Verpflegung, Artikel, Nummernkreise); Phasen neu nummeriert (10)*
