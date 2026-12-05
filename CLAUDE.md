@@ -36,4 +36,5 @@ Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 - PHP, composer, artisan und Tests **nur im Container**: `ssh root@192.168.178.134 'cd /var/www/pms && php artisan test'`.
 - RTK ist im Container installiert (`/usr/local/bin/rtk`): Tests als `ssh root@192.168.178.134 'cd /var/www/pms && rtk test php artisan test'` (nur Fehler + Summary), composer/artisan mit viel Ausgabe als `rtk err …`.
 - git darf direkt im Mount (`/home/pi/pms`) laufen.
+- GitHub: privat `weblex2/PMS4`, Remote `origin` = `git@github-pms:weblex2/PMS4.git` (Deploy-Key `/root/.ssh/pms_deploy` in CT 105, write). **Push nur aus dem Container:** `ssh root@192.168.178.134 'cd /var/www/pms && git push'` (Pi-Key hat keinen GitHub-Zugang).
 - CT 107 (mysql-server) auf dem Host nicht anfassen.
