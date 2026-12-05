@@ -155,3 +155,10 @@ Die Aufteilung in GSD-Plans (Reihenfolge, Gruppierung der Micro-Tasks) liegt bei
 
 *Phase: 01-fundament*
 *Context gathered: 2026-12-05*
+
+## Entscheidungen Alex nach Research (05.12.2026, locked)
+- **D-R1 Auto-Provisioning per Schalter:** `config('pms.auto_provision')` (ENV `PMS_AUTO_PROVISION`, Default `true`). In `phpunit.xml` `false`; nur die Tests für das Anlegen der Haus-DB (T07) schalten ihn gezielt ein.
+- **D-R2 Eigenes Filament-Theme bereits in Phase 1:** Node 22 wird in CT 105 installiert, Theme per Vite/Tailwind gebaut (`npm run build` im Container).
+- **D-R3 Zentrales Audit-Log zusätzlich:** Tabelle `audits` auch in der zentralen DB `pms` für User-, Rollen-, Haus- und Hauszuordnungs-Änderungen; gleiche Technik (Trait `Auditable`) wie in den Haus-DBs.
+- **D-R4 (aus Research, PM):** Keine Filament-Tenancy. Hauswahl über Session `house_id` + Middleware `SetCurrentHouse` (persistent auth middleware); User ohne Haus werden durchgelassen.
+- **D-R5 (aus Research, PM):** DDL (`CREATE DATABASE`) über eigene Verbindung (`DB::connectUsing('house_admin', …)`), nie über die Default-Verbindung.
