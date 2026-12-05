@@ -12,7 +12,7 @@ Jedes Aufgabenblatt (Vorlage `.planning/MICROTASK-TEMPLATE.md`) bekommt oben die
 2. **Selbsterklärend:** Blatt + alle unter „Kontext-Dateien“ genannten Dateien zusammen **≤ ~20k Tokens**. Nichts voraussetzen, was nicht im Blatt oder in den Kontext-Dateien steht.
 3. **Exakt vorgegeben:** Dateipfad, Namespace, `use`-Imports, Klassen-/Methodensignatur, Rückgabetypen, Fehlerfälle. Bei Paket-APIs (Filament, Livewire, spatie) ein **kurzes Code-Beispiel** der richtigen API ins Blatt schreiben.
 4. **Test zuerst und vollständig im Blatt:** fertiger Pest-Test (von Claude geschrieben und geprüft, dass er ohne Implementierung rot ist). Gwen ändert den Test nicht.
-5. **Exakte Befehle:** Test im Container: `ssh root@192.168.178.134 'cd /var/www/pms && php artisan test --filter=<Name>'`.
+5. **Exakte Befehle:** Test im Container: `ssh root@192.168.178.134 'cd /var/www/pms && rtk test php artisan test --filter=<Name>'`.
 6. **Keine** Paketinstallation (composer/npm), **keine** Config-/.env-Änderung, **keine** Migration außer der im Blatt genannten, **keine** Architekturentscheidung, kein `git push`.
 7. Abhängigkeiten sind bereits erledigt (Blatt nennt sie, Code liegt im Repo).
 

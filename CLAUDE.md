@@ -34,5 +34,6 @@ Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 ## Zugriff
 - Claude Code läuft auf dem Pi-Host (192.168.178.76 ist der Pi selbst). Das Repo ist per sshfs unter `/home/pi/pms` gemountet (echt: CT 105 `/var/www/pms`).
 - PHP, composer, artisan und Tests **nur im Container**: `ssh root@192.168.178.134 'cd /var/www/pms && php artisan test'`.
+- RTK ist im Container installiert (`/usr/local/bin/rtk`): Tests als `ssh root@192.168.178.134 'cd /var/www/pms && rtk test php artisan test'` (nur Fehler + Summary), composer/artisan mit viel Ausgabe als `rtk err …`.
 - git darf direkt im Mount (`/home/pi/pms`) laufen.
 - CT 107 (mysql-server) auf dem Host nicht anfassen.
