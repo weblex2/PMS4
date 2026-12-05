@@ -35,4 +35,8 @@ Model-Relation + Test, Enum/Value-Object, einzelne Validierungsregel, Factory-St
 einfache Filament-Resource-Felder nach Beispiel, Übersetzungsdatei `lang/de/*.php`, Pest-Test zu bestehendem Code.
 
 ## Harness
-Offen (Entscheidung Alex). Muss: OpenAI-kompatiblen Endpoint nutzen, Dateien lesen/schreiben, Testbefehl ausführen, nur die Blatt-Dateien sehen.
+**aider** (Entscheidung Alex 05.12.) auf dem Pi, Aufruf: `~/bin/gwen-task .planning/phases/<phase>/tasks/Txx.md` (auf sauberem Arbeitsbaum).
+Das Skript liest „Betroffene Datei(en)“ (editierbar) und „Kontext-Dateien“ (read-only) aus dem Blatt, den Testfilter aus `--filter=…`, kein Auto-Commit.
+Ausgabe endet mit `GWEN-RESULT: GREEN` oder `RED`. Änderungen an anderen Dateien → RED.
+Blatt-Anforderungen dafür: Pfade in Backticks unter genau diesen Überschriften, Testbefehl mit `--filter=<Name>`.
+Bekannte Schwäche: Gwen übersetzt gern Namen (Hello → Hallo) → Pfade/Bezeichner im Blatt englisch und exakt vorgeben.
