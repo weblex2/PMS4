@@ -7,8 +7,9 @@ Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 **Vollständige Übergabe (Stand, Entscheidungen, offene Punkte): `.planning/HANDOFF.md` – zuerst lesen.**
 
 ## Arbeitsweise
-- Micro-Tasks nach Aufgabenblatt `.planning/phase-1/Txx.md` (Vorlage `.planning/MICROTASK-TEMPLATE.md`): ≤ ~80 Zeilen Code, Pest-Test im Blatt.
-- Fertig = `php artisan test` grün. Ein Commit pro Task, Message beginnt mit `Txx:`.
+- Arbeit läuft über GSD: `/gsd-plan-phase`, `/gsd-execute-phase` (Stand: `.planning/STATE.md`, Phase: `.planning/ROADMAP.md`, Phasen-Kontext: `.planning/phases/01-fundament/01-CONTEXT.md`).
+- Aufgabenblätter liegen unter `.planning/phases/01-fundament/tasks/` (`Txx.md`, Vorlage `.planning/MICROTASK-TEMPLATE.md`): ≤ ~80 Zeilen Code, Pest-Test im Blatt.
+- Fertig = `php artisan test` grün. Ein Commit pro Task, Commit-Messages für Task-Arbeit beginnen weiterhin mit `Txx:`.
 - Bei rotem Test oder unklarem Blatt: anhalten, nicht raten. Architekturfragen → Alex fragen.
 - `.env` nie committen. `APP_DEBUG` erst beim öffentlichen Freischalten auf `false`.
 
@@ -30,5 +31,7 @@ Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 - MVP enthält Meldeschein und City-Tax. Roadmap Phase 1–8: `.planning/ROADMAP.md`.
 
 ## Zugriff
-- Vom Pi: `ssh pi@192.168.178.76` → `sudo pct exec 105 -- bash -c "cd /var/www/pms && …"`.
+- Claude Code läuft auf dem Pi-Host (192.168.178.76 ist der Pi selbst). Das Repo ist per sshfs unter `/home/pi/pms` gemountet (echt: CT 105 `/var/www/pms`).
+- PHP, composer, artisan und Tests **nur im Container**: `ssh root@192.168.178.134 'cd /var/www/pms && php artisan test'`.
+- git darf direkt im Mount (`/home/pi/pms`) laufen.
 - CT 107 (mysql-server) auf dem Host nicht anfassen.
