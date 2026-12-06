@@ -11,11 +11,6 @@ enum Role: string
 
     public function label(): string
     {
-        return match ($this) {
-            self::Admin => 'Admin',
-            self::Reception => 'Rezeption',
-            self::Housekeeping => 'Housekeeping',
-            self::Accounting => 'Buchhaltung',
-        };
+        return __('pms.roles.'.$this->value);
     }
 }
