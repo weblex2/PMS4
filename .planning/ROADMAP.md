@@ -55,7 +55,7 @@ Plans:
 - [x] 01-07-PLAN.md — Sprache pro Benutzer (SetLocale, Profil), Titel (T10e, T10f)
 - [x] 01-08-PLAN.md — Audit-Modell + Trait Auditable, House/User zentral auditiert (T15, T15c)
 - [x] 01-09-PLAN.md — SetCurrentHouse + AccessibleHouses, Hauswechsel POST (T08, T11)
-- [ ] 01-10-PLAN.md — Übersetzungen dashboard/switcher/errors + validation.php (T11a, T10g, T10i, Gwen)
+- [x] 01-10-PLAN.md — Übersetzungen dashboard/switcher/errors + validation.php (T11a, T10g, T10i, Gwen)
 - [ ] 01-11-PLAN.md — Hausumschalter-UI, Dashboard, Fehlerseiten (T11b, T11c, T10h)
 - [ ] 01-12-PLAN.md — audit:prune + Scheduler (T16, T16a, Gwen)
 - [ ] 01-13-PLAN.md — Haus-Actions + Häuser-Übersetzungen (T12, T12a, T12b)
@@ -211,7 +211,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundament | 10/20 | In Progress|  |
+| 1. Fundament | 11/20 | In Progress|  |
 | 2. API & MCP-Grundlage | 0/TBD | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
