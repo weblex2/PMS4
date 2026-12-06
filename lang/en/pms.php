@@ -134,4 +134,21 @@ return [
             ],
         ],
     ],
+    'errors' => [
+        '403' => [
+            'heading' => 'No access',
+            'body' => 'Your account is deactivated or you do not have permission for this page. Contact an administrator.',
+            'button' => 'Sign out',
+        ],
+        '404' => [
+            'heading' => 'Page not found',
+            'body' => 'The requested page does not exist or has been moved.',
+            'button' => 'Go to dashboard',
+        ],
+        '419' => [
+            'heading' => 'Session expired',
+            'body' => 'Your session has expired. Please reload the page and sign in again if necessary.',
+            'button' => 'Go to sign in',
+        ],
+    ],
 ];

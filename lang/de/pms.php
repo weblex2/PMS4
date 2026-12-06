@@ -134,4 +134,21 @@ return [
             ],
         ],
     ],
+    'errors' => [
+        '403' => [
+            'heading' => 'Kein Zugriff',
+            'body' => 'Ihr Konto ist deaktiviert oder Sie haben keine Berechtigung für diese Seite. Wenden Sie sich an einen Administrator.',
+            'button' => 'Abmelden',
+        ],
+        '404' => [
+            'heading' => 'Seite nicht gefunden',
+            'body' => 'Die angeforderte Seite existiert nicht oder wurde verschoben.',
+            'button' => 'Zum Dashboard',
+        ],
+        '419' => [
+            'heading' => 'Sitzung abgelaufen',
+            'body' => 'Ihre Sitzung ist abgelaufen. Bitte laden Sie die Seite neu und melden Sie sich bei Bedarf erneut an.',
+            'button' => 'Zur Anmeldung',
+        ],
+    ],
 ];
