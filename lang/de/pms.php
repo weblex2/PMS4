@@ -43,4 +43,57 @@ return [
             'profile' => 'Profil',
         ],
     ],
+    'profile' => [
+        'heading' => 'Profil',
+        'sections' => [
+            'profile' => 'Profil',
+            'two_factor' => 'Zwei-Faktor-Authentifizierung',
+        ],
+        'fields' => [
+            'name' => 'Name',
+            'email' => 'E-Mail-Adresse',
+            'language' => 'Sprache',
+            'password' => 'Passwort',
+            'password_confirmation' => 'Passwort wiederholen',
+        ],
+        'helpers' => [
+            'language' => 'Gilt sofort nach „Profil speichern“.',
+            'password' => 'Leer lassen, um das Passwort nicht zu ändern.',
+        ],
+        'actions' => [
+            'save' => 'Profil speichern',
+        ],
+        'notifications' => [
+            'saved' => [
+                'title' => 'Profil gespeichert',
+            ],
+            'two_factor_enabled' => [
+                'title' => 'Zwei-Faktor-Authentifizierung eingeschaltet',
+            ],
+        ],
+        'two_factor' => [
+            'description' => 'Optional. Schützt Ihr Konto zusätzlich mit einem Code aus einer Authenticator-App.',
+            'status_off' => 'Ausgeschaltet',
+            'status_on' => 'Eingeschaltet',
+            'setup' => [
+                'action' => '2FA einrichten',
+                'heading' => 'Authenticator-App einrichten',
+                'steps' => 'Scannen Sie den QR-Code mit Ihrer Authenticator-App und geben Sie den angezeigten Code ein.',
+                'code' => 'Bestätigungscode',
+                'confirm' => 'Code bestätigen',
+            ],
+            'recovery' => [
+                'heading' => 'Wiederherstellungscodes',
+                'body' => 'Bewahren Sie diese Codes sicher auf. Jeder Code kann einmal verwendet werden, falls Sie keinen Zugriff auf Ihre App haben.',
+                'copy' => 'Codes kopieren',
+            ],
+            'disable' => [
+                'action' => '2FA ausschalten',
+                'heading' => 'Zwei-Faktor-Authentifizierung ausschalten',
+                'body' => 'Ihr Konto ist danach nur noch durch das Passwort geschützt.',
+                'confirm' => '2FA ausschalten',
+                'cancel' => '2FA eingeschaltet lassen',
+            ],
+        ],
+    ],
 ];
