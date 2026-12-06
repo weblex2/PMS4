@@ -448,21 +448,21 @@ Because labels are resolved at render time use methods (`getNavigationLabel()`, 
 T10 enters the verified Filament file/key names into the column "Filament key" below BEFORE any Gwen sheet uses these rows. Login is always rendered in `de`; the EN values exist for parity and for a later `APP_LOCALE=en`.
 | Where | DE | EN | Filament key |
 |-------|----|----|-----|
-| Login heading / button / `<title>` page | `Anmelden` | `Sign in` | T10: fill in |
-| Login e-mail label | `E-Mail-Adresse` | `Email address` | T10: fill in |
-| Login password label | `Passwort` | `Password` | T10: fill in |
-| Password reveal aria-label | `Passwort anzeigen` | `Show password` | T10: fill in |
-| Remember me | `Angemeldet bleiben` | `Remember me` | T10: fill in |
-| Failed login | `E-Mail-Adresse oder Passwort ist falsch. Wenden Sie sich bei Bedarf an einen Administrator.` | `The email address or password is incorrect. Contact an administrator if needed.` | T10: fill in |
-| Throttled | `Zu viele Anmeldeversuche. Bitte versuchen Sie es in :seconds Sekunden erneut.` | `Too many sign-in attempts. Please try again in :seconds seconds.` | T10: fill in |
-| MFA heading | `Anmeldung bestätigen` | `Confirm sign-in` | T10: fill in |
-| MFA help | `Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.` | `Enter the 6-digit code from your authenticator app.` | T10: fill in |
-| MFA code label | `Bestätigungscode` | `Confirmation code` | T10: fill in |
-| MFA button | `Code bestätigen` | `Confirm code` | T10: fill in |
-| MFA link | `Stattdessen Wiederherstellungscode verwenden` | `Use a recovery code instead` | T10: fill in |
-| MFA recovery label | `Wiederherstellungscode` | `Recovery code` | T10: fill in |
-| MFA error | `Der Code ist ungültig oder abgelaufen. Prüfen Sie die Uhrzeit Ihres Geräts und versuchen Sie es erneut.` | `The code is invalid or has expired. Check the time on your device and try again.` | T10: fill in |
-| User menu | `Profil`, `Abmelden` | `Profile`, `Sign out` | T10: fill in |
+| Login heading / button / `<title>` page | `Anmelden` | `Sign in` | `filament-panels::auth/pages/login.heading` (Override; Button: `filament-panels::auth/pages/login.form.actions.authenticate.label`; Title: `filament-panels::auth/pages/login.title`) |
+| Login e-mail label | `E-Mail-Adresse` | `Email address` | `filament-panels::auth/pages/login.form.email.label` (Vendor) |
+| Login password label | `Passwort` | `Password` | `filament-panels::auth/pages/login.form.password.label` (Vendor) |
+| Password reveal aria-label | `Passwort anzeigen` | `Show password` | `filament-forms::components.text_input.actions.show_password.label` (Vendor, Wert bereits wie SPEC) |
+| Remember me | `Angemeldet bleiben` | `Remember me` | `filament-panels::auth/pages/login.form.remember.label` (Vendor) |
+| Failed login | `E-Mail-Adresse oder Passwort ist falsch. Wenden Sie sich bei Bedarf an einen Administrator.` | `The email address or password is incorrect. Contact an administrator if needed.` | `filament-panels::auth/pages/login.messages.failed` (Override) |
+| Throttled | `Zu viele Anmeldeversuche. Bitte versuchen Sie es in :seconds Sekunden erneut.` | `Too many sign-in attempts. Please try again in :seconds seconds.` | `filament-panels::auth/pages/login.notifications.throttled.title` + `.body` (Override, Titel+Body = SPEC-Text) |
+| MFA heading | `Anmeldung bestätigen` | `Confirm sign-in` | `filament-panels::auth/pages/login.multi_factor.heading` / `.form.actions.authenticate.label` (Plan 01-20) |
+| MFA help | `Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.` | `Enter the 6-digit code from your authenticator app.` | `filament-panels::auth/multi-factor/app/provider.login_form.code.label` (Plan 01-20) |
+| MFA code label | `Bestätigungscode` | `Confirmation code` | `filament-panels::auth/multi-factor/app/provider.login_form.code.validation_attribute` / `login_form.label` (Plan 01-20) |
+| MFA button | `Code bestätigen` | `Confirm code` | `filament-panels::auth/pages/login.multi_factor.form.actions.authenticate.label` (Plan 01-20) |
+| MFA link | `Stattdessen Wiederherstellungscode verwenden` | `Use a recovery code instead` | `filament-panels::auth/multi-factor/app/provider.login_form.code.actions.use_recovery_code.label` (Plan 01-20) |
+| MFA recovery label | `Wiederherstellungscode` | `Recovery code` | `filament-panels::auth/multi-factor/app/provider.login_form.recovery_code.label` / `.validation_attribute` (Plan 01-20) |
+| MFA error | `Der Code ist ungültig oder abgelaufen. Prüfen Sie die Uhrzeit Ihres Geräts und versuchen Sie es erneut.` | `The code is invalid or has expired. Check the time on your device and try again.` | `filament-panels::auth/multi-factor/app/provider.login_form.code.messages.invalid` (Plan 01-20) |
+| User menu | `Profil`, `Abmelden` | `Profile`, `Sign out` | Profil: `filament-panels::auth/pages/edit-profile.label` (Vendor, de `Profil`); Abmelden: `filament-panels::layout.actions.logout.label` (Vendor, de `Abmelden`, en `Sign out`); Benutzername wird vom Filament-Menue unveraendert angezeigt |
 Stay on Filament's default in both languages (no override): pagination, table search, filter UI, sort/column toggles, `Anlegen & weiteres anlegen` / `Create & create another`, file-upload and date-picker dialogs.
 
 ### Key Table (own strings → `lang/de/pms.php` + `lang/en/pms.php`)
