@@ -46,7 +46,7 @@ Jede Phase ab Phase 3 hat ein Success Criterion: **Die Funktionen dieser Phase s
 **Plans**: 20 plans (11 waves; Gwen-Pläne nie parallel)
 
 Plans:
-- [ ] 01-01-PLAN.md — Wave 0 Test-Sicherheit (Cleanup, Guard, auto_provision) + HouseDatabase create/connect (T00, T04, T05)
+- [x] 01-01-PLAN.md — Wave 0 Test-Sicherheit (Cleanup, Guard, auto_provision) + HouseDatabase create/connect (T00, T04, T05)
 - [ ] 01-02-PLAN.md — house_user-Pivot + Relationen User↔House (T03a–c, Gwen)
 - [ ] 01-03-PLAN.md — audits-Migrationen Haus-DB + zentral (T15a, T15b, Gwen)
 - [ ] 01-04-PLAN.md — Filament-Panel /admin, deutscher Login, is_active/locale, Theme (T10, T10b)
@@ -211,7 +211,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundament | 0/TBD | In progress | - |
+| 1. Fundament | 1/20 | In Progress|  |
 | 2. API & MCP-Grundlage | 0/TBD | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |

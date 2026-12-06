@@ -14,7 +14,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 
 ### Test-Basis
 
-- [ ] **TEST-01**: Pest läuft gegen eigene MariaDB `pms_test` (nie `pms`, nie SQLite); Haus-Test-DBs mit Präfix `pms_test_house_` werden nach jedem Test über einen abgesicherten Helper gelöscht (Setup bereits committet `5a18f8e`, Helper wird ab T04 genutzt)
+- [x] **TEST-01**: Pest läuft gegen eigene MariaDB `pms_test` (nie `pms`, nie SQLite); Haus-Test-DBs mit Präfix `pms_test_house_` werden nach jedem Test über einen abgesicherten Helper gelöscht (Setup bereits committet `5a18f8e`, Helper wird ab T04 genutzt)
 
 ### API und MCP
 
@@ -46,8 +46,8 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 
 - [ ] **HOUSE-01**: Haus-Stammdaten (name, adresse, steuernr, ustid, logo, waehrung, zeitzone, checkin/out) werden in der zentralen DB gespeichert (Model/Migration/Factory `House`) (T02)
 - [ ] **HOUSE-02**: Benutzer kann mehreren Häusern zugeordnet sein und umgekehrt (Pivot `house_user`, Relationen, `hasHouse()`) (T03)
-- [ ] **HOUSE-03**: Es gibt eine Verbindung `house` ohne feste Datenbank und ein konfigurierbares Präfix der Haus-DBs (`PMS_HOUSE_DB_PREFIX`); `HouseDatabase::connect()` schaltet die Verbindung auf die DB eines Hauses, die zentrale Verbindung bleibt unberührt (T01, T05)
-- [ ] **HOUSE-04**: `HouseDatabase::create()` legt die DB `<Präfix><id>` an (Namensprüfung `[a-z0-9_]`, überschreibt und löscht nie); `house:migrate {id?}` migriert `database/migrations/house`; Anlegen eines Hauses erzeugt und migriert dessen DB automatisch (T04, T06, T07)
+- [x] **HOUSE-03**: Es gibt eine Verbindung `house` ohne feste Datenbank und ein konfigurierbares Präfix der Haus-DBs (`PMS_HOUSE_DB_PREFIX`); `HouseDatabase::connect()` schaltet die Verbindung auf die DB eines Hauses, die zentrale Verbindung bleibt unberührt (T01, T05)
+- [x] **HOUSE-04**: `HouseDatabase::create()` legt die DB `<Präfix><id>` an (Namensprüfung `[a-z0-9_]`, überschreibt und löscht nie); `house:migrate {id?}` migriert `database/migrations/house`; Anlegen eines Hauses erzeugt und migriert dessen DB automatisch (T04, T06, T07)
 - [ ] **HOUSE-05**: Middleware `SetCurrentHouse` setzt das aktuelle Haus aus der Session und prüft die Zugehörigkeit; Benutzer wechselt das Haus über einen Hausumschalter im Menü (nur zugeordnete Häuser) (T08, T11)
 - [ ] **HOUSE-06**: Admin kann Häuser in Filament anlegen und bearbeiten (T12)
 
@@ -203,7 +203,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | HOUSE-01 | Phase 1 | In Progress |
 | HOUSE-02 | Phase 1 | Pending |
 | HOUSE-03 | Phase 1 | In Progress |
-| HOUSE-04 | Phase 1 | Pending |
+| HOUSE-04 | Phase 1 | Complete |
 | HOUSE-05 | Phase 1 | Pending |
 | HOUSE-06 | Phase 1 | Pending |
 | AUDIT-01 | Phase 1 | Pending |
