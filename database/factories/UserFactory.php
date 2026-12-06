@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Enums\Role;
 use App\Models\User;
+use Spatie\Permission\Models\Role as RoleModel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -30,6 +32,8 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'is_active' => true,
+            'locale' => 'de',
         ];
     }
 
@@ -41,5 +45,25 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function inactive(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_active' => false,
+        ]);
+    }
+
+    public function withRole(Role $role): static
+    {
+        return $this->afterCreating(function (User $user) use ($role) {
+            RoleModel::findOrCreate($role->value, 'web');
+            $user->assignRole($role->value);
+        });
+    }
+
+    public function admin(): static
+    {
+        return $this->withRole(Role::Admin);
     }
 }
