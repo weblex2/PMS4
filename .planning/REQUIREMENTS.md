@@ -31,11 +31,11 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 ### Mehrsprachigkeit
 
 - [ ] **I18N-01**: Oberfläche ist in Deutsch und Englisch verfügbar; keine hart codierten UI-Texte, eigene Strings in `lang/de/pms.php` + `lang/en/pms.php`, Filament-Overrides je Sprache; Fallback `de` (D-R10)
-- [ ] **I18N-02**: Sprache wird pro Benutzer gespeichert (`users.locale`, Default `de`) und im Profil gewählt (D-R10)
+- [x] **I18N-02**: Sprache wird pro Benutzer gespeichert (`users.locale`, Default `de`) und im Profil gewählt (D-R10)
 
 ### Authentifizierung und Rollen
 
-- [ ] **AUTH-01**: Benutzer kann sich unter `/admin` (Filament-Panel, deutsche Oberfläche) mit E-Mail und Passwort anmelden; Benutzer mit `is_active = false` kommen nicht hinein (T10)
+- [x] **AUTH-01**: Benutzer kann sich unter `/admin` (Filament-Panel, deutsche Oberfläche) mit E-Mail und Passwort anmelden; Benutzer mit `is_active = false` kommen nicht hinein (T10)
 - [ ] **AUTH-02**: Es gibt die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung (spatie/laravel-permission, Enum `Role`, `RoleSeeder`, `HasRoles` am User) (T09)
 - [ ] **AUTH-03**: Admin kann Benutzer inkl. Rollen und Haus-Zuordnung in Filament verwalten (T13)
 - [ ] **AUTH-04**: Benutzer kann 2FA optional aktivieren; Standard ist aus, auch für Admins (T14)
@@ -196,7 +196,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | TEST-01 | Phase 1 | In Progress |
-| AUTH-01 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
 | AUTH-02 | Phase 1 | In Progress |
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Pending |
@@ -258,7 +258,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | DSGVO-03 | Phase 11 | Pending |
 | LEGAL-02 | Phase 11 | Pending |
 | I18N-01 | Phase 1 | Pending |
-| I18N-02 | Phase 1 | Pending |
+| I18N-02 | Phase 1 | Complete |
 | AUTH-05 | Phase 11 | Pending |
 | AUTH-06 | Phase 11 | Pending |
 | MD-01 | Phase 3 | Pending |

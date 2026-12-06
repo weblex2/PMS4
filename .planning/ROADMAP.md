@@ -49,7 +49,7 @@ Plans:
 - [x] 01-01-PLAN.md — Wave 0 Test-Sicherheit (Cleanup, Guard, auto_provision) + HouseDatabase create/connect (T00, T04, T05)
 - [x] 01-02-PLAN.md — house_user-Pivot + Relationen User↔House (T03a–c, Gwen)
 - [x] 01-03-PLAN.md — audits-Migrationen Haus-DB + zentral (T15a, T15b, Gwen)
-- [ ] 01-04-PLAN.md — Filament-Panel /admin, deutscher Login, is_active/locale, Theme (T10, T10b)
+- [x] 01-04-PLAN.md — Filament-Panel /admin, deutscher Login, is_active/locale, Theme (T10, T10b)
 - [ ] 01-05-PLAN.md — house:migrate + ProvisionHouseDatabase + HouseObserver (T06, T07)
 - [ ] 01-06-PLAN.md — UserFactory-States, lang/{de,en}/pms.php + Parity, Role::label() (T10a, T10d, T09a, Gwen)
 - [ ] 01-07-PLAN.md — Sprache pro Benutzer (SetLocale, Profil), Titel (T10e, T10f)
@@ -211,7 +211,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundament | 3/20 | In Progress|  |
+| 1. Fundament | 4/20 | In Progress|  |
 | 2. API & MCP-Grundlage | 0/TBD | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
