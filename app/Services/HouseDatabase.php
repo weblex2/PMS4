@@ -39,6 +39,30 @@ final class HouseDatabase
         )->c > 0;
     }
 
+    /**
+     * Stellt die Verbindung `house` auf die Haus-DB um; die zentrale Verbindung bleibt unberührt.
+     *
+     * Achtung: Die Config gilt nur im aktuellen Prozess. Jobs/Commands mit Haus-Daten
+     * müssen connect() selbst aufrufen.
+     */
+    public function connect(House $house): void
+    {
+        $name = $this->assertValidName($house);
+
+        if (! $this->exists($house)) {
+            throw new RuntimeException("Datenbank $name fehlt");
+        }
+
+        config(['database.connections.house.database' => $name]);
+        DB::purge('house');
+        DB::reconnect('house');
+    }
+
+    public function current(): ?string
+    {
+        return config('database.connections.house.database');
+    }
+
     /** Injection-Schranke: Backtick-Identifier lassen sich nicht binden. */
     private function assertValidName(House $house): string
     {
