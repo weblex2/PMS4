@@ -6,6 +6,7 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
+    ->afterEach(fn () => dropTestHouseDatabases())
     ->in('Feature');
 
 /**
@@ -18,7 +19,11 @@ function dropTestHouseDatabases(): void
     if (! str_starts_with($prefix, 'pms_test_')) {
         throw new RuntimeException('Refusing to drop non-test databases');
     }
-    foreach (DB::select('SHOW DATABASES LIKE ?', [str_replace('_', '\_', $prefix).'%']) as $row) {
-        DB::statement('DROP DATABASE `'.array_values((array) $row)[0].'`');
+    // Eigene Verbindung: DDL auf der Default-Verbindung beendet die RefreshDatabase-Transaktion (D-R5).
+    $admin = DB::connectUsing('house_admin', array_merge(config('database.connections.house'), ['database' => null]), force: true);
+    foreach ($admin->select('SELECT SCHEMA_NAME FROM information_schema.SCHEMATA WHERE SCHEMA_NAME LIKE ?', [str_replace('_', '\\_', $prefix).'%']) as $row) {
+        $admin->statement('DROP DATABASE `'.$row->SCHEMA_NAME.'`');
     }
+    config(['database.connections.house.database' => null]);
+    DB::purge('house');
 }
