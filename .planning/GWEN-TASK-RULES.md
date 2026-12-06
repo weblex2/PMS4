@@ -40,3 +40,12 @@ Das Skript liest „Betroffene Datei(en)“ (editierbar) und „Kontext-Dateien�
 Ausgabe endet mit `GWEN-RESULT: GREEN` oder `RED`. Änderungen an anderen Dateien → RED.
 Blatt-Anforderungen dafür: Pfade in Backticks unter genau diesen Überschriften, Testbefehl mit `--filter=<Name>`.
 Bekannte Schwäche: Gwen übersetzt gern Namen (Hello → Hallo) → Pfade/Bezeichner im Blatt englisch und exakt vorgeben.
+
+## Kosten-Nutzen (Messung 06.12., Phase 1 bis Plan 9)
+Messwerkzeug: `python3 .planning/tools/token-report.py [<session-id>] --phase <NN> --out .planning/reports/TOKEN-REPORT-<NN>.md` (auf dem Pi; liest die Claude-Code-Session-Logs, Tokens pro Plan und pro Task, Gwen vs. Claude laut `Ausführung:`).
+Ergebnis Zwischenstand: Gwen-Task Ø ~1,1k Output / ~32k Gewicht, Claude-Task Ø ~1,9k / ~42k (Gwen bekommt die leichteren Blätter → keine reine Ersparnis).
+Größter Block ist der Orchestrator (Hauptsession, Opus) mit ~930k Gewicht – etwa so viel wie alle Executor-Pläne (Sonnet) zusammen. Gwen spart über die ganze Phase grob ~200k.
+Folgerungen:
+- Gwen nutzen, wo ein Blatt ohnehin klein und eindeutig ist. **Blätter nicht extra für Gwen kleiner schneiden** – das verschiebt Tokens nur in Planung und Prüfung.
+- Große Sprachdateien sind grenzwertig (T10e: 3 Versuche + Timeout, Anführungszeichen falsch); bei mehr als ~40 neuen Schlüsseln lieber `claude`.
+- Nach jeder Phase `token-report.py` laufen lassen und den Bericht unter `.planning/reports/` ablegen.

@@ -11,6 +11,7 @@ Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 - Aufgabenblätter liegen unter `.planning/phases/01-fundament/tasks/` (`Txx.md`, Vorlage `.planning/MICROTASK-TEMPLATE.md`): ≤ ~80 Zeilen Code, Pest-Test im Blatt.
 - Fertig = `php artisan test` grün. Ein Commit pro Task, Commit-Messages für Task-Arbeit beginnen weiterhin mit `Txx:`.
 - Aufgaben so schneiden, dass ein Teil vom lokalen Modell Gwen (Qwen3.5-9B, PS4) erledigt werden kann: Regeln in `.planning/GWEN-TASK-RULES.md`, jedes Blatt trägt `Ausführung: gwen|claude`.
+- Kosten: Nach jeder Phase Token-Bericht mit `.planning/tools/token-report.py` erzeugen (siehe Abschnitt „Kosten-Nutzen“ in `GWEN-TASK-RULES.md`). Blätter nicht nur für Gwen kleiner schneiden.
 - Bei rotem Test oder unklarem Blatt: anhalten, nicht raten. Architekturfragen → Alex fragen.
 - `.env` nie committen. `APP_DEBUG` erst beim öffentlichen Freischalten auf `false`.
 
