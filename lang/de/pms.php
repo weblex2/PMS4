@@ -96,4 +96,42 @@ return [
             ],
         ],
     ],
+    'dashboard' => [
+        'heading' => 'Dashboard',
+        'greeting' => 'Hallo, :name.',
+        'current_house' => [
+            'title' => 'Aktuelles Haus',
+            'house' => 'Haus',
+            'address' => 'Adresse',
+            'check_in' => 'Check-in ab',
+            'check_out' => 'Check-out bis',
+        ],
+        'placeholder' => 'Die Bereiche für Reservierungen, Housekeeping und Abrechnung folgen in den nächsten Ausbaustufen.',
+        'no_house' => [
+            'heading' => 'Kein Haus zugeordnet',
+            'body' => 'Ihrem Konto ist noch kein Haus zugeordnet. Bitten Sie einen Administrator, Sie einem Haus zuzuweisen.',
+            'admin_heading' => 'Noch kein Haus vorhanden',
+            'admin_body' => 'Es ist noch kein aktives Haus angelegt. Legen Sie unter Verwaltung → Häuser das erste Haus an.',
+        ],
+        'unavailable' => [
+            'heading' => 'Haus nicht verfügbar',
+            'body' => 'Die Daten dieses Hauses sind gerade nicht erreichbar. Wählen Sie ein anderes Haus oder informieren Sie einen Administrator.',
+        ],
+    ],
+    'switcher' => [
+        'menu_heading' => 'Haus wählen',
+        'aria_label' => 'Haus wechseln. Aktuelles Haus: :name',
+        'none_assigned' => 'Kein Haus zugeordnet',
+        'none_exist' => 'Kein Haus vorhanden',
+        'notifications' => [
+            'switched' => [
+                'title' => 'Haus gewechselt',
+                'body' => 'Sie arbeiten jetzt in :name.',
+            ],
+            'denied' => [
+                'title' => 'Kein Zugriff',
+                'body' => 'Dieses Haus ist für Ihr Konto nicht verfügbar.',
+            ],
+        ],
+    ],
 ];

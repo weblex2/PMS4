@@ -96,4 +96,42 @@ return [
             ],
         ],
     ],
+    'dashboard' => [
+        'heading' => 'Dashboard',
+        'greeting' => 'Hello, :name.',
+        'current_house' => [
+            'title' => 'Current house',
+            'house' => 'House',
+            'address' => 'Address',
+            'check_in' => 'Check-in from',
+            'check_out' => 'Check-out until',
+        ],
+        'placeholder' => 'The areas for reservations, housekeeping and billing will follow in later releases.',
+        'no_house' => [
+            'heading' => 'No house assigned',
+            'body' => 'No house has been assigned to your account yet. Ask an administrator to assign you to a house.',
+            'admin_heading' => 'No house exists yet',
+            'admin_body' => 'No active house has been created yet. Create the first house under Administration → Houses.',
+        ],
+        'unavailable' => [
+            'heading' => 'House unavailable',
+            'body' => 'The data of this house is currently unavailable. Choose another house or contact an administrator.',
+        ],
+    ],
+    'switcher' => [
+        'menu_heading' => 'Select house',
+        'aria_label' => 'Switch house. Current house: :name',
+        'none_assigned' => 'No house assigned',
+        'none_exist' => 'No house available',
+        'notifications' => [
+            'switched' => [
+                'title' => 'House switched',
+                'body' => 'You are now working in :name.',
+            ],
+            'denied' => [
+                'title' => 'No access',
+                'body' => 'This house is not available for your account.',
+            ],
+        ],
+    ],
 ];
