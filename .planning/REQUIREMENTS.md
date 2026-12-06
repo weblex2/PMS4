@@ -53,7 +53,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 
 ### Audit-Log
 
-- [ ] **AUDIT-01**: Änderungen an Stammdaten (später Reservierungen, Rechnungen) werden mit Benutzer und Zeitpunkt in der Haus-DB protokolliert (Tabelle + Trait `Auditable`) (T15)
+- [x] **AUDIT-01**: Änderungen an Stammdaten (später Reservierungen, Rechnungen) werden mit Benutzer und Zeitpunkt in der Haus-DB protokolliert (Tabelle + Trait `Auditable`) (T15)
 - [ ] **AUDIT-02**: Audit-Einträge werden 10 Jahre aufbewahrt; Command `audit:prune` entfernt ältere und ist im Schedule (T16)
 
 ### Stammdaten
@@ -206,7 +206,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | HOUSE-04 | Phase 1 | Complete |
 | HOUSE-05 | Phase 1 | Pending |
 | HOUSE-06 | Phase 1 | Pending |
-| AUDIT-01 | Phase 1 | Pending |
+| AUDIT-01 | Phase 1 | Complete |
 | AUDIT-02 | Phase 1 | Pending |
 | API-01 | Phase 2 | Pending |
 | API-02 | Phase 2 | Pending |
