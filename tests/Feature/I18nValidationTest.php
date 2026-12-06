@@ -1,47 +1,5 @@
 <?php
 
-return [
-    'required' => '…',
-    'max' => [
-        'string' => '…',
-    ],
-    'min' => [
-        'string' => '…',
-    ],
-    'email' => '…',
-    'unique' => '…',
-    'confirmed' => '…',
-    'same' => '…',
-    'date_format' => '…',
-    'timezone' => '…',
-    'in' => '…',
-    'custom' => [
-        'password' => ['min' => '…'],
-        'email' => ['unique' => '…'],
-        'locale' => ['in' => '…'],
-        'logo_path' => ['mimes' => '…', 'max' => '…'],
-        'roles' => ['min' => '…'],
-        'vat_id' => ['regex' => '…'],
-    ],
-    'attributes' => [
-        'email' => '…',
-        // name, password, street, zip, city, country, tax_number, vat_id, currency,
-        // timezone, check_in_time, check_out_time, logo_path, roles, houses, locale
-    ],
-];
-```
-- Alle Werte stehen im Test unten. Platzhalter `:attribute`, `:max`, `:min` unverändert übernehmen.
-- Anführungszeichen exakt: Deutsch `„:attribute“` (U+201E … U+201C), Englisch `“:attribute”` (U+201C … U+201D).
-- `lang/en/validation.php` enthält NUR diese Schlüssel (Laravel ergänzt fehlende englische Standardtexte selbst).
-
-## Kontext-Dateien (mitgeben)
-- `tests/Feature/I18nValidationTest.php`
-
-## Abnahme (Pest-Test, muss grün sein)
-Datei: `tests/Feature/I18nValidationTest.php` – von Claude vorab committet (rot), Gwen ändert sie nicht.
-```php
-<?php
-
 function validationFlatten(array $items, string $prefix = ''): array
 {
     $out = [];
