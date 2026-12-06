@@ -70,7 +70,8 @@ it('rejects an invalid language', function () {
     Livewire::test(EditProfile::class)
         ->fillForm(['locale' => 'fr'])
         ->call('save')
-        ->assertHasFormErrors(['locale']);
+        ->assertHasFormErrors(['locale'])
+        ->assertSee('Bitte wählen Sie eine gültige Sprache aus.');
 
     expect($user->fresh()->locale)->toBe('de');
 });
