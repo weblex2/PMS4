@@ -1,3 +1,5 @@
+> **DEAKTIVIERT seit 06.12.2026 (Alex):** Messung ergab ~7 % Ersparnis über Phase 1 bei mehr Laufzeit/Fehlversuchen. `gwen`-Blätter setzt der Claude-Executor direkt um (Test zuerst). Datei bleibt als Referenz.
+
 # Regeln: Aufgaben so schneiden, dass Gwen sie erledigen kann
 
 Gwen = lokales Modell **Qwen3.5-9B** (Garlic LLM auf der PS4, OpenAI-kompatible API `http://192.168.178.131:8080/v1`). **Kein Hermes.** Agent-Harness: siehe unten „Harness“.
