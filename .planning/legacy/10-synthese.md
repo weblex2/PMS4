@@ -2,6 +2,9 @@
 
 Quellen: verdichtete Bereichsanalysen (01–09, A–E), `07b-datenbank-zielmodell.md`, `ROADMAP.md`. Stand der Synthese: 2026-12-06. Funktionszahlen sind aus den IDs `F-XXX-NNN` der verdichteten Fassung gezählt (Suffix-Varianten wie `F-RES-080a` zählen einzeln); einzelne Bereichsdateien nennen leicht andere Summen (z. B. REP: 82 laut Quelle, 78 IDs verdichtet). Die Maskenkatalog-Tabellen (08 UI, Teil 5/7) sind nicht ID-nummeriert und daher unterzählt.
 
+> **Nachtrag 06.12.2026 – Entscheidung D-R15 (Alex):** Keine Datenübernahme, keine Migration. Das Alt-PMS dient nur als Funktionsvorlage.
+> Folgen für dieses Dokument: Frage 1 (Datenübernahme) ist beantwortet → leerer Start, Nummernkreise neu. Lücke L3 entfällt bis auf einen generischen Stammdaten-Import (Excel/CSV, ohne Altsystem-Bezug). `legacy_ident`-Mapping (Abschnitt 5) entfällt. Fragen 6 (Alt-Audit migrieren), 13 (Produktivwerte) und 30 (Card-on-file-Bestand) entfallen bzw. werden aus dem Quellcode beantwortet; Konfigurationswerte nur bei Bedarf gezielt bei Alex anfragen.
+
 ## 1. Kurzfazit
 
 1. Das Altsystem (PHP 7.0, ca. 300 Migrationen, ~1.360 Testdateien) ist ein datengetriebenes Hotel-/Hostel-/Jugendherbergs-PMS mit Kasse, Fiskalisierung (8 Länder), Zahlungsprovidern, Channel-/Web-Schnittstellen und kundenspezifischem Code (YHA, SOK, A&O, LHA, AO, SJH, DJH).
