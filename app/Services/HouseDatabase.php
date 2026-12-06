@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\House;
 use Illuminate\Database\Connection;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 use RuntimeException;
@@ -56,6 +57,26 @@ final class HouseDatabase
         config(['database.connections.house.database' => $name]);
         DB::purge('house');
         DB::reconnect('house');
+    }
+
+    /**
+     * Migriert die Haus-DB (database/migrations/house) über die Verbindung `house`.
+     * Wirft RuntimeException, wenn die DB fehlt oder die Migration scheitert.
+     */
+    public function migrate(House $house): void
+    {
+        $name = $this->assertValidName($house);
+        $this->connect($house);
+
+        $exit = Artisan::call('migrate', [
+            '--database' => 'house',
+            '--path' => 'database/migrations/house',
+            '--force' => true,
+        ]);
+
+        if ($exit !== 0) {
+            throw new RuntimeException('Migration für '.$name.' fehlgeschlagen: '.Artisan::output());
+        }
     }
 
     public function current(): ?string
