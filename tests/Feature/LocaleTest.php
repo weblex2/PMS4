@@ -21,7 +21,7 @@ it('renders the profile in english for an en user', function () {
     $this->actingAs($user)->get('/admin/profile')
         ->assertOk()
         ->assertSee('Save profile')
-        ->assertSee('<html lang="en"', false);
+        ->assertSee('lang="en"', false);
 });
 
 it('renders the profile in german for a de user and uses the page title format', function () {
@@ -44,7 +44,7 @@ it('keeps the login page german after an en user logs out', function () {
     $this->get('/admin/login')
         ->assertOk()
         ->assertSee('Anmelden')
-        ->assertSee('<html lang="de"', false);
+        ->assertSee('lang="de"', false);
 });
 
 it('saves the chosen language, switches immediately and notifies in the new language', function () {

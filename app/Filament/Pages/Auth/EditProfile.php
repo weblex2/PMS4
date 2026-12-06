@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Filament\Pages\Auth;
+
+use Filament\Actions\Action;
+use Filament\Auth\Pages\EditProfile as BaseEditProfile;
+use Filament\Forms\Components\Select;
+use Filament\Schemas\Schema;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\Carbon;
+
+class EditProfile extends BaseEditProfile
+{
+    public function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            $this->getNameFormComponent()->label(__('pms.profile.fields.name')),
+            $this->getEmailFormComponent()->label(__('pms.profile.fields.email')),
+            Select::make('locale')
+                ->label(__('pms.profile.fields.language'))
+                ->options(['de' => __('pms.locale.de'), 'en' => __('pms.locale.en')])
+                ->required()
+                ->in(['de', 'en'])
+                ->helperText(__('pms.profile.helpers.language')),
+            $this->getPasswordFormComponent()
+                ->label(__('pms.profile.fields.password'))
+                ->helperText(__('pms.profile.helpers.password')),
+            $this->getPasswordConfirmationFormComponent()->label(__('pms.profile.fields.password_confirmation')),
+            $this->getCurrentPasswordFormComponent(),
+        ]);
+    }
+
+    protected function afterSave(): void
+    {
+        // Neue Sprache sofort setzen, damit die Erfolgsmeldung bereits in ihr erscheint.
+        $locale = $this->getUser()->locale;
+
+        if (in_array($locale, ['de', 'en'], true)) {
+            app()->setLocale($locale);
+            Carbon::setLocale($locale);
+        }
+    }
+
+    protected function getSaveFormAction(): Action
+    {
+        return parent::getSaveFormAction()->label(__('pms.profile.actions.save'));
+    }
+
+    protected function getSavedNotificationTitle(): ?string
+    {
+        return __('pms.profile.notifications.saved.title');
+    }
+
+    protected function getRedirectUrl(): ?string
+    {
+        return static::getUrl();
+    }
+
+    public function getTitle(): string | Htmlable
+    {
+        return __('pms.profile.heading');
+    }
+
+    public function getHeading(): string | Htmlable
+    {
+        return __('pms.profile.heading');
+    }
+}
