@@ -65,7 +65,7 @@ Plans:
 - [x] 01-17-PLAN.md — Benutzer-Resource + Tabelle (T13c, T13d, T13e)
 - [ ] 01-18-PLAN.md — Abnahmetest, Deployment, visuelle Abnahme (T99, Checkpoint)
 - [x] 01-19-PLAN.md — Filament-Overrides Login/Benutzermenü/Passwort + UI-SPEC-Keys (T10c, Wave 3)
-- [ ] 01-20-PLAN.md — 2FA-Texte de/en (T14b, Wave 8)
+- [x] 01-20-PLAN.md — 2FA-Texte de/en (T14b, Wave 8)
 
 *Hinweis Rechte:* Phase 1 kennt nur die vier festen Rollen mit grob codierten Zugriffsregeln (Policies je Rolle). Die feingranulare Rechte-Matrix folgt in Phase 11 (AUTH-05/06), weil erst dann alle Ressourcen und damit alle Permissions existieren; jede Phase benennt ihre Permissions ab Phase 3 nach dem Schema `<ressource>.<aktion>` vor.
 
@@ -211,7 +211,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundament | 18/20 | In Progress|  |
+| 1. Fundament | 19/20 | In Progress|  |
 | 2. API & MCP-Grundlage | 0/TBD | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
