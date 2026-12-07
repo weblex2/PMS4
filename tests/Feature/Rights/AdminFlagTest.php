@@ -1,7 +1,10 @@
 <?php
 
 use App\Actions\Users\AdminGuard;
+use App\Actions\Users\CreateUser;
+use App\Actions\Users\SetUserActive;
 use App\Actions\Users\SetUserAdminFlag;
+use App\Actions\Users\UpdateUser;
 use App\Models\Audit;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -97,4 +100,78 @@ it('audits the flag change with old, new and acting user', function () {
     expect((bool) $audit->old_values['is_admin'])->toBeFalse()
         ->and((bool) $audit->new_values['is_admin'])->toBeTrue()
         ->and($audit->user_id)->toBe($actor->id);
+});
+
+function mirrorData(User $user, array $roles, array $data = []): array
+{
+    return array_merge([
+        'first_name' => $user->first_name, 'name' => $user->name, 'email' => $user->email,
+        'locale' => 'de', 'roles' => $roles, 'houses' => [],
+    ], $data);
+}
+
+function newAdminData(): array
+{
+    return [
+        'first_name' => 'Neu', 'name' => 'Admin', 'email' => 'neu@example.test',
+        'password' => 'geheim1234', 'password_confirmation' => 'geheim1234', 'roles' => ['admin'],
+    ];
+}
+
+it('mirrors the admin role to the flag on create and update', function () {
+    $actor = User::factory()->admin()->create();
+
+    $user = app(CreateUser::class)->handle($actor, newAdminData());
+    expect($user->fresh()->is_admin)->toBeTrue()
+        ->and($user->fresh()->hasRole('admin'))->toBeTrue();
+
+    app(UpdateUser::class)->handle($actor, $user, mirrorData($user, ['reception']));
+    expect($user->fresh()->is_admin)->toBeFalse()
+        ->and($user->fresh()->hasRole('admin'))->toBeFalse();
+
+    app(UpdateUser::class)->handle($actor, $user, mirrorData($user, ['admin']));
+    expect($user->fresh()->is_admin)->toBeTrue();
+});
+
+it('denies create for actors who are not an active admin', function (Closure $makeActor) {
+    $actor = $makeActor();
+
+    expect(fn () => app(CreateUser::class)->handle($actor, newAdminData()))->toThrow(AuthorizationException::class);
+    expect(User::query()->where('email', 'neu@example.test')->exists())->toBeFalse();
+})->with([
+    'no admin' => [fn () => User::factory()->create()],
+    'inactive admin' => [fn () => User::factory()->admin()->inactive()->create()],
+]);
+
+it('does not deactivate or demote the last active admin', function (Closure $change) {
+    $actor = staleAdmin();
+    $last = User::factory()->admin()->create(['name' => 'Letzte']);
+
+    $errors = flagErrors(fn () => $change($actor, $last));
+
+    expect($errors['is_admin'][0])->toBe(__('pms.user.notifications.last_admin.body'))
+        ->and($last->fresh()->is_active)->toBeTrue()
+        ->and($last->fresh()->is_admin)->toBeTrue()
+        ->and($last->fresh()->hasRole('admin'))->toBeTrue()
+        ->and($last->fresh()->name)->toBe('Letzte');
+})->with([
+    'SetUserActive' => [fn () => fn (User $a, User $u) => app(SetUserActive::class)->handle($a, $u, false)],
+    'UpdateUser deactivate' => [fn () => fn (User $a, User $u) => app(UpdateUser::class)
+        ->handle($a, $u, mirrorData($u, ['admin'], ['is_active' => false, 'name' => 'Anders']))],
+    'UpdateUser role removal' => [fn () => fn (User $a, User $u) => app(UpdateUser::class)
+        ->handle($a, $u, mirrorData($u, ['reception'], ['name' => 'Anders']))],
+]);
+
+it('locks the admin rows before writing the user on update', function () {
+    $actor = User::factory()->admin()->create();
+    $other = User::factory()->admin()->create();
+    DB::enableQueryLog();
+
+    app(UpdateUser::class)->handle($actor, $other, mirrorData($other, ['admin'], ['is_active' => false]));
+
+    $queries = collect(DB::getQueryLog())->pluck('query');
+    DB::disableQueryLog();
+    $lock = $queries->search(fn ($q) => str_ends_with($q, 'for update'));
+    $write = $queries->search(fn ($q) => str_starts_with($q, 'update `users`'));
+    expect($lock)->not->toBeFalse()->and($lock)->toBeLessThan($write);
 });

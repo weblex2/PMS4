@@ -25,6 +25,11 @@ function userData(array $data = []): array
     ], $data);
 }
 
+function actingAdmin(): User
+{
+    return User::factory()->admin()->create();
+}
+
 function makeHouse(string $name, bool $active = true): House
 {
     return House::factory()->create(['name' => $name, 'is_active' => $active]);
@@ -45,7 +50,7 @@ it('creates a user with roles, houses and hashed password', function () {
     $a = makeHouse('A');
     $b = makeHouse('B', false);
 
-    $user = app(CreateUser::class)->handle(userData(['houses' => [$a->id, $b->id], 'locale' => 'en']));
+    $user = app(CreateUser::class)->handle(actingAdmin(), userData(['houses' => [$a->id, $b->id], 'locale' => 'en']));
 
     expect($user->exists)->toBeTrue()
         ->and(Hash::check('geheim1234', $user->fresh()->password))->toBeTrue()
@@ -56,13 +61,13 @@ it('creates a user with roles, houses and hashed password', function () {
 });
 
 it('rejects invalid create input', function (array $data, string $key, ?string $message) {
-    $errors = errorsOf(fn () => app(CreateUser::class)->handle(userData($data)));
+    $errors = errorsOf(fn () => app(CreateUser::class)->handle(actingAdmin(), userData($data)));
 
     expect($errors)->toHaveKey($key);
     if ($message) {
         expect($errors[$key][0])->toBe($message);
     }
-    expect(User::query()->count())->toBe(0);
+    expect(User::query()->where('is_admin', false)->count())->toBe(0);
 })->with([
     'password short' => [['password' => '1234567', 'password_confirmation' => '1234567'], 'password', 'Das Passwort muss mindestens 8 Zeichen lang sein.'],
     'password mismatch' => [['password_confirmation' => 'anders1234'], 'password', null],
@@ -76,7 +81,7 @@ it('rejects invalid create input', function (array $data, string $key, ?string $
 it('rejects a duplicate email', function () {
     User::factory()->create(['email' => 'erika@example.test']);
 
-    $errors = errorsOf(fn () => app(CreateUser::class)->handle(userData()));
+    $errors = errorsOf(fn () => app(CreateUser::class)->handle(actingAdmin(), userData()));
 
     expect($errors)->toHaveKey('email');
 });
@@ -84,7 +89,7 @@ it('rejects a duplicate email', function () {
 it('audits roles and houses on create without password', function () {
     $a = makeHouse('A');
 
-    $user = app(CreateUser::class)->handle(userData(['roles' => ['reception', 'accounting'], 'houses' => [$a->id]]));
+    $user = app(CreateUser::class)->handle(actingAdmin(), userData(['roles' => ['reception', 'accounting'], 'houses' => [$a->id]]));
 
     $roles = Audit::query()->where('event', 'roles_synced')->where('auditable_id', $user->id)->first();
     $houses = Audit::query()->where('event', 'houses_synced')->where('auditable_id', $user->id)->first();
@@ -103,7 +108,7 @@ it('leaves no half-created user when the sync fails', function () {
     app(Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
 
     try {
-        $user = app(CreateUser::class)->handle(userData());
+        $user = app(CreateUser::class)->handle(actingAdmin(), userData());
     } catch (Throwable) {
     }
 
@@ -194,7 +199,7 @@ it('audits role and house changes only when something changes', function () {
     $admin = User::factory()->admin()->create();
     $a = makeHouse('A');
     $b = makeHouse('B');
-    $user = app(CreateUser::class)->handle(userData(['houses' => [$a->id]]));
+    $user = app(CreateUser::class)->handle(actingAdmin(), userData(['houses' => [$a->id]]));
     Audit::query()->where('auditable_id', $user->id)->whereIn('event', ['roles_synced', 'houses_synced'])->count();
     $before = Audit::query()->whereIn('event', ['roles_synced', 'houses_synced'])->count();
 
