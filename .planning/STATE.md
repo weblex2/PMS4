@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 status: verifying
 stopped_at: Completed 01.1-12-PLAN.md
-last_updated: "2026-12-07T20:43:41.198Z"
+last_updated: "2026-12-07T20:43:47.245Z"
 last_activity: 2026-12-07
 progress:
   total_phases: 12
@@ -86,6 +86,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 - [Phase 01.1]: Delegation nur über DelegationRules; beide Schreib-Actions sperren zuerst Akteur und Ziel
 - [Phase 01.1]: Rechteverlust bei offener Matrix endet mit 403 (Filament-Prüfung je Anfrage bleibt)
 - [Phase 01.1]: Benutzerrechte listet je Haus nur Mitglieder (auch für Admins); Ziel ohne Mitgliedschaft ergibt 403
+- [Phase 01.1]: Spatie entfernt (Migration 100005 live); CLAUDE.md-Patch in .planning/ops noch anzuwenden
 
 ### Pending Todos
 
