@@ -188,5 +188,64 @@ return [
             'operations' => 'Betrieb',
             'logo' => 'Logo',
         ],
+        'fields' => [
+            'name' => 'Name des Hauses',
+            'is_active' => 'Aktiv',
+            'street' => 'Straße und Hausnummer',
+            'zip' => 'PLZ',
+            'city' => 'Ort',
+            'country' => 'Land',
+            'tax_number' => 'Steuernummer',
+            'vat_id' => 'USt-IdNr.',
+            'currency' => 'Währung',
+            'timezone' => 'Zeitzone',
+            'check_in_time' => 'Check-in ab',
+            'check_out_time' => 'Check-out bis',
+            'logo_path' => 'Logo',
+        ],
+        'helpers' => [
+            'is_active' => 'Inaktive Häuser erscheinen nicht im Hausumschalter.',
+            'vat_id' => 'Beispiel: DE123456789',
+            'logo' => 'PNG, JPG oder WebP, höchstens 2 MB.',
+        ],
+        'notifications' => [
+            'created' => [
+                'title' => 'Haus angelegt',
+                'body' => 'Die Datenbank für „:name“ wurde eingerichtet.',
+            ],
+            'saved' => [
+                'title' => 'Haus gespeichert',
+            ],
+            'activated' => [
+                'title' => 'Haus aktiviert',
+            ],
+            'failed' => [
+                'title' => 'Haus konnte nicht angelegt werden',
+                'body' => 'Die Datenbank für das Haus konnte nicht eingerichtet werden. Bitte informieren Sie einen Administrator.',
+            ],
+        ],
+        'modal' => [
+            'deactivate' => [
+                'heading' => 'Haus deaktivieren',
+                'body' => '„:name“ erscheint danach nicht mehr im Hausumschalter. Alle Daten bleiben erhalten.',
+                'confirm' => 'Haus deaktivieren',
+                'cancel' => 'Haus behalten',
+            ],
+        ],
+    ],
+    'country' => [
+        'DE' => 'Deutschland',
+        'AT' => 'Österreich',
+        'CH' => 'Schweiz',
+        'IT' => 'Italien',
+        'FR' => 'Frankreich',
+        'NL' => 'Niederlande',
+        'ES' => 'Spanien',
+        'CZ' => 'Tschechien',
+        'PL' => 'Polen',
+    ],
+    'currency' => [
+        'EUR' => 'Euro (EUR)',
+        'CHF' => 'Schweizer Franken (CHF)',
     ],
 ];

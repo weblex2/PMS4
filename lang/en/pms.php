@@ -188,5 +188,64 @@ return [
             'operations' => 'Operations',
             'logo' => 'Logo',
         ],
+        'fields' => [
+            'name' => 'House name',
+            'is_active' => 'Active',
+            'street' => 'Street and number',
+            'zip' => 'Postal code',
+            'city' => 'City',
+            'country' => 'Country',
+            'tax_number' => 'Tax number',
+            'vat_id' => 'VAT ID',
+            'currency' => 'Currency',
+            'timezone' => 'Time zone',
+            'check_in_time' => 'Check-in from',
+            'check_out_time' => 'Check-out until',
+            'logo_path' => 'Logo',
+        ],
+        'helpers' => [
+            'is_active' => 'Inactive houses do not appear in the house switcher.',
+            'vat_id' => 'Example: DE123456789',
+            'logo' => 'PNG, JPG or WebP, 2 MB at most.',
+        ],
+        'notifications' => [
+            'created' => [
+                'title' => 'House created',
+                'body' => 'The database for “:name” has been set up.',
+            ],
+            'saved' => [
+                'title' => 'House saved',
+            ],
+            'activated' => [
+                'title' => 'House activated',
+            ],
+            'failed' => [
+                'title' => 'House could not be created',
+                'body' => 'The database for the house could not be set up. Please contact an administrator.',
+            ],
+        ],
+        'modal' => [
+            'deactivate' => [
+                'heading' => 'Deactivate house',
+                'body' => '“:name” will no longer appear in the house switcher afterwards. All data is kept.',
+                'confirm' => 'Deactivate house',
+                'cancel' => 'Keep house',
+            ],
+        ],
+    ],
+    'country' => [
+        'DE' => 'Germany',
+        'AT' => 'Austria',
+        'CH' => 'Switzerland',
+        'IT' => 'Italy',
+        'FR' => 'France',
+        'NL' => 'Netherlands',
+        'ES' => 'Spain',
+        'CZ' => 'Czechia',
+        'PL' => 'Poland',
+    ],
+    'currency' => [
+        'EUR' => 'Euro (EUR)',
+        'CHF' => 'Swiss franc (CHF)',
     ],
 ];
