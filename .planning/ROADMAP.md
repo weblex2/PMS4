@@ -74,24 +74,29 @@ Plans:
 **Goal:** Rollen sind selbst anlegbare Rechte-Vorlagen; je Benutzer und Haus lassen sich einzelne Rechte zusätzlich erlauben oder entziehen; das Vergeben von Rechten ist selbst ein delegierbares Recht (D-R18). Ersetzt AUTH-05/06 aus Phase 11.
 **Requirements**: AUTH-05, AUTH-06 (neu gefasst in der Discuss-Phase)
 **Depends on:** Phase 1
-**Plans:** 11 plans
+**Plans:** 14 plans
+**Entscheidungen:** D-01 bis D-24 (`01.1-CONTEXT.md`)
 
 Plans:
-- [ ] 01.1-01-PLAN.md — Test-Guard, Schema, additive Live-Migration (Wave 1)
-- [ ] 01.1-02-PLAN.md — Modell, Katalog, Resolver (Wave 2)
-- [ ] 01.1-03-PLAN.md — Startrollen und Datenübernahme (live) (Wave 3)
-- [ ] 01.1-04-PLAN.md — Admin-Flag (Wave 4)
-- [ ] 01.1-05-PLAN.md — Globale Rollen entfernen (Wave 5)
-- [ ] 01.1-06-PLAN.md — Hausentzug, Dashboard-Hinweis (Wave 6)
-- [ ] 01.1-07-PLAN.md — Actions für Rollen-Vorlagen und Delegation (Wave 7)
-- [ ] 01.1-08-PLAN.md — Rollen-Oberfläche und Rechte-Matrix (Wave 8)
-- [ ] 01.1-09-PLAN.md — Benutzerrechte-Oberfläche (Wave 9)
-- [ ] 01.1-10-PLAN.md — Abnahme (Checkpoint) (Wave 10)
-- [ ] 01.1-11-PLAN.md — Spatie-Abbau und Doku (Wave 11)
+- [ ] 01.1-01-PLAN.md — Test-Guard, Admin-Prüfskript, Schema, additive Live-Migration (Wave 1)
+- [ ] 01.1-02-PLAN.md — Modell, Katalog, Resolver (D-22, D-23) (Wave 2)
+- [ ] 01.1-03-PLAN.md — Startrollen und Datenübernahme (live, Migration 100004) (Wave 3)
+- [ ] 01.1-04-PLAN.md — Admin-Flag: Schutzregeln und Schreibwege (Wave 4)
+- [ ] 01.1-05-PLAN.md — Admin-Prüfungen und Oberfläche auf is_admin (D-24) (Wave 5)
+- [ ] 01.1-06-PLAN.md — Benutzerverwaltung ohne globale Rollen (Wave 6)
+- [ ] 01.1-07-PLAN.md — Enum und HasRoles entfernen (Wave 7)
+- [ ] 01.1-08-PLAN.md — Hausentzug, Dashboard-Hinweis (Wave 8)
+- [ ] 01.1-09-PLAN.md — Actions für Rollen-Vorlagen (Wave 9)
+- [ ] 01.1-10-PLAN.md — Delegations-Actions (Wave 10)
+- [ ] 01.1-11-PLAN.md — Rollen-Oberfläche und Rechte-Matrix (Wave 11)
+- [ ] 01.1-12-PLAN.md — Benutzerrechte-Oberfläche (Wave 12)
+- [ ] 01.1-13-PLAN.md — Abnahme und Freigabe Spatie-Abbau (zwei Checkpoints) (Wave 13)
+- [ ] 01.1-14-PLAN.md — Spatie-Abbau und Doku (Wave 14)
 
 ### Phase 2: API & MCP-Grundlage
 **Goal**: Das PMS lässt sich über eine versionierte REST-API und einen MCP-Server steuern; Zugriff nur mit Token, mit den Rechten der Rolle des Benutzers; alle Phase-1-Funktionen (Häuser, Benutzer, Hauswahl) sind darüber nutzbar.
 **Depends on**: Phase 01.1
+**Übertrag aus 01.1 (D-07)**: Ohne Leserecht liefert die API 403; Prüfung über `EffectivePermissions`, Delegation über `DelegationRules` (mit Test)
 **Requirements**: API-01, API-02, API-03, API-04, API-05, API-06, MCP-01, MCP-02, MCP-03
 **Success Criteria** (what must be TRUE):
   1. Admin kann API-Tokens je Benutzer erstellen und widerrufen; ein Token trägt genau die Rechte der Rollen seines Benutzers; ein widerrufener oder fehlender Token führt zu 401
