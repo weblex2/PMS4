@@ -69,9 +69,19 @@ Plans:
 
 *Hinweis Rechte:* Phase 1 kennt nur die vier festen Rollen mit grob codierten Zugriffsregeln (Policies je Rolle). Die feingranulare Rechte-Matrix folgt in Phase 11 (AUTH-05/06), weil erst dann alle Ressourcen und damit alle Permissions existieren; jede Phase benennt ihre Permissions ab Phase 3 nach dem Schema `<ressource>.<aktion>` vor.
 
+### Phase 01.1: Rollen und Rechte (INSERTED)
+
+**Goal:** Rollen sind selbst anlegbare Rechte-Vorlagen; je Benutzer und Haus lassen sich einzelne Rechte zusätzlich erlauben oder entziehen; das Vergeben von Rechten ist selbst ein delegierbares Recht (D-R18). Ersetzt AUTH-05/06 aus Phase 11.
+**Requirements**: AUTH-05, AUTH-06 (neu gefasst in der Discuss-Phase)
+**Depends on:** Phase 1
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 01.1 to break down)
+
 ### Phase 2: API & MCP-Grundlage
 **Goal**: Das PMS lässt sich über eine versionierte REST-API und einen MCP-Server steuern; Zugriff nur mit Token, mit den Rechten der Rolle des Benutzers; alle Phase-1-Funktionen (Häuser, Benutzer, Hauswahl) sind darüber nutzbar.
-**Depends on**: Phase 1
+**Depends on**: Phase 01.1
 **Requirements**: API-01, API-02, API-03, API-04, API-05, API-06, MCP-01, MCP-02, MCP-03
 **Success Criteria** (what must be TRUE):
   1. Admin kann API-Tokens je Benutzer erstellen und widerrufen; ein Token trägt genau die Rechte der Rollen seines Benutzers; ein widerrufener oder fehlender Token führt zu 401
