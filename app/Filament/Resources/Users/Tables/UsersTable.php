@@ -2,12 +2,17 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use App\Actions\Users\SetUserActive;
 use App\Enums\Role;
 use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -46,9 +51,36 @@ class UsersTable
             ->defaultSort('name')
             ->paginationPageOptions([10, 25, 50])
             ->defaultPaginationPageOption(25)
+            ->filters([
+                SelectFilter::make('role')->label(__('pms.user.filters.role'))
+                    ->options(collect(Role::cases())->mapWithKeys(fn (Role $role): array => [$role->value => $role->label()])->all())
+                    ->query(fn (Builder $query, array $data): Builder => filled($data['value'] ?? null)
+                        ? $query->role($data['value'])
+                        : $query),
+                TernaryFilter::make('is_active')->label(__('pms.user.filters.status'))
+                    ->placeholder(__('pms.common.all'))
+                    ->trueLabel(__('pms.common.active'))
+                    ->falseLabel(__('pms.common.inactive')),
+            ])
             ->recordActions([
                 EditAction::make()->label(__('pms.common.edit')),
+                Action::make('deactivate')->label(__('pms.common.deactivate'))->color('danger')
+                    ->visible(fn (User $record): bool => $record->is_active && ! $record->is(auth()->user()))
+                    ->requiresConfirmation()
+                    ->modalHeading(__('pms.user.modal.deactivate.heading'))
+                    ->modalDescription(fn (User $record): string => __('pms.user.modal.deactivate.body', ['name' => $record->name]))
+                    ->modalSubmitActionLabel(__('pms.user.modal.deactivate.confirm'))
+                    ->modalCancelActionLabel(__('pms.user.modal.deactivate.cancel'))
+                    ->action(fn (User $record) => app(SetUserActive::class)->handle(auth()->user(), $record, false)),
+                Action::make('activate')->label(__('pms.common.activate'))
+                    ->visible(fn (User $record): bool => ! $record->is_active)
+                    ->action(function (User $record): void {
+                        app(SetUserActive::class)->handle(auth()->user(), $record, true);
+                        Notification::make()->title(__('pms.user.notifications.activated.title'))->success()->send();
+                    }),
             ])
-            ->toolbarActions([]);
+            ->toolbarActions([])
+            ->emptyStateHeading(__('pms.user.empty.heading'))
+            ->emptyStateDescription(__('pms.user.empty.body'));
     }
 }
