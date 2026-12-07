@@ -451,4 +451,30 @@ return [
             ],
         ],
     ],
+    'rights_matrix' => [
+        'heading' => 'Rights matrix',
+        'note' => 'Administrators always have all rights and therefore do not appear in the matrix. Changes apply immediately.',
+        'cell_label' => '“:right” for “:role”',
+        'state' => [
+            'allowed' => 'allowed',
+            'denied' => 'not allowed',
+        ],
+        'notifications' => [
+            'saved' => [
+                'title' => 'Matrix saved',
+                'body' => '“:right” is now :state for “:role”.',
+            ],
+        ],
+    ],
+    'user_rights' => [
+        'columns' => [
+            'right' => 'Right',
+        ],
+        'notifications' => [
+            'denied' => [
+                'title' => 'No permission',
+                'body' => 'You are not allowed to make this change. Contact an administrator if needed.',
+            ],
+        ],
+    ],
 ];

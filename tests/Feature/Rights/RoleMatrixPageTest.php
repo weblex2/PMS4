@@ -24,8 +24,9 @@ it('shows one row per catalog key and one column per role, without an admin colu
         ->assertSee('Benutzer ansehen')
         ->assertSee('Protokoll')
         ->assertSee('Administratoren haben immer alle Rechte und erscheinen deshalb nicht in der Matrix.')
-        ->assertSee('Zurück zu den Rollen')
-        ->assertCountTableRecords(count(PermissionCatalog::keys()));
+        ->assertSee('Zurück zu den Rollen');
+
+    expect($component->instance()->getTableRecords())->toHaveCount(count(PermissionCatalog::keys()));
 
     $columns = array_keys($component->instance()->getTable()->getColumns());
     $roleColumns = AccessRole::query()->orderBy('name')->pluck('id')->map(fn (int $id) => "role_{$id}")->all();
