@@ -248,4 +248,42 @@ return [
         'EUR' => 'Euro (EUR)',
         'CHF' => 'Schweizer Franken (CHF)',
     ],
+    'user' => [
+        'model' => 'Benutzer',
+        'plural' => 'Benutzer',
+        'list' => [
+            'heading' => 'Benutzer',
+        ],
+        'actions' => [
+            'create' => 'Benutzer anlegen',
+            'save' => 'Benutzer speichern',
+            'deactivate' => 'Benutzer deaktivieren',
+            'activate' => 'Benutzer aktivieren',
+        ],
+        'columns' => [
+            'name' => 'Name',
+            'email' => 'E-Mail-Adresse',
+            'roles' => 'Rollen',
+            'houses' => 'Häuser',
+            'houses_more' => '+:count',
+            'two_factor' => '2FA',
+            'two_factor_on' => '2FA eingeschaltet',
+            'two_factor_off' => '2FA aus',
+            'status' => 'Status',
+        ],
+        'filters' => [
+            'role' => 'Rolle',
+            'status' => 'Status',
+        ],
+        'empty' => [
+            'heading' => 'Noch keine Benutzer',
+            'body' => 'Legen Sie einen Benutzer an und weisen Sie Rolle und Haus zu.',
+        ],
+        'sections' => [
+            'access' => 'Zugang',
+            'roles' => 'Rollen',
+            'houses' => 'Häuser',
+            'preferences' => 'Einstellungen',
+        ],
+    ],
 ];
