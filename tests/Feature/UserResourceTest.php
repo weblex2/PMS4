@@ -1,18 +1,16 @@
 <?php
 
-use App\Enums\Role;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Models\House;
 use App\Models\User;
-use Database\Seeders\RoleSeeder;
 use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
 beforeEach(function () {
-    $this->seed(RoleSeeder::class);
     Filament::setCurrentPanel('admin');
 });
 
@@ -38,15 +36,15 @@ it('lets admins open list, create and edit pages', function () {
     $this->get("/admin/users/{$user->id}/edit")->assertOk();
 });
 
-it('denies non-admin roles', function (Role $role) {
+it('denies non-admin roles', function (string $role) {
     $user = User::factory()->create();
-    $this->actingAs(User::factory()->withRole($role)->create());
+    $this->actingAs(User::factory()->withRoleIn(House::factory()->create(), startRole($role))->create());
 
     $this->get('/admin/users')->assertForbidden();
     $this->get('/admin/users/create')->assertForbidden();
     $this->get("/admin/users/{$user->id}/edit")->assertForbidden();
     $this->get('/admin')->assertDontSee('/admin/users');
-})->with([Role::Reception, Role::Housekeeping, Role::Accounting]);
+})->with(['Rezeption', 'Housekeeping', 'Buchhaltung']);
 
 it('creates a user with house and locale and points to the rights page', function () {
     $house = House::factory()->create();
@@ -60,7 +58,7 @@ it('creates a user with house and locale and points to the rights page', functio
             ->body('Rollen je Haus vergeben Sie unter Benutzerrechte.'));
 
     $user = User::query()->where('email', 'rita@example.com')->firstOrFail();
-    expect($user->getRoleNames())->toBeEmpty()
+    expect($user->rolesInHouse($house->id)->count())->toBe(0)
         ->and($user->houses()->pluck('houses.id')->all())->toBe([$house->id])
         ->and($user->locale)->toBe('en');
 });
@@ -89,11 +87,13 @@ it('creates a user without role and house with a plain notification', function (
         ->assertHasNoFormErrors()
         ->assertNotified(Notification::make()->success()->title('Benutzer angelegt'));
 
-    expect(User::query()->where('email', 'rita@example.com')->firstOrFail()->getRoleNames())->toBeEmpty();
+    $user = User::query()->where('email', 'rita@example.com')->firstOrFail();
+    expect(DB::table('user_house_roles')->where('user_id', $user->id)->count())->toBe(0);
 });
 
 it('updates another user and keeps the password when left empty', function () {
-    $user = User::factory()->withRole(Role::Reception)->create();
+    $house = House::factory()->create();
+    $user = User::factory()->withRoleIn($house, startRole('Rezeption'))->create();
     $hash = $user->password;
     $this->actingAs(User::factory()->admin()->create());
 
@@ -105,7 +105,7 @@ it('updates another user and keeps the password when left empty', function () {
 
     $user->refresh();
     expect($user->name)->toBe('Neu')
-        ->and($user->hasRole(Role::Reception->value))->toBeTrue()
+        ->and($user->rolesInHouse($house->id)->pluck('access_roles.id')->all())->toBe([startRole('Rezeption')->id])
         ->and($user->password)->toBe($hash);
 });
 

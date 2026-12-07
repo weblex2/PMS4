@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\Role;
+use App\Models\House;
 use App\Models\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
@@ -40,18 +40,18 @@ it('shows all navigation entries to admins', function () {
     expect(navigationLabels($html))->toContain('Dashboard', 'Häuser', 'Benutzer');
 });
 
-it('hides administration from non-admin roles and denies direct access', function (Role $role) {
-    $this->actingAs(User::factory()->withRole($role)->create());
+it('hides administration from non-admin roles and denies direct access', function (string $role) {
+    $this->actingAs(User::factory()->withRoleIn(House::factory()->create(), startRole($role))->create());
 
     $labels = navigationLabels($this->get('/admin')->assertOk()->getContent());
 
     expect($labels)->toContain('Dashboard')->not->toContain('Häuser')->not->toContain('Benutzer');
     $this->get('/admin/houses')->assertForbidden();
     $this->get('/admin/users')->assertForbidden();
-})->with([Role::Reception, Role::Housekeeping, Role::Accounting]);
+})->with(['Rezeption', 'Housekeeping', 'Buchhaltung']);
 
 it('shows the english 403 to an active reception user with locale en', function () {
-    $user = User::factory()->withRole(Role::Reception)->create(['locale' => 'en']);
+    $user = User::factory()->withRoleIn(House::factory()->create(), startRole('Rezeption'))->create(['locale' => 'en']);
 
     $this->actingAs($user)->get('/admin/users')
         ->assertForbidden()
@@ -60,7 +60,7 @@ it('shows the english 403 to an active reception user with locale en', function 
 
 it('shows the german 403 to an inactive user with locale en', function () {
     // Filament Authenticate läuft vor SetLocale (dokumentiertes Verhalten).
-    $user = User::factory()->inactive()->withRole(Role::Reception)->create(['locale' => 'en']);
+    $user = User::factory()->inactive()->withRoleIn(House::factory()->create(), startRole('Rezeption'))->create(['locale' => 'en']);
 
     $this->actingAs($user)->get('/admin/users')
         ->assertForbidden()

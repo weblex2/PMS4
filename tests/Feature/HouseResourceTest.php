@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\Role;
 use App\Filament\Resources\Houses\Pages\CreateHouse;
 use App\Filament\Resources\Houses\Pages\EditHouse;
 use App\Filament\Resources\Houses\Pages\ListHouses;
@@ -42,15 +41,15 @@ it('lets admins open list, create and edit pages', function () {
     $this->get("/admin/houses/{$house->id}/edit")->assertOk();
 });
 
-it('denies non-admin roles', function (Role $role) {
+it('denies non-admin roles', function (string $role) {
     $house = House::factory()->create();
-    $this->actingAs(User::factory()->withRole($role)->create());
+    $this->actingAs(User::factory()->withRoleIn(House::factory()->create(), startRole($role))->create());
 
     $this->get('/admin/houses')->assertForbidden();
     $this->get('/admin/houses/create')->assertForbidden();
     $this->get("/admin/houses/{$house->id}/edit")->assertForbidden();
     $this->get('/admin')->assertDontSee('/admin/houses');
-})->with([Role::Reception, Role::Housekeeping, Role::Accounting]);
+})->with(['Rezeption', 'Housekeeping', 'Buchhaltung']);
 
 it('creates a house with all master data', function () {
     $this->actingAs(User::factory()->admin()->create());

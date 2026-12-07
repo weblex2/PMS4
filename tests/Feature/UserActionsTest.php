@@ -6,11 +6,9 @@ use App\Actions\Users\UpdateUser;
 use App\Models\Audit;
 use App\Models\House;
 use App\Models\User;
-use Database\Seeders\RoleSeeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
-
-beforeEach(fn () => $this->seed(RoleSeeder::class));
 
 function userData(array $data = []): array
 {
@@ -22,6 +20,11 @@ function userData(array $data = []): array
         'houses' => [],
         'locale' => 'de',
     ], $data);
+}
+
+function houseRoleCount(User $user): int
+{
+    return DB::table('user_house_roles')->where('user_id', $user->id)->count();
 }
 
 function actingAdmin(): User
@@ -53,7 +56,7 @@ it('creates a user without roles but with houses and hashed password', function 
 
     expect($user->exists)->toBeTrue()
         ->and(Hash::check('geheim1234', $user->fresh()->password))->toBeTrue()
-        ->and($user->getRoleNames())->toBeEmpty()
+        ->and(houseRoleCount($user))->toBe(0)
         ->and($user->houses()->pluck('houses.id')->sort()->values()->all())->toBe([$a->id, $b->id])
         ->and($user->fresh()->is_active)->toBeTrue()
         ->and($user->fresh()->locale)->toBe('en');
@@ -86,13 +89,13 @@ it('rejects a duplicate email', function () {
 it('ignores a smuggled roles field on create and update', function () {
     $admin = actingAdmin();
     $user = app(CreateUser::class)->handle($admin, userData(['roles' => ['reception']]));
-    expect($user->fresh()->getRoleNames())->toBeEmpty();
+    expect(houseRoleCount($user))->toBe(0);
 
     app(UpdateUser::class)->handle($admin, $user, [
         'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'locale' => 'de', 'roles' => ['accounting'],
     ]);
 
-    expect($user->fresh()->getRoleNames())->toBeEmpty()
+    expect(houseRoleCount($user))->toBe(0)
         ->and(Audit::query()->where('event', 'roles_synced')->count())->toBe(0);
 });
 
@@ -125,7 +128,7 @@ it('leaves no half-created user when a later step fails', function () {
 
 it('updates name and keeps the password when empty', function () {
     $admin = User::factory()->admin()->create();
-    $user = User::factory()->withRole(App\Enums\Role::Reception)->create(['email' => 'u@example.test']);
+    $user = User::factory()->create(['email' => 'u@example.test']);
     $hash = $user->password;
 
     app(UpdateUser::class)->handle($admin, $user, [
@@ -139,7 +142,7 @@ it('updates name and keeps the password when empty', function () {
 
 it('changes the password when given', function () {
     $admin = User::factory()->admin()->create();
-    $user = User::factory()->withRole(App\Enums\Role::Reception)->create();
+    $user = User::factory()->create();
 
     app(UpdateUser::class)->handle($admin, $user, [
         'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'password' => 'neuespass1', 'password_confirmation' => 'neuespass1',
@@ -151,7 +154,7 @@ it('changes the password when given', function () {
 
 it('rejects a too short new password on update', function () {
     $admin = User::factory()->admin()->create();
-    $user = User::factory()->withRole(App\Enums\Role::Reception)->create();
+    $user = User::factory()->create();
 
     $errors = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $user, [
         'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'password' => '123', 'password_confirmation' => '123',

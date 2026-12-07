@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\AccessRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -8,6 +9,12 @@ pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->afterEach(fn () => dropTestHouseDatabases())
     ->in('Feature');
+
+/** Startrolle aus Migration 100004. */
+function startRole(string $name): AccessRole
+{
+    return AccessRole::query()->where('name', $name)->firstOrFail();
+}
 
 /**
  * Drops all house databases with the test prefix (see .planning/phase-1/TEST-STRATEGY.md).

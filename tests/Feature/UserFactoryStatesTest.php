@@ -1,7 +1,8 @@
 <?php
 
-use App\Enums\Role;
+use App\Models\House;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 it('creates active german users by default', function () {
     $user = User::factory()->make();
@@ -17,9 +18,11 @@ it('creates inactive users', function () {
 });
 
 it('creates users with a given role', function () {
-    $user = User::factory()->withRole(Role::Reception)->create();
+    $house = House::factory()->create();
+    $user = User::factory()->withRoleIn($house, startRole('Rezeption'))->create();
 
-    expect($user->fresh()->hasRole(Role::Reception->value))->toBeTrue()
+    expect($user->rolesInHouse($house->id)->pluck('name')->all())->toBe(['Rezeption'])
+        ->and($user->hasHouse($house))->toBeTrue()
         ->and($user->fresh()->is_admin)->toBeFalse();
 });
 
@@ -28,5 +31,5 @@ it('creates admins through the flag only', function () {
 
     expect($user->fresh()->is_admin)->toBeTrue()
         ->and($user->is_admin)->toBeTrue()
-        ->and($user->fresh()->getRoleNames())->toBeEmpty();
+        ->and(DB::table('user_house_roles')->count())->toBe(0);
 });

@@ -14,18 +14,22 @@ use App\Filament\Resources\Users\UserResource;
 use App\Models\House;
 use App\Models\Audit;
 use App\Models\User;
-use Database\Seeders\RoleSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
-use Spatie\Permission\Models\Role as SpatieRole;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
 beforeEach(function () {
-    $this->seed(RoleSeeder::class);
     Filament::setCurrentPanel('admin');
 });
+
+/** Alt-Zuordnung direkt in den Spatie-Tabellen (bestehen bis Plan 14). */
+function giveLegacyAdminRole(User $user): void
+{
+    $roleId = DB::table('roles')->insertGetId(['name' => 'admin', 'guard_name' => 'web']);
+    DB::table('model_has_roles')->insert(['role_id' => $roleId, 'model_type' => User::class, 'model_id' => $user->id]);
+}
 
 function flagErrors(callable $fn): array
 {
@@ -139,7 +143,7 @@ it('sets the flag on create and update only when it is passed', function () {
 
     $user = app(CreateUser::class)->handle($actor, newAdminData());
     expect($user->fresh()->is_admin)->toBeTrue()
-        ->and($user->fresh()->getRoleNames())->toBeEmpty();
+        ->and(DB::table('user_house_roles')->where('user_id', $user->id)->count())->toBe(0);
 
     app(UpdateUser::class)->handle($actor, $user, updateData($user));
     expect($user->fresh()->is_admin)->toBeTrue();
@@ -214,8 +218,7 @@ it('treats a user with only the flag as admin everywhere', function () {
 
 it('does not treat a user with only the spatie role as admin', function () {
     $user = User::factory()->create();
-    SpatieRole::findOrCreate('admin', 'web');
-    $user->assignRole('admin');
+    giveLegacyAdminRole($user);
     $this->actingAs($user);
 
     expect(UserResource::canViewAny())->toBeFalse()
@@ -312,11 +315,10 @@ it('has an administrator column and ternary filter', function () {
         ->assertCanNotSeeTableRecords([$admin]);
 });
 
-// Bestandsadmins tragen bis Plan 07 noch die Spatie-Rolle admin, für die es keinen Enum-Case mehr gibt.
+// Bestandsadmins haben bis Plan 14 noch Alt-Zeilen in den Spatie-Tabellen.
 it('lists and saves a user who still has the legacy spatie admin role', function () {
     $admin = User::factory()->admin()->create();
-    SpatieRole::findOrCreate('admin', 'web');
-    $admin->assignRole('admin');
+    giveLegacyAdminRole($admin);
     $this->actingAs($admin);
 
     $this->get('/admin/users')->assertOk();

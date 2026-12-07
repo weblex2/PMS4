@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\Role;
 use App\Models\House;
 use App\Models\User;
 use App\Services\HouseDatabase;
@@ -87,8 +86,8 @@ it('translates the dashboard for english users', function () {
 });
 
 it('sets the page title and shows navigation for all roles', function () {
-    foreach (Role::cases() as $role) {
-        $user = User::factory()->withRole($role)->create();
+    foreach (['Rezeption', 'Housekeeping', 'Buchhaltung'] as $role) {
+        $user = User::factory()->withRoleIn(House::factory()->create(), startRole($role))->create();
 
         $this->actingAs($user)->get('/admin')
             ->assertOk()

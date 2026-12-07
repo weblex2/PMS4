@@ -2,11 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Enums\Role;
 use App\Models\AccessRole;
 use App\Models\House;
 use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -55,14 +53,6 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'is_active' => false,
         ]);
-    }
-
-    public function withRole(Role $role): static
-    {
-        return $this->afterCreating(function (User $user) use ($role) {
-            RoleModel::findOrCreate($role->value, 'web');
-            $user->assignRole($role->value);
-        });
     }
 
     public function withRoleIn(House $house, AccessRole $role): static
