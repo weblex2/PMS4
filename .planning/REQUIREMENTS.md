@@ -195,14 +195,14 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TEST-01 | Phase 1 | In Progress |
+| TEST-01 | Phase 1 | Complete |
 | AUTH-01 | Phase 1 | Complete |
-| AUTH-02 | Phase 1 | In Progress |
+| AUTH-02 | Phase 1 | Complete |
 | AUTH-03 | Phase 1 | Complete |
 | AUTH-04 | Phase 1 | Complete |
-| HOUSE-01 | Phase 1 | In Progress |
+| HOUSE-01 | Phase 1 | Complete |
 | HOUSE-02 | Phase 1 | Complete |
-| HOUSE-03 | Phase 1 | In Progress |
+| HOUSE-03 | Phase 1 | Complete |
 | HOUSE-04 | Phase 1 | Complete |
 | HOUSE-05 | Phase 1 | Complete |
 | HOUSE-06 | Phase 1 | Complete |

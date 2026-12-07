@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Migration auf GSD-Layout abgeschlossen; nächster Schritt `/gsd-plan-phase 1`
-last_updated: "2026-12-07T00:51:57.868Z"
+status: ready_to_plan
+stopped_at: Phase 1 complete (20/20) — ready to discuss Phase 01.1
+last_updated: 2026-12-07T08:47:13.641Z
 last_activity: 2026-12-07
 progress:
   total_phases: 11
   completed_phases: 0
   total_plans: 20
-  completed_plans: 19
+  completed_plans: 20
   percent: 0
 ---
 
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-05)
 
 **Core value:** Eine Reservierung wird nie überbucht und jede Rechnung ist GoBD-konform unveränderlich.
-**Current focus:** Phase 01 — fundament
+**Current focus:** Phase 01.1 — rollen und rechte
 
 ## Current Position
 
-Phase: 01 (fundament) — EXECUTING
-Plan: 6 of 20
-Status: Ready to execute
+Phase: 01.1
+Plan: Not started
+Status: Ready to plan
 Last activity: 2026-12-07
 
 Progress: [██████████] 95%
@@ -36,7 +36,7 @@ Progress: [██████████] 95%
 
 **Velocity:**
 
-- Total plans completed: 0
+- Total plans completed: 20
 - Average duration: -
 - Total execution time: -
 
@@ -44,7 +44,7 @@ Progress: [██████████] 95%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1 | 20 | - | - |
 
 *Updated after each plan completion*
 

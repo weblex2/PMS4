@@ -12,7 +12,7 @@ Milestone v1 (MVP) liefert in elf Phasen ein mehrhausfähiges, mehrsprachiges (D
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Fundament** - Auth, Rollen, Filament-Panel, Mehrsprachigkeit DE/EN, Audit-Log, Häuser mit eigener DB, Pest-Basis
+- [x] **Phase 1: Fundament** - Auth, Rollen, Filament-Panel, Mehrsprachigkeit DE/EN, Audit-Log, Häuser mit eigener DB, Pest-Basis (completed 2026-12-07)
 - [ ] **Phase 2: API & MCP-Grundlage** - Sanctum-Token, REST-API `/api/v1`, OpenAPI-Doku, MCP-Server, Audit und Rate-Limit für API/MCP
 - [ ] **Phase 3: Stammdaten & Inventar** - Zimmertypen, Zimmer, Betten/Units, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikelstamm, Nummernkreise
 - [ ] **Phase 4: Preise & Artikel** - Artikelmodell (Preis/Steuersatz/Konto), Ratenpläne, Saisons, Extras, City-Tax-Regel, automatische Preisberechnung
@@ -63,7 +63,7 @@ Plans:
 - [x] 01-15-PLAN.md — Häuser-Resource + Tabelle (T12c, T12d)
 - [x] 01-16-PLAN.md — Benutzer-Actions + Benutzer-Übersetzungen (T13, T13a, T13b)
 - [x] 01-17-PLAN.md — Benutzer-Resource + Tabelle (T13c, T13d, T13e)
-- [ ] 01-18-PLAN.md — Abnahmetest, Deployment, visuelle Abnahme (T99, Checkpoint)
+- [x] 01-18-PLAN.md — Abnahmetest, Deployment, visuelle Abnahme (T99, Checkpoint)
 - [x] 01-19-PLAN.md — Filament-Overrides Login/Benutzermenü/Passwort + UI-SPEC-Keys (T10c, Wave 3)
 - [x] 01-20-PLAN.md — 2FA-Texte de/en (T14b, Wave 8)
 
@@ -221,7 +221,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundament | 19/20 | In Progress|  |
+| 1. Fundament | 20/20 | Complete    | 2026-12-07 |
 | 2. API & MCP-Grundlage | 0/TBD | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
