@@ -62,11 +62,6 @@ class UserFactory extends Factory
         return $this->afterCreating(function (User $user) use ($role) {
             RoleModel::findOrCreate($role->value, 'web');
             $user->assignRole($role->value);
-
-            // Übergang bis Plan 05: Spatie-Rolle admin und is_admin bleiben gleich.
-            if ($role === Role::Admin) {
-                $user->forceFill(['is_admin' => true])->saveQuietly();
-            }
         });
     }
 
@@ -80,6 +75,6 @@ class UserFactory extends Factory
 
     public function admin(): static
     {
-        return $this->withRole(Role::Admin);
+        return $this->state(fn (array $attributes) => ['is_admin' => true]);
     }
 }

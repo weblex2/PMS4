@@ -2,9 +2,9 @@
 
 namespace App\Actions\Users;
 
-use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -26,16 +26,19 @@ final class CreateUser
 
         $validated = Validator::make($data, UserRules::forCreate(), UserRules::messages())->validate();
 
-        $roles = collect($validated['roles'])->unique()->sort()->values()->all();
+        $roles = collect($validated['roles'] ?? [])->unique()->sort()->values()->all();
         $houses = collect($validated['houses'] ?? [])->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
 
-        return DB::transaction(function () use ($actor, $validated, $roles, $houses) {
+        $admin = (bool) ($validated['is_admin'] ?? false);
+        $validated = Arr::except($validated, 'is_admin');
+
+        return DB::transaction(function () use ($actor, $validated, $roles, $houses, $admin) {
             $user = User::create(collect($validated)->only(['first_name', 'name', 'email', 'password', 'is_active', 'locale'])->all());
 
             $user->syncRoles($roles);
             $user->houses()->sync($houses);
 
-            if (in_array(Role::Admin->value, $roles, true)) {
+            if ($admin) {
                 app(SetUserAdminFlag::class)->handle($actor, $user, true);
             }
 

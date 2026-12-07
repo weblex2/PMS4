@@ -41,16 +41,16 @@ class UserForm
                     ->helperText(fn (?User $record): string => self::isOwn($record)
                         ? __('pms.user.helpers.self_deactivate') : __('pms.user.helpers.is_active')),
             ]),
+            Section::make(__('pms.user.sections.rights'))->schema([
+                Toggle::make('is_admin')->label(__('pms.user.fields.is_admin'))->default(false)
+                    ->disabled(fn (?User $record): bool => self::isOwn($record))
+                    ->helperText(fn (?User $record): string => self::isOwn($record)
+                        ? __('pms.user.helpers.self_is_admin') : __('pms.user.helpers.is_admin')),
+            ]),
             Section::make(__('pms.user.sections.roles'))->schema([
                 CheckboxList::make('roles')->label(__('pms.user.fields.roles'))
                     ->options(collect(Role::cases())->mapWithKeys(fn (Role $r): array => [$r->value => $r->label()])->all())
-                    ->required()
-                    // Gesperrte Option (eigener Admin) bleibt gültig; Selbstschutz erzwingt die Action.
-                    ->in(array_map(fn (Role $r): string => $r->value, Role::cases()))
-                    ->validationMessages(['required' => __('validation.custom.roles.min')])
-                    ->disableOptionWhen(fn (string $value, ?User $record): bool => self::isOwn($record) && $value === Role::Admin->value)
-                    ->helperText(fn (?User $record): string => self::isOwn($record)
-                        ? __('pms.user.helpers.self_admin') : __('pms.user.helpers.roles')),
+                    ->helperText(__('pms.user.helpers.roles')),
             ]),
             Section::make(__('pms.user.sections.houses'))->schema([
                 Select::make('houses')->label(__('pms.user.fields.houses'))

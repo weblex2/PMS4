@@ -15,6 +15,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Validation\ValidationException;
 
 class UsersTable
 {
@@ -26,9 +27,16 @@ class UsersTable
                 TextColumn::make('first_name')->label(__('pms.user.columns.first_name'))->searchable()->sortable(),
                 TextColumn::make('name')->label(__('pms.user.columns.name'))->searchable()->sortable()->weight(FontWeight::SemiBold),
                 TextColumn::make('email')->label(__('pms.user.columns.email'))->searchable(),
+                IconColumn::make('is_admin')->label(__('pms.user.columns.is_admin'))->boolean()
+                    ->trueIcon('heroicon-m-check-circle')
+                    ->falseIcon('heroicon-m-minus-circle')
+                    ->tooltip(fn (User $record): string => $record->is_admin
+                        ? __('pms.user.columns.is_admin_on') : __('pms.user.columns.is_admin_off'))
+                    ->extraAttributes(fn (User $record): array => ['aria-label' => $record->is_admin
+                        ? __('pms.user.columns.is_admin_on') : __('pms.user.columns.is_admin_off')]),
                 TextColumn::make('role_labels')->label(__('pms.user.columns.roles'))->badge()->color('gray')
                     ->state(fn (User $record): array => $record->roles->pluck('name')
-                        ->map(fn (string $name): string => Role::from($name)->label())->all()),
+                        ->map(fn (string $name): ?string => Role::tryFrom($name)?->label())->filter()->values()->all()),
                 TextColumn::make('house_names')->label(__('pms.user.columns.houses'))->badge()->color('gray')
                     ->state(function (User $record): array {
                         $names = $record->houses->sortBy('name')->pluck('name');
@@ -58,6 +66,10 @@ class UsersTable
                     ->query(fn (Builder $query, array $data): Builder => filled($data['value'] ?? null)
                         ? $query->role($data['value'])
                         : $query),
+                TernaryFilter::make('is_admin')->label(__('pms.user.filters.is_admin'))
+                    ->placeholder(__('pms.common.all'))
+                    ->trueLabel(__('pms.common.yes'))
+                    ->falseLabel(__('pms.common.no')),
                 TernaryFilter::make('is_active')->label(__('pms.user.filters.status'))
                     ->placeholder(__('pms.common.all'))
                     ->trueLabel(__('pms.common.active'))
@@ -72,7 +84,16 @@ class UsersTable
                     ->modalDescription(fn (User $record): string => __('pms.user.modal.deactivate.body', ['name' => $record->getFilamentName()]))
                     ->modalSubmitActionLabel(__('pms.user.modal.deactivate.confirm'))
                     ->modalCancelActionLabel(__('pms.user.modal.deactivate.cancel'))
-                    ->action(fn (User $record) => app(SetUserActive::class)->handle(auth()->user(), $record, false)),
+                    ->action(function (User $record): void {
+                        try {
+                            app(SetUserActive::class)->handle(auth()->user(), $record, false);
+                        } catch (ValidationException $e) {
+                            Notification::make()->danger()
+                                ->title(__('pms.user.notifications.last_admin.title'))
+                                ->body($e->getMessage())
+                                ->send();
+                        }
+                    }),
                 Action::make('activate')->label(__('pms.common.activate'))
                     ->visible(fn (User $record): bool => ! $record->is_active)
                     ->action(function (User $record): void {

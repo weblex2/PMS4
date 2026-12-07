@@ -58,5 +58,6 @@ return [
         'roles' => 'Rollen',
         'houses' => 'Häuser',
         'locale' => 'Sprache',
+        'is_admin' => 'Administrator',
     ],
 ];

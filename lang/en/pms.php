@@ -9,6 +9,9 @@ return [
         'houses' => 'Houses',
         'users' => 'Users',
     ],
+    'admin' => [
+        'label' => 'Administrator',
+    ],
     'roles' => [
         'admin' => 'Admin',
         'reception' => 'Reception',
@@ -24,6 +27,8 @@ return [
         'edit' => 'Edit',
         'deactivate' => 'Deactivate',
         'activate' => 'Activate',
+        'yes' => 'Yes',
+        'no' => 'No',
         'time' => ':time',
     ],
     'locale' => [
@@ -268,6 +273,9 @@ return [
             'roles' => 'Roles',
             'houses' => 'Houses',
             'houses_more' => '+:count',
+            'is_admin' => 'Administrator',
+            'is_admin_on' => 'Administrator',
+            'is_admin_off' => 'Not an administrator',
             'two_factor' => '2FA',
             'two_factor_on' => '2FA on',
             'two_factor_off' => '2FA off',
@@ -276,18 +284,21 @@ return [
         'filters' => [
             'role' => 'Role',
             'status' => 'Status',
+            'is_admin' => 'Administrator',
         ],
         'empty' => [
             'heading' => 'No users yet',
             'body' => 'Create a user and assign a role and a house.',
         ],
         'sections' => [
+            'rights' => 'Rights',
             'access' => 'Access',
             'roles' => 'Roles',
             'houses' => 'Houses',
             'preferences' => 'Preferences',
         ],
         'fields' => [
+            'is_admin' => 'Administrator',
             'first_name' => 'First name',
             'name' => 'Last name',
             'email' => 'Email address',
@@ -299,17 +310,21 @@ return [
             'locale' => 'Language',
         ],
         'helpers' => [
+            'is_admin' => 'Administrators have all rights in all houses. Only administrators can change this setting.',
+            'roles_moved' => 'Assign roles per house under User rights.',
             'password_edit' => 'Leave empty to keep the current password.',
             'is_active' => 'Deactivated users cannot sign in.',
             'roles' => 'Determines which menu items the user sees.',
             'houses' => 'Non-admins only see these houses in the house switcher. Admins always see all active houses.',
             'locale' => 'Interface language for this user.',
             'self_deactivate' => 'You cannot deactivate your own account.',
-            'self_admin' => 'You cannot remove your own Admin role.',
             'self_is_admin' => 'You cannot change your own administrator status.',
         ],
         'notifications' => [
-            'created' => ['title' => 'User created'],
+            'created' => [
+                'title' => 'User created',
+                'body_houses' => 'Assign roles per house under User rights.',
+            ],
             'saved' => ['title' => 'User saved'],
             'activated' => ['title' => 'User activated'],
             'last_admin' => [
@@ -318,6 +333,12 @@ return [
             ],
         ],
         'modal' => [
+            'remove_house' => [
+                'heading' => 'Remove assignment',
+                'body' => 'Roles and exceptions of “:name” in “:house” will be deleted. The change is recorded in the audit log.',
+                'confirm' => 'Remove house',
+                'cancel' => 'Keep assignment',
+            ],
             'deactivate' => [
                 'heading' => 'Deactivate user',
                 'body' => ':name will no longer be able to sign in afterwards. The user is kept and can be activated again.',

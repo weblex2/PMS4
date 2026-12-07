@@ -9,6 +9,9 @@ return [
         'houses' => 'Häuser',
         'users' => 'Benutzer',
     ],
+    'admin' => [
+        'label' => 'Administrator',
+    ],
     'roles' => [
         'admin' => 'Admin',
         'reception' => 'Rezeption',
@@ -24,6 +27,8 @@ return [
         'edit' => 'Bearbeiten',
         'deactivate' => 'Deaktivieren',
         'activate' => 'Aktivieren',
+        'yes' => 'Ja',
+        'no' => 'Nein',
         'time' => ':time Uhr',
     ],
     'locale' => [
@@ -268,6 +273,9 @@ return [
             'roles' => 'Rollen',
             'houses' => 'Häuser',
             'houses_more' => '+:count',
+            'is_admin' => 'Administrator',
+            'is_admin_on' => 'Administrator',
+            'is_admin_off' => 'Kein Administrator',
             'two_factor' => '2FA',
             'two_factor_on' => '2FA eingeschaltet',
             'two_factor_off' => '2FA aus',
@@ -276,18 +284,21 @@ return [
         'filters' => [
             'role' => 'Rolle',
             'status' => 'Status',
+            'is_admin' => 'Administrator',
         ],
         'empty' => [
             'heading' => 'Noch keine Benutzer',
             'body' => 'Legen Sie einen Benutzer an und weisen Sie Rolle und Haus zu.',
         ],
         'sections' => [
+            'rights' => 'Rechte',
             'access' => 'Zugang',
             'roles' => 'Rollen',
             'houses' => 'Häuser',
             'preferences' => 'Einstellungen',
         ],
         'fields' => [
+            'is_admin' => 'Administrator',
             'first_name' => 'Vorname',
             'name' => 'Nachname',
             'email' => 'E-Mail-Adresse',
@@ -299,17 +310,21 @@ return [
             'locale' => 'Sprache',
         ],
         'helpers' => [
+            'is_admin' => 'Administratoren haben in allen Häusern alle Rechte. Nur Administratoren können diese Einstellung ändern.',
+            'roles_moved' => 'Rollen je Haus vergeben Sie unter Benutzerrechte.',
             'password_edit' => 'Leer lassen, um das Passwort nicht zu ändern.',
             'is_active' => 'Deaktivierte Benutzer können sich nicht anmelden.',
             'roles' => 'Bestimmt, welche Menüpunkte der Benutzer sieht.',
             'houses' => 'Nicht-Admins sehen nur diese Häuser im Hausumschalter. Admins sehen immer alle aktiven Häuser.',
             'locale' => 'Sprache der Oberfläche für diesen Benutzer.',
             'self_deactivate' => 'Sie können Ihr eigenes Konto nicht deaktivieren.',
-            'self_admin' => 'Sie können sich die Admin-Rolle nicht selbst entziehen.',
             'self_is_admin' => 'Sie können Ihren eigenen Administrator-Status nicht ändern.',
         ],
         'notifications' => [
-            'created' => ['title' => 'Benutzer angelegt'],
+            'created' => [
+                'title' => 'Benutzer angelegt',
+                'body_houses' => 'Rollen je Haus vergeben Sie unter Benutzerrechte.',
+            ],
             'saved' => ['title' => 'Benutzer gespeichert'],
             'activated' => ['title' => 'Benutzer aktiviert'],
             'last_admin' => [
@@ -318,6 +333,12 @@ return [
             ],
         ],
         'modal' => [
+            'remove_house' => [
+                'heading' => 'Zuordnung entfernen',
+                'body' => 'Rollen und Ausnahmen von „:name“ in „:house“ werden gelöscht. Die Änderung wird im Audit-Log protokolliert.',
+                'confirm' => 'Haus entfernen',
+                'cancel' => 'Zuordnung behalten',
+            ],
             'deactivate' => [
                 'heading' => 'Benutzer deaktivieren',
                 'body' => ':name kann sich danach nicht mehr anmelden. Der Benutzer bleibt gespeichert und kann wieder aktiviert werden.',

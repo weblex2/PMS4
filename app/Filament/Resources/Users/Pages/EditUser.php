@@ -9,6 +9,7 @@ use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Support\Exceptions\Halt;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;
@@ -33,7 +34,8 @@ class EditUser extends EditRecord
     {
         /** @var User $user */
         $user = $this->getRecord();
-        $data['roles'] = $user->getRoleNames()->values()->all();
+        // Die Spatie-Rolle admin der Bestandsbenutzer ist keine wählbare Rolle mehr.
+        $data['roles'] = $user->getRoleNames()->intersect(array_column(Role::cases(), 'value'))->values()->all();
         $data['houses'] = $user->houses()->pluck('houses.id')->all();
 
         return $data;
@@ -47,6 +49,9 @@ class EditUser extends EditRecord
         if (! array_key_exists('is_active', $data)) {
             $data['is_active'] = (bool) $record->is_active;
         }
+        if (! array_key_exists('is_admin', $data)) {
+            $data['is_admin'] = (bool) $record->is_admin;
+        }
         if (isset($data['password'])) {
             $data['password_confirmation'] = $data['password'];
         }
@@ -54,6 +59,15 @@ class EditUser extends EditRecord
         try {
             return app(UpdateUser::class)->handle(auth()->user(), $record, $data);
         } catch (ValidationException $e) {
+            if (($e->errors()['is_admin'][0] ?? null) === __('pms.user.notifications.last_admin.body')) {
+                Notification::make()->danger()
+                    ->title(__('pms.user.notifications.last_admin.title'))
+                    ->body(__('pms.user.notifications.last_admin.body'))
+                    ->send();
+
+                throw (new Halt)->rollBackDatabaseTransaction();
+            }
+
             throw ValidationException::withMessages(
                 collect($e->errors())->mapWithKeys(fn ($m, $k) => ['data.'.$k => $m])->all()
             );
