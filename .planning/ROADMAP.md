@@ -79,12 +79,12 @@ Plans:
 **Goal:** Rollen sind selbst anlegbare Rechte-Vorlagen; je Benutzer und Haus lassen sich einzelne Rechte zusätzlich erlauben oder entziehen; das Vergeben von Rechten ist selbst ein delegierbares Recht (D-R18). Ersetzt AUTH-05/06 aus Phase 11.
 **Requirements**: AUTH-05, AUTH-06 (neu gefasst in der Discuss-Phase)
 **Depends on:** Phase 1
-**Plans:** 14 plans
+**Plans:** 1/14 plans executed
 **Entscheidungen:** D-01 bis D-24 (`01.1-CONTEXT.md`)
 
 Plans:
 
-- [ ] 01.1-01-PLAN.md — Test-Guard, Admin-Prüfskript, Schema, additive Live-Migration (Wave 1)
+- [x] 01.1-01-PLAN.md — Test-Guard, Admin-Prüfskript, Schema, additive Live-Migration (Wave 1)
 - [ ] 01.1-02-PLAN.md — Modell, Katalog, Resolver (D-22, D-23) (Wave 2)
 - [ ] 01.1-03-PLAN.md — Startrollen und Datenübernahme (live, Migration 100004) (Wave 3)
 - [ ] 01.1-04-PLAN.md — Admin-Flag: Schutzregeln und Schreibwege (Wave 4)
