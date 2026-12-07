@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01.1-04-PLAN.md
-last_updated: "2026-12-07T13:12:23.080Z"
+stopped_at: Completed 01.1-05-PLAN.md
+last_updated: "2026-12-07T13:18:31.155Z"
 last_activity: 2026-12-07
 progress:
   total_phases: 12
   completed_phases: 1
   total_plans: 34
-  completed_plans: 24
+  completed_plans: 25
   percent: 8
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 ## Current Position
 
 Phase: 01.1 (rollen-und-rechte) — EXECUTING
-Plan: 5 of 14
+Plan: 6 of 14
 Status: Ready to execute
 Last activity: 2026-12-07
 
-Progress: [███████░░░] 71%
+Progress: [███████░░░] 74%
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Progress: [███████░░░] 71%
 | Phase 01.1 P02 | 5min | 2 tasks | 10 files |
 | Phase 01.1 P03 | 4min | 2 tasks | 3 files |
 | Phase 01.1 P04 | 6min | 2 tasks | 12 files |
+| Phase 01.1 P05 | 15min | 2 tasks | 27 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 - [Phase 01.1]: EffectivePermissions ist der einzige Rechte-Resolver (je Haus, ohne Cache)
 - [Phase 01.1]: 100004 ist live: is_admin und Startrollen übernommen; bis Plan 05 schreibt die Oberfläche nur Spatie
 - [Phase ?]: [Phase 01.1]: is_admin wird nur über SetUserAdminFlag geschrieben; AdminGuard sperrt alle aktiven Admins vor dem ersten Schreiben
+- [Phase 01.1]: Admin wird nur noch über users.is_admin erkannt; Enum Role hat keinen Admin-Case mehr
 
 ### Pending Todos
 
@@ -99,6 +101,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-12-07T13:12:17.308Z
-Stopped at: Completed 01.1-04-PLAN.md
+Last session: 2026-12-07T13:18:31.100Z
+Stopped at: Completed 01.1-05-PLAN.md
 Resume file: None
