@@ -470,10 +470,21 @@ return [
     'user_rights' => [
         'nav' => 'Benutzerrechte',
         'heading' => 'Benutzerrechte',
+        'edit_heading' => 'Rechte und Rollen',
+        'edit_subheading' => ':name in :house',
         'actions' => [
+            'save_roles' => 'Rollen speichern',
+            'save_rights' => 'Rechte speichern',
             'open' => 'Rechte und Rollen',
         ],
+        'sections' => [
+            'roles' => 'Rollen im Haus',
+            'rights' => 'Rechte im Haus',
+        ],
         'columns' => [
+            'choice' => 'Auswahl',
+            'result' => 'Ergebnis',
+            'origin' => 'Herkunft',
             'name' => 'Name',
             'roles' => 'Rollen im Haus',
             'exceptions' => 'Ausnahmen',
@@ -485,13 +496,53 @@ return [
             'house' => 'Haus',
         ],
         'helpers' => [
+            'roles' => 'Mehrere Rollen addieren sich. Rollen, die Sie nicht zuweisen dürfen, sind ausgegraut.',
+            'role_locked' => 'Diese Rolle dürfen Sie nicht zuweisen.',
+            'rights' => 'Wie Rolle: das Recht ergibt sich aus den Rollen. Erlaubt und Entzogen gelten nur für diesen Benutzer in diesem Haus. Entzogen schlägt jede Rolle.',
             'house' => 'Standardmäßig das aktuelle Haus. Andere Häuser nur, wenn Sie dort Rechte für Benutzer haben.',
         ],
         'empty' => [
             'heading' => 'Keine Benutzer sichtbar',
             'body' => 'In diesem Haus gibt es für Ihr Konto keine Benutzer zu verwalten.',
         ],
+        'option' => [
+            'role' => 'Wie Rolle',
+            'allow' => 'Erlaubt',
+            'deny' => 'Entzogen',
+        ],
+        'result' => [
+            'allowed' => 'Erlaubt',
+            'denied' => 'Nicht erlaubt',
+        ],
+        'origin' => [
+            'admin' => 'Administrator',
+            'role' => 'Rolle: :roles',
+            'allow' => 'Ausnahme: erlaubt',
+            'deny' => 'Ausnahme: entzogen',
+            'deny_over' => 'Ausnahme: entzogen, überschreibt Rolle: :roles',
+            'none' => 'Keine Rolle gibt dieses Recht',
+        ],
+        'badges' => [
+            'exception' => 'Ausnahme',
+        ],
+        'unsaved' => 'Ungespeicherte Änderungen',
+        'callouts' => [
+            'admin' => 'Administratoren haben immer alle Rechte in allen Häusern.',
+            'self' => 'Ihre eigenen Rechte können Sie nicht ändern.',
+            'no_roles' => 'Dieser Benutzer hat in diesem Haus noch keine Rolle. Rechte lassen sich verwalten, sobald eine Rolle zugewiesen ist.',
+            'not_manageable' => 'Rechte dieses Benutzers können Sie nicht ändern. Mindestens eine seiner Rollen in diesem Haus ist nicht in Ihrer Zielliste.',
+            'escalation' => 'Sie können Rechte vergeben, die Sie selbst nicht besitzen.',
+        ],
         'notifications' => [
+            'roles_saved' => [
+                'title' => 'Rollen gespeichert',
+            ],
+            'rights_saved' => [
+                'title' => 'Rechte gespeichert',
+            ],
+            'saved' => [
+                'body' => 'Die Änderung gilt sofort, auch für laufende Sitzungen.',
+            ],
             'denied' => [
                 'title' => 'Keine Berechtigung',
                 'body' => 'Sie dürfen diese Änderung nicht vornehmen. Wenden Sie sich bei Bedarf an einen Administrator.',

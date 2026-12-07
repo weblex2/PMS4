@@ -470,10 +470,21 @@ return [
     'user_rights' => [
         'nav' => 'User rights',
         'heading' => 'User rights',
+        'edit_heading' => 'Rights and roles',
+        'edit_subheading' => ':name in :house',
         'actions' => [
+            'save_roles' => 'Save roles',
+            'save_rights' => 'Save rights',
             'open' => 'Rights and roles',
         ],
+        'sections' => [
+            'roles' => 'Roles in house',
+            'rights' => 'Rights in house',
+        ],
         'columns' => [
+            'choice' => 'Choice',
+            'result' => 'Result',
+            'origin' => 'Origin',
             'name' => 'Name',
             'roles' => 'Roles in house',
             'exceptions' => 'Exceptions',
@@ -485,13 +496,53 @@ return [
             'house' => 'House',
         ],
         'helpers' => [
+            'roles' => 'Multiple roles add up. Roles you may not assign are greyed out.',
+            'role_locked' => 'You may not assign this role.',
+            'rights' => 'As role: the right comes from the roles. Allowed and Revoked apply only to this user in this house. Revoked overrides every role.',
             'house' => 'Defaults to the current house. Other houses only if you have user rights there.',
         ],
         'empty' => [
             'heading' => 'No users visible',
             'body' => 'There are no users in this house for your account to manage.',
         ],
+        'option' => [
+            'role' => 'As role',
+            'allow' => 'Allowed',
+            'deny' => 'Revoked',
+        ],
+        'result' => [
+            'allowed' => 'Allowed',
+            'denied' => 'Not allowed',
+        ],
+        'origin' => [
+            'admin' => 'Administrator',
+            'role' => 'Role: :roles',
+            'allow' => 'Exception: allowed',
+            'deny' => 'Exception: revoked',
+            'deny_over' => 'Exception: revoked, overrides role: :roles',
+            'none' => 'No role grants this right',
+        ],
+        'badges' => [
+            'exception' => 'Exception',
+        ],
+        'unsaved' => 'Unsaved changes',
+        'callouts' => [
+            'admin' => 'Administrators always have all rights in all houses.',
+            'self' => 'You cannot change your own rights.',
+            'no_roles' => 'This user has no role in this house yet. Rights can be managed once a role is assigned.',
+            'not_manageable' => 'You cannot change this user\'s rights. At least one of their roles in this house is not in your target list.',
+            'escalation' => 'You can grant rights that you do not have yourself.',
+        ],
         'notifications' => [
+            'roles_saved' => [
+                'title' => 'Roles saved',
+            ],
+            'rights_saved' => [
+                'title' => 'Rights saved',
+            ],
+            'saved' => [
+                'body' => 'The change applies immediately, including to running sessions.',
+            ],
             'denied' => [
                 'title' => 'No permission',
                 'body' => 'You are not allowed to make this change. Contact an administrator if needed.',
