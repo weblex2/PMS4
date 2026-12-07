@@ -7,12 +7,10 @@ it('provides the user form strings in german and english', function () {
         'pms.user.fields.password' => 'Passwort',
         'pms.user.fields.password_confirmation' => 'Passwort wiederholen',
         'pms.user.fields.is_active' => 'Aktiv',
-        'pms.user.fields.roles' => 'Rollen',
         'pms.user.fields.houses' => 'Häuser',
         'pms.user.fields.locale' => 'Sprache',
         'pms.user.helpers.password_edit' => 'Leer lassen, um das Passwort nicht zu ändern.',
         'pms.user.helpers.is_active' => 'Deaktivierte Benutzer können sich nicht anmelden.',
-        'pms.user.helpers.roles' => 'Bestimmt, welche Menüpunkte der Benutzer sieht.',
         'pms.user.helpers.houses' => 'Nicht-Admins sehen nur diese Häuser im Hausumschalter. Admins sehen immer alle aktiven Häuser.',
         'pms.user.helpers.locale' => 'Sprache der Oberfläche für diesen Benutzer.',
         'pms.user.helpers.self_deactivate' => 'Sie können Ihr eigenes Konto nicht deaktivieren.',
@@ -34,12 +32,10 @@ it('provides the user form strings in german and english', function () {
         'pms.user.fields.password' => 'Password',
         'pms.user.fields.password_confirmation' => 'Repeat password',
         'pms.user.fields.is_active' => 'Active',
-        'pms.user.fields.roles' => 'Roles',
         'pms.user.fields.houses' => 'Houses',
         'pms.user.fields.locale' => 'Language',
         'pms.user.helpers.password_edit' => 'Leave empty to keep the current password.',
         'pms.user.helpers.is_active' => 'Deactivated users cannot sign in.',
-        'pms.user.helpers.roles' => 'Determines which menu items the user sees.',
         'pms.user.helpers.houses' => 'Non-admins only see these houses in the house switcher. Admins always see all active houses.',
         'pms.user.helpers.locale' => 'Interface language for this user.',
         'pms.user.helpers.self_deactivate' => 'You cannot deactivate your own account.',
@@ -61,6 +57,13 @@ it('provides the user form strings in german and english', function () {
     }
     foreach ($en as $key => $value) {
         expect(trans($key, [], 'en'))->toBe($value, "en: {$key}");
+    }
+});
+
+it('drops the global role strings of the form', function () {
+    foreach (['fields.roles', 'helpers.roles', 'sections.roles'] as $key) {
+        expect(trans()->has("pms.user.{$key}", 'de'))->toBeFalse("de: {$key}")
+            ->and(trans()->has("pms.user.{$key}", 'en'))->toBeFalse("en: {$key}");
     }
 });
 

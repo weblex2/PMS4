@@ -19,7 +19,6 @@ function userData(array $data = []): array
         'email' => 'erika@example.test',
         'password' => 'geheim1234',
         'password_confirmation' => 'geheim1234',
-        'roles' => ['reception'],
         'houses' => [],
         'locale' => 'de',
     ], $data);
@@ -46,7 +45,7 @@ function errorsOf(callable $fn): array
     return [];
 }
 
-it('creates a user with roles, houses and hashed password', function () {
+it('creates a user without roles but with houses and hashed password', function () {
     $a = makeHouse('A');
     $b = makeHouse('B', false);
 
@@ -54,7 +53,7 @@ it('creates a user with roles, houses and hashed password', function () {
 
     expect($user->exists)->toBeTrue()
         ->and(Hash::check('geheim1234', $user->fresh()->password))->toBeTrue()
-        ->and($user->getRoleNames()->all())->toBe(['reception'])
+        ->and($user->getRoleNames())->toBeEmpty()
         ->and($user->houses()->pluck('houses.id')->sort()->values()->all())->toBe([$a->id, $b->id])
         ->and($user->fresh()->is_active)->toBeTrue()
         ->and($user->fresh()->locale)->toBe('en');
@@ -71,8 +70,6 @@ it('rejects invalid create input', function (array $data, string $key, ?string $
 })->with([
     'password short' => [['password' => '1234567', 'password_confirmation' => '1234567'], 'password', 'Das Passwort muss mindestens 8 Zeichen lang sein.'],
     'password mismatch' => [['password_confirmation' => 'anders1234'], 'password', null],
-    'admin is no role' => [['roles' => ['admin']], 'roles.0', null],
-    'role unknown' => [['roles' => ['superuser']], 'roles.0', null],
     'house unknown' => [['houses' => [999999]], 'houses.0', null],
     'locale' => [['locale' => 'fr'], 'locale', null],
     'name missing' => [['name' => ''], 'name', null],
@@ -86,33 +83,43 @@ it('rejects a duplicate email', function () {
     expect($errors)->toHaveKey('email');
 });
 
-it('audits roles and houses on create without password', function () {
+it('ignores a smuggled roles field on create and update', function () {
+    $admin = actingAdmin();
+    $user = app(CreateUser::class)->handle($admin, userData(['roles' => ['reception']]));
+    expect($user->fresh()->getRoleNames())->toBeEmpty();
+
+    app(UpdateUser::class)->handle($admin, $user, [
+        'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'locale' => 'de', 'roles' => ['accounting'],
+    ]);
+
+    expect($user->fresh()->getRoleNames())->toBeEmpty()
+        ->and(Audit::query()->where('event', 'roles_synced')->count())->toBe(0);
+});
+
+it('audits houses on create without password', function () {
     $a = makeHouse('A');
 
-    $user = app(CreateUser::class)->handle(actingAdmin(), userData(['roles' => ['reception', 'accounting'], 'houses' => [$a->id]]));
+    $user = app(CreateUser::class)->handle(actingAdmin(), userData(['houses' => [$a->id]]));
 
-    $roles = Audit::query()->where('event', 'roles_synced')->where('auditable_id', $user->id)->first();
     $houses = Audit::query()->where('event', 'houses_synced')->where('auditable_id', $user->id)->first();
-    expect($roles->new_values)->toBe(['accounting', 'reception'])
-        ->and($houses->new_values)->toBe([$a->id]);
+    expect($houses->new_values)->toBe([$a->id]);
 
     foreach (Audit::all() as $audit) {
         expect(json_encode([$audit->old_values, $audit->new_values]))->not->toContain('password');
     }
 });
 
-it('leaves no half-created user when the sync fails', function () {
-    $user = null;
-    // Rolle existiert nicht in der DB -> syncRoles wirft nach dem Anlegen.
-    Spatie\Permission\Models\Role::query()->where('name', 'reception')->delete();
-    app(Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
+it('leaves no half-created user when a later step fails', function () {
+    $a = makeHouse('A');
+    $admin = actingAdmin();
+    // Fehler erst nach dem Anlegen und der Hauszuordnung.
+    Audit::creating(function (Audit $audit): void {
+        if ($audit->event === 'houses_synced') {
+            throw new RuntimeException('boom');
+        }
+    });
 
-    try {
-        $user = app(CreateUser::class)->handle(actingAdmin(), userData());
-    } catch (Throwable) {
-    }
-
-    expect($user)->toBeNull()
+    expect(fn () => app(CreateUser::class)->handle($admin, userData(['houses' => [$a->id]])))->toThrow(RuntimeException::class)
         ->and(User::query()->where('email', 'erika@example.test')->exists())->toBeFalse();
 });
 
@@ -123,7 +130,7 @@ it('updates name and keeps the password when empty', function () {
 
     app(UpdateUser::class)->handle($admin, $user, [
         'first_name' => 'Erika', 'name' => 'Neu', 'email' => 'u@example.test', 'password' => '', 'password_confirmation' => '',
-        'locale' => 'de', 'roles' => ['reception'], 'houses' => [],
+        'locale' => 'de', 'houses' => [],
     ]);
 
     expect($user->fresh()->name)->toBe('Neu')
@@ -136,7 +143,7 @@ it('changes the password when given', function () {
 
     app(UpdateUser::class)->handle($admin, $user, [
         'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'password' => 'neuespass1', 'password_confirmation' => 'neuespass1',
-        'locale' => 'de', 'roles' => ['reception'], 'houses' => [],
+        'locale' => 'de', 'houses' => [],
     ]);
 
     expect(Hash::check('neuespass1', $user->fresh()->password))->toBeTrue();
@@ -148,7 +155,7 @@ it('rejects a too short new password on update', function () {
 
     $errors = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $user, [
         'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'password' => '123', 'password_confirmation' => '123',
-        'locale' => 'de', 'roles' => ['reception'],
+        'locale' => 'de',
     ]));
 
     expect($errors)->toHaveKey('password');
@@ -176,12 +183,11 @@ it('lets another admin deactivate and demote an admin', function () {
 
     app(UpdateUser::class)->handle($actor, $other, [
         'first_name' => 'Erika', 'name' => $other->name, 'email' => $other->email, 'locale' => 'de',
-        'is_active' => false, 'is_admin' => false, 'roles' => ['reception'], 'houses' => [],
+        'is_active' => false, 'is_admin' => false, 'houses' => [],
     ]);
 
     expect($other->fresh()->is_active)->toBeFalse()
-        ->and($other->fresh()->is_admin)->toBeFalse()
-        ->and($other->fresh()->getRoleNames()->all())->toBe(['reception']);
+        ->and($other->fresh()->is_admin)->toBeFalse();
 });
 
 it('sets active with self protection', function () {
@@ -197,25 +203,21 @@ it('sets active with self protection', function () {
     expect($other->fresh()->is_active)->toBeTrue();
 });
 
-it('audits role and house changes only when something changes', function () {
+it('audits house changes only when something changes', function () {
     $admin = User::factory()->admin()->create();
     $a = makeHouse('A');
     $b = makeHouse('B');
     $user = app(CreateUser::class)->handle(actingAdmin(), userData(['houses' => [$a->id]]));
-    Audit::query()->where('auditable_id', $user->id)->whereIn('event', ['roles_synced', 'houses_synced'])->count();
-    $before = Audit::query()->whereIn('event', ['roles_synced', 'houses_synced'])->count();
+    $before = Audit::query()->where('event', 'houses_synced')->count();
 
-    $same = ['first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'locale' => 'de', 'roles' => ['reception'], 'houses' => [$a->id]];
+    $same = ['first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'locale' => 'de', 'houses' => [$a->id]];
     app(UpdateUser::class)->handle($admin, $user, $same);
-    expect(Audit::query()->whereIn('event', ['roles_synced', 'houses_synced'])->count())->toBe($before);
+    expect(Audit::query()->where('event', 'houses_synced')->count())->toBe($before);
 
-    app(UpdateUser::class)->handle($admin, $user, array_merge($same, ['roles' => ['accounting', 'reception'], 'houses' => [$b->id, $a->id]]));
+    app(UpdateUser::class)->handle($admin, $user, array_merge($same, ['houses' => [$b->id, $a->id]]));
 
-    $roles = Audit::query()->where('event', 'roles_synced')->latest('id')->first();
     $houses = Audit::query()->where('event', 'houses_synced')->latest('id')->first();
-    expect($roles->old_values)->toBe(['reception'])
-        ->and($roles->new_values)->toBe(['accounting', 'reception'])
-        ->and($houses->old_values)->toBe([$a->id])
+    expect($houses->old_values)->toBe([$a->id])
         ->and($houses->new_values)->toBe([$a->id, $b->id]);
 
     foreach (Audit::all() as $audit) {

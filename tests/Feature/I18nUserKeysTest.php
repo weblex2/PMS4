@@ -28,7 +28,6 @@ it('provides the user list strings in german and english', function () {
         'pms.user.empty.heading' => 'Noch keine Benutzer',
         'pms.user.empty.body' => 'Legen Sie einen Benutzer an und weisen Sie Rolle und Haus zu.',
         'pms.user.sections.access' => 'Zugang',
-        'pms.user.sections.roles' => 'Rollen',
         'pms.user.sections.houses' => 'Häuser',
         'pms.user.sections.preferences' => 'Einstellungen',
     ];
@@ -59,7 +58,6 @@ it('provides the user list strings in german and english', function () {
         'pms.user.empty.heading' => 'No users yet',
         'pms.user.empty.body' => 'Create a user and assign a role and a house.',
         'pms.user.sections.access' => 'Access',
-        'pms.user.sections.roles' => 'Roles',
         'pms.user.sections.houses' => 'Houses',
         'pms.user.sections.preferences' => 'Preferences',
     ];

@@ -8,6 +8,7 @@ use App\Models\House;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Filament\Facades\Filament;
+use Filament\Notifications\Notification;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -23,7 +24,6 @@ function userFormData(array $override = []): array
         'email' => 'rita@example.com',
         'password' => 'geheim1234',
         'password_confirmation' => 'geheim1234',
-        'roles' => [Role::Reception->value],
         'houses' => [],
         'locale' => 'en',
     ], $override);
@@ -48,7 +48,7 @@ it('denies non-admin roles', function (Role $role) {
     $this->get('/admin')->assertDontSee('/admin/users');
 })->with([Role::Reception, Role::Housekeeping, Role::Accounting]);
 
-it('creates a user with role, house and locale', function () {
+it('creates a user with house and locale and points to the rights page', function () {
     $house = House::factory()->create();
     $this->actingAs(User::factory()->admin()->create());
 
@@ -56,10 +56,11 @@ it('creates a user with role, house and locale', function () {
         ->fillForm(userFormData(['houses' => [$house->id]]))
         ->call('create')
         ->assertHasNoFormErrors()
-        ->assertNotified('Benutzer angelegt');
+        ->assertNotified(Notification::make()->success()->title('Benutzer angelegt')
+            ->body('Rollen je Haus vergeben Sie unter Benutzerrechte.'));
 
     $user = User::query()->where('email', 'rita@example.com')->firstOrFail();
-    expect($user->hasRole(Role::Reception->value))->toBeTrue()
+    expect($user->getRoleNames())->toBeEmpty()
         ->and($user->houses()->pluck('houses.id')->all())->toBe([$house->id])
         ->and($user->locale)->toBe('en');
 });
@@ -77,13 +78,16 @@ it('rejects a short password with the documented text', function () {
     expect(User::query()->where('email', 'rita@example.com')->exists())->toBeFalse();
 });
 
-it('creates a user without any role', function () {
+it('creates a user without role and house with a plain notification', function () {
     $this->actingAs(User::factory()->admin()->create());
 
     Livewire::test(CreateUser::class)
-        ->fillForm(userFormData(['roles' => []]))
+        ->assertFormFieldDoesNotExist('roles')
+        ->assertSee('Rollen je Haus vergeben Sie unter Benutzerrechte.')
+        ->fillForm(userFormData())
         ->call('create')
-        ->assertHasNoFormErrors();
+        ->assertHasNoFormErrors()
+        ->assertNotified(Notification::make()->success()->title('Benutzer angelegt'));
 
     expect(User::query()->where('email', 'rita@example.com')->firstOrFail()->getRoleNames())->toBeEmpty();
 });
@@ -94,25 +98,26 @@ it('updates another user and keeps the password when left empty', function () {
     $this->actingAs(User::factory()->admin()->create());
 
     Livewire::test(EditUser::class, ['record' => $user->getRouteKey()])
-        ->fillForm(['roles' => [Role::Housekeeping->value], 'password' => '', 'password_confirmation' => ''])
+        ->fillForm(['name' => 'Neu', 'password' => '', 'password_confirmation' => ''])
         ->call('save')
         ->assertHasNoFormErrors()
         ->assertNotified('Benutzer gespeichert');
 
     $user->refresh();
-    expect($user->hasRole(Role::Housekeeping->value))->toBeTrue()
-        ->and($user->hasRole(Role::Reception->value))->toBeFalse()
+    expect($user->name)->toBe('Neu')
+        ->and($user->hasRole(Role::Reception->value))->toBeTrue()
         ->and($user->password)->toBe($hash);
 });
 
-it('fills roles and houses when editing', function () {
+it('fills houses when editing', function () {
     $house = House::factory()->create();
-    $user = User::factory()->withRole(Role::Accounting)->create();
+    $user = User::factory()->create();
     $user->houses()->attach($house->id);
     $this->actingAs(User::factory()->admin()->create());
 
     Livewire::test(EditUser::class, ['record' => $user->getRouteKey()])
-        ->assertFormSet(['roles' => [Role::Accounting->value], 'houses' => [$house->id]]);
+        ->assertFormFieldDoesNotExist('roles')
+        ->assertFormSet(['houses' => [$house->id]]);
 });
 
 it('locks is_active and the admin flag on the own record', function () {
