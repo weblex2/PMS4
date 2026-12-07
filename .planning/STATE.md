@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01.1-11-PLAN.md
-last_updated: "2026-12-07T19:43:15.148Z"
+stopped_at: Completed 01.1-12-PLAN.md
+last_updated: "2026-12-07T19:51:30.736Z"
 last_activity: 2026-12-07
 progress:
   total_phases: 12
   completed_phases: 1
   total_plans: 34
-  completed_plans: 31
+  completed_plans: 32
   percent: 8
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 ## Current Position
 
 Phase: 01.1 (rollen-und-rechte) — EXECUTING
-Plan: 12 of 14
+Plan: 13 of 14
 Status: Ready to execute
 Last activity: 2026-12-07
 
-Progress: [█████████░] 91%
+Progress: [█████████░] 94%
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Progress: [█████████░] 91%
 | Phase 01.1 P09 | 8min | 1 tasks | 10 files |
 | Phase 01.1 P10 | 8min | 2 tasks | 5 files |
 | Phase 01.1 PP11 | 12min | 2 tasks | 13 files |
+| Phase 01.1 PP12 | 15min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 - [Phase 01.1]: Rollen-Vorlagen nur über Actions in App/Actions/Rights; Pivot-Schreibwege in RoleRules mit Audit
 - [Phase 01.1]: Delegation nur über DelegationRules; beide Schreib-Actions sperren zuerst Akteur und Ziel
 - [Phase 01.1]: Rechteverlust bei offener Matrix endet mit 403 (Filament-Prüfung je Anfrage bleibt)
+- [Phase 01.1]: Benutzerrechte listet je Haus nur Mitglieder (auch für Admins); Ziel ohne Mitgliedschaft ergibt 403
 
 ### Pending Todos
 
@@ -112,6 +114,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-12-07T19:43:15.082Z
-Stopped at: Completed 01.1-11-PLAN.md
+Last session: 2026-12-07T19:51:23.830Z
+Stopped at: Completed 01.1-12-PLAN.md
 Resume file: None
