@@ -107,6 +107,10 @@ return [
             'check_out' => 'Check-out bis',
         ],
         'placeholder' => 'Die Bereiche für Reservierungen, Housekeeping und Abrechnung folgen in den nächsten Ausbaustufen.',
+        'no_rights' => [
+            'heading' => 'Keine Rechte in diesem Haus',
+            'body' => 'Ihr Konto hat in diesem Haus noch keine Rolle. Bitten Sie einen Administrator oder eine berechtigte Person, Ihnen eine Rolle zuzuweisen.',
+        ],
         'no_house' => [
             'heading' => 'Kein Haus zugeordnet',
             'body' => 'Ihrem Konto ist noch kein Haus zugeordnet. Bitten Sie einen Administrator, Sie einem Haus zuzuweisen.',

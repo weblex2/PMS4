@@ -107,6 +107,10 @@ return [
             'check_out' => 'Check-out until',
         ],
         'placeholder' => 'The areas for reservations, housekeeping and billing will follow in later releases.',
+        'no_rights' => [
+            'heading' => 'No rights in this house',
+            'body' => 'Your account has no role in this house yet. Ask an administrator or an authorised person to assign you a role.',
+        ],
         'no_house' => [
             'heading' => 'No house assigned',
             'body' => 'No house has been assigned to your account yet. Ask an administrator to assign you to a house.',

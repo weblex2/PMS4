@@ -18,6 +18,16 @@
             </div>
         </div>
     @else
+        @if ($noRights)
+            <div class="flex gap-3 rounded-xl border border-info-200 bg-info-50 p-6 text-info-700">
+                <x-filament::icon icon="heroicon-o-information-circle" class="h-6 w-6 shrink-0" />
+                <div>
+                    <h2 class="text-base font-semibold">{{ __('pms.dashboard.no_rights.heading') }}</h2>
+                    <p class="mt-1 text-sm">{{ __('pms.dashboard.no_rights.body') }}</p>
+                </div>
+            </div>
+        @endif
+
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
             <h2 class="text-2xl font-semibold text-gray-950">{{ __('pms.dashboard.current_house.title') }}</h2>
             <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[max-content_1fr]">
