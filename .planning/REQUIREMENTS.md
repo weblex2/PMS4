@@ -36,11 +36,11 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 ### Authentifizierung und Rollen
 
 - [x] **AUTH-01**: Benutzer kann sich unter `/admin` (Filament-Panel, deutsche Oberfläche) mit E-Mail und Passwort anmelden; Benutzer mit `is_active = false` kommen nicht hinein (T10)
-- [x] **AUTH-02**: Es gibt die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung (spatie/laravel-permission, Enum `Role`, `RoleSeeder`, `HasRoles` am User) (T09)
+- [x] **AUTH-02**: Es gibt die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung (spatie/laravel-permission, Enum `Role`, `RoleSeeder`, `HasRoles` am User) (T09) – abgelöst durch AUTH-05
 - [x] **AUTH-03**: Admin kann Benutzer inkl. Rollen und Haus-Zuordnung in Filament verwalten (T13)
 - [x] **AUTH-04**: Benutzer kann 2FA optional aktivieren; Standard ist aus, auch für Admins (T14)
-- [ ] **AUTH-05**: Rollen sind selbst anlegbare Live-Vorlagen mit Matrix Rollen × Rechte; Zuweisung je Haus, mehrere Rollen; je Benutzer und Haus Einzelrechte wie Rolle/erlaubt/entzogen (D-R18, Phase 01.1 CONTEXT)
-- [ ] **AUTH-06**: Rechte vergeben und Rollen zuweisen sind delegierbar, begrenzt auf Zielrollen und eigene Häuser; Änderungen wirken sofort und werden auditiert (D-R19)
+- [x] **AUTH-05**: Rollen sind selbst anlegbare Live-Vorlagen mit Matrix Rollen × Rechte; Zuweisung je Haus, mehrere Rollen; je Benutzer und Haus Einzelrechte wie Rolle/erlaubt/entzogen (D-R18, Phase 01.1 CONTEXT)
+- [x] **AUTH-06**: Rechte vergeben und Rollen zuweisen sind delegierbar, begrenzt auf Zielrollen und eigene Häuser; Änderungen wirken sofort und werden auditiert (D-R19)
 
 ### Häuser und Mehrhaus-Datenbanken
 
@@ -259,8 +259,8 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | LEGAL-02 | Phase 11 | Pending |
 | I18N-01 | Phase 1 | Complete |
 | I18N-02 | Phase 1 | Complete |
-| AUTH-05 | Phase 01.1 | Pending |
-| AUTH-06 | Phase 01.1 | Pending |
+| AUTH-05 | Phase 01.1 | Complete |
+| AUTH-06 | Phase 01.1 | Complete |
 | MD-01 | Phase 3 | Pending |
 | MD-02 | Phase 3 | Pending |
 | MD-03 | Phase 3 | Pending |

@@ -72,7 +72,7 @@ Plans:
 - [x] 01-19-PLAN.md — Filament-Overrides Login/Benutzermenü/Passwort + UI-SPEC-Keys (T10c, Wave 3)
 - [x] 01-20-PLAN.md — 2FA-Texte de/en (T14b, Wave 8)
 
-*Hinweis Rechte:* Phase 1 kennt nur die vier festen Rollen mit grob codierten Zugriffsregeln (Policies je Rolle). Die feingranulare Rechte-Matrix folgt in Phase 11 (AUTH-05/06), weil erst dann alle Ressourcen und damit alle Permissions existieren; jede Phase benennt ihre Permissions ab Phase 3 nach dem Schema `<ressource>.<aktion>` vor.
+*Hinweis Rechte (durch Phase 01.1 erledigt):* Phase 1 kennt nur die vier festen Rollen mit grob codierten Zugriffsregeln (Policies je Rolle). Die feingranulare Rechte-Matrix folgt in Phase 11 (AUTH-05/06), weil erst dann alle Ressourcen und damit alle Permissions existieren; jede Phase benennt ihre Permissions ab Phase 3 nach dem Schema `<ressource>.<aktion>` vor.
 
 ### Phase 01.1: Rollen und Rechte (INSERTED)
 
@@ -263,7 +263,7 @@ Plans:
   2. Die Reinigungstagesliste ist mobil nutzbar
   3. Belegungs- und Umsatzreports sind verfügbar und als CSV/Excel exportierbar
   4. Gästedaten können per DSGVO-Export ausgegeben und gelöscht werden; Ausweisnummern sind verschlüsselt
-  5. Admin sieht eine Rechte-Matrix (Permissions je Rolle) und kann Rechte je Rolle ändern; die Änderung wirkt sofort und wird im Audit-Log protokolliert
+  5. Admin sieht eine Rechte-Matrix (Permissions je Rolle) und kann Rechte je Rolle ändern; die Änderung wirkt sofort und wird im Audit-Log protokolliert *(durch Phase 01.1 erledigt)*
   6. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
 
 **Plans**: TBD
