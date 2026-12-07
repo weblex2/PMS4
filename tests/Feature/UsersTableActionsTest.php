@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\Role;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -12,14 +11,16 @@ beforeEach(function () {
     $this->actingAs($this->admin);
 });
 
-it('filters by role', function () {
-    $reception = User::factory()->withRole(Role::Reception)->create();
-    $housekeeping = User::factory()->withRole(Role::Housekeeping)->create();
+it('has no role filter and keeps the admin filter', function () {
+    $user = User::factory()->create();
 
     Livewire::test(ListUsers::class)
-        ->filterTable('role', Role::Reception->value)
-        ->assertCanSeeTableRecords([$reception])
-        ->assertCanNotSeeTableRecords([$housekeeping]);
+        ->assertTableFilterExists('is_admin')
+        ->filterTable('is_admin', true)
+        ->assertCanSeeTableRecords([$this->admin])
+        ->assertCanNotSeeTableRecords([$user]);
+
+    expect(Livewire::test(ListUsers::class)->instance()->getTable()->getFilter('role'))->toBeNull();
 });
 
 it('filters by status', function () {

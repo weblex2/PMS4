@@ -11,7 +11,6 @@ it('provides the user list strings in german and english', function () {
         'pms.user.actions.activate' => 'Benutzer aktivieren',
         'pms.user.columns.name' => 'Nachname',
         'pms.user.columns.email' => 'E-Mail-Adresse',
-        'pms.user.columns.roles' => 'Rollen',
         'pms.admin.label' => 'Administrator',
         'pms.common.yes' => 'Ja',
         'pms.common.no' => 'Nein',
@@ -23,7 +22,6 @@ it('provides the user list strings in german and english', function () {
         'pms.user.columns.two_factor_on' => '2FA eingeschaltet',
         'pms.user.columns.two_factor_off' => '2FA aus',
         'pms.user.columns.status' => 'Status',
-        'pms.user.filters.role' => 'Rolle',
         'pms.user.filters.status' => 'Status',
         'pms.user.empty.heading' => 'Noch keine Benutzer',
         'pms.user.empty.body' => 'Legen Sie einen Benutzer an und weisen Sie Rolle und Haus zu.',
@@ -41,7 +39,6 @@ it('provides the user list strings in german and english', function () {
         'pms.user.actions.activate' => 'Activate user',
         'pms.user.columns.name' => 'Last name',
         'pms.user.columns.email' => 'Email address',
-        'pms.user.columns.roles' => 'Roles',
         'pms.admin.label' => 'Administrator',
         'pms.common.yes' => 'Yes',
         'pms.common.no' => 'No',
@@ -53,7 +50,6 @@ it('provides the user list strings in german and english', function () {
         'pms.user.columns.two_factor_on' => '2FA on',
         'pms.user.columns.two_factor_off' => '2FA off',
         'pms.user.columns.status' => 'Status',
-        'pms.user.filters.role' => 'Role',
         'pms.user.filters.status' => 'Status',
         'pms.user.empty.heading' => 'No users yet',
         'pms.user.empty.body' => 'Create a user and assign a role and a house.',
@@ -67,6 +63,13 @@ it('provides the user list strings in german and english', function () {
     }
     foreach ($en as $key => $value) {
         expect(trans($key, [], 'en'))->toBe($value, "en: {$key}");
+    }
+});
+
+it('drops the global role strings of the list', function () {
+    foreach (['columns.roles', 'filters.role'] as $key) {
+        expect(trans()->has("pms.user.{$key}", 'de'))->toBeFalse("de: {$key}")
+            ->and(trans()->has("pms.user.{$key}", 'en'))->toBeFalse("en: {$key}");
     }
 });
 

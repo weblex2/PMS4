@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\Role;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Models\House;
 use App\Models\User;
@@ -18,17 +17,13 @@ it('shows the user columns', function () {
         ->assertTableColumnExists('name')
         ->assertTableColumnExists('email')
         ->assertTableColumnExists('is_admin')
-        ->assertTableColumnExists('role_labels')
         ->assertTableColumnExists('house_names')
         ->assertTableColumnExists('two_factor')
         ->assertTableColumnExists('is_active');
 });
 
-it('shows translated role labels', function () {
-    $user = User::factory()->withRole(Role::Reception)->create();
-
-    Livewire::test(ListUsers::class)
-        ->assertTableColumnStateSet('role_labels', ['Rezeption'], $user);
+it('has no role column', function () {
+    Livewire::test(ListUsers::class)->assertTableColumnDoesNotExist('role_labels');
 });
 
 it('limits the house badges to three plus a counter', function () {
