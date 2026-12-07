@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable(['first_name', 'name', 'email', 'password', 'is_active', 'locale'])]
 #[Hidden(['password', 'remember_token'])]
@@ -69,6 +70,12 @@ class User extends Authenticatable implements FilamentUser, HasName, HasAppAuthe
     {
         return $this->belongsToMany(AccessRole::class, 'user_house_roles', 'user_id', 'role_id')
             ->withPivotValue('house_id', $houseId);
+    }
+
+    /** Anzahl persönlicher Ausnahmen (erlaubt oder entzogen) im Haus. */
+    public function exceptionCountInHouse(int $houseId): int
+    {
+        return DB::table('user_house_permissions')->where('user_id', $this->id)->where('house_id', $houseId)->count();
     }
 
     public function hasHouse(House|int $house): bool

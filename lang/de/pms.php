@@ -9,6 +9,7 @@ return [
         'houses' => 'Häuser',
         'users' => 'Benutzer',
         'roles' => 'Rollen',
+        'user_rights' => 'Benutzerrechte',
     ],
     'admin' => [
         'label' => 'Administrator',
@@ -467,8 +468,28 @@ return [
         ],
     ],
     'user_rights' => [
+        'nav' => 'Benutzerrechte',
+        'heading' => 'Benutzerrechte',
+        'actions' => [
+            'open' => 'Rechte und Rollen',
+        ],
         'columns' => [
+            'name' => 'Name',
+            'roles' => 'Rollen im Haus',
+            'exceptions' => 'Ausnahmen',
             'right' => 'Recht',
+        ],
+        'exceptions_count' => 'Ausnahmen: :count',
+        'none' => 'Keine',
+        'fields' => [
+            'house' => 'Haus',
+        ],
+        'helpers' => [
+            'house' => 'Standardmäßig das aktuelle Haus. Andere Häuser nur, wenn Sie dort Rechte für Benutzer haben.',
+        ],
+        'empty' => [
+            'heading' => 'Keine Benutzer sichtbar',
+            'body' => 'In diesem Haus gibt es für Ihr Konto keine Benutzer zu verwalten.',
         ],
         'notifications' => [
             'denied' => [

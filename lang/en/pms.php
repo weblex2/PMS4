@@ -9,6 +9,7 @@ return [
         'houses' => 'Houses',
         'users' => 'Users',
         'roles' => 'Roles',
+        'user_rights' => 'User rights',
     ],
     'admin' => [
         'label' => 'Administrator',
@@ -467,8 +468,28 @@ return [
         ],
     ],
     'user_rights' => [
+        'nav' => 'User rights',
+        'heading' => 'User rights',
+        'actions' => [
+            'open' => 'Rights and roles',
+        ],
         'columns' => [
+            'name' => 'Name',
+            'roles' => 'Roles in house',
+            'exceptions' => 'Exceptions',
             'right' => 'Right',
+        ],
+        'exceptions_count' => 'Exceptions: :count',
+        'none' => 'None',
+        'fields' => [
+            'house' => 'House',
+        ],
+        'helpers' => [
+            'house' => 'Defaults to the current house. Other houses only if you have user rights there.',
+        ],
+        'empty' => [
+            'heading' => 'No users visible',
+            'body' => 'There are no users in this house for your account to manage.',
         ],
         'notifications' => [
             'denied' => [
