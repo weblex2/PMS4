@@ -61,7 +61,7 @@ Plans:
 - [x] 01-13-PLAN.md — Haus-Actions + Häuser-Übersetzungen (T12, T12a, T12b)
 - [x] 01-14-PLAN.md — Optionale 2FA (T14)
 - [x] 01-15-PLAN.md — Häuser-Resource + Tabelle (T12c, T12d)
-- [ ] 01-16-PLAN.md — Benutzer-Actions + Benutzer-Übersetzungen (T13, T13a, T13b)
+- [x] 01-16-PLAN.md — Benutzer-Actions + Benutzer-Übersetzungen (T13, T13a, T13b)
 - [ ] 01-17-PLAN.md — Benutzer-Resource + Tabelle (T13c, T13d, T13e)
 - [ ] 01-18-PLAN.md — Abnahmetest, Deployment, visuelle Abnahme (T99, Checkpoint)
 - [x] 01-19-PLAN.md — Filament-Overrides Login/Benutzermenü/Passwort + UI-SPEC-Keys (T10c, Wave 3)
@@ -211,7 +211,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundament | 16/20 | In Progress|  |
+| 1. Fundament | 17/20 | In Progress|  |
 | 2. API & MCP-Grundlage | 0/TBD | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |

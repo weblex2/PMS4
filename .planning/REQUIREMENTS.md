@@ -37,7 +37,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 
 - [x] **AUTH-01**: Benutzer kann sich unter `/admin` (Filament-Panel, deutsche Oberfläche) mit E-Mail und Passwort anmelden; Benutzer mit `is_active = false` kommen nicht hinein (T10)
 - [x] **AUTH-02**: Es gibt die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung (spatie/laravel-permission, Enum `Role`, `RoleSeeder`, `HasRoles` am User) (T09)
-- [ ] **AUTH-03**: Admin kann Benutzer inkl. Rollen und Haus-Zuordnung in Filament verwalten (T13)
+- [x] **AUTH-03**: Admin kann Benutzer inkl. Rollen und Haus-Zuordnung in Filament verwalten (T13)
 - [x] **AUTH-04**: Benutzer kann 2FA optional aktivieren; Standard ist aus, auch für Admins (T14)
 - [ ] **AUTH-05**: Admin sieht in einer Rechte-Matrix, welche Rechte (Permissions) jede Rolle hat (read-only; erst nach Phase 9 sinnvoll, da erst dann alle Ressourcen existieren)
 - [ ] **AUTH-06**: Admin kann feingranulare Rechte („User Level“) je Rolle zuweisen/entziehen (spatie/laravel-permission); Änderungen wirken sofort und werden auditiert. Phase 1 kennt nur die vier festen Rollen (Begründung: Permissions entstehen erst mit den Fachressourcen)
@@ -198,7 +198,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | TEST-01 | Phase 1 | In Progress |
 | AUTH-01 | Phase 1 | Complete |
 | AUTH-02 | Phase 1 | In Progress |
-| AUTH-03 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Complete |
 | AUTH-04 | Phase 1 | Complete |
 | HOUSE-01 | Phase 1 | In Progress |
 | HOUSE-02 | Phase 1 | Complete |
