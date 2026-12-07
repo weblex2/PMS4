@@ -3,6 +3,7 @@
 namespace App\Actions\Users;
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /** Aktivieren/Deaktivieren statt Löschen (Audit-Spur). */
@@ -14,9 +15,15 @@ final class SetUserActive
             throw ValidationException::withMessages(['is_active' => __('pms.user.helpers.self_deactivate')]);
         }
 
-        $user->is_active = $active;
-        $user->save();
+        return DB::transaction(function () use ($user, $active) {
+            if (! $active && $user->is_admin) {
+                AdminGuard::assertNotLastActiveAdmin($user);
+            }
 
-        return $user;
+            $user->is_active = $active;
+            $user->save();
+
+            return $user;
+        });
     }
 }

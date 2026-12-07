@@ -7,9 +7,12 @@ use App\Actions\Users\SetUserAdminFlag;
 use App\Actions\Users\UpdateUser;
 use App\Models\Audit;
 use App\Models\User;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+
+beforeEach(fn () => $this->seed(RoleSeeder::class));
 
 function flagErrors(callable $fn): array
 {
@@ -155,10 +158,10 @@ it('does not deactivate or demote the last active admin', function (Closure $cha
         ->and($last->fresh()->hasRole('admin'))->toBeTrue()
         ->and($last->fresh()->name)->toBe('Letzte');
 })->with([
-    'SetUserActive' => [fn () => fn (User $a, User $u) => app(SetUserActive::class)->handle($a, $u, false)],
-    'UpdateUser deactivate' => [fn () => fn (User $a, User $u) => app(UpdateUser::class)
+    'SetUserActive' => [fn (User $a, User $u) => app(SetUserActive::class)->handle($a, $u, false)],
+    'UpdateUser deactivate' => [fn (User $a, User $u) => app(UpdateUser::class)
         ->handle($a, $u, mirrorData($u, ['admin'], ['is_active' => false, 'name' => 'Anders']))],
-    'UpdateUser role removal' => [fn () => fn (User $a, User $u) => app(UpdateUser::class)
+    'UpdateUser role removal' => [fn (User $a, User $u) => app(UpdateUser::class)
         ->handle($a, $u, mirrorData($u, ['reception'], ['name' => 'Anders']))],
 ]);
 

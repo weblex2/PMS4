@@ -28,7 +28,7 @@ class CreateUser extends CreateRecord
         $data['password_confirmation'] = $data['password'] ?? null;
 
         try {
-            return app(\App\Actions\Users\CreateUser::class)->handle($data);
+            return app(\App\Actions\Users\CreateUser::class)->handle(auth()->user(), $data);
         } catch (ValidationException $e) {
             throw ValidationException::withMessages(
                 collect($e->errors())->mapWithKeys(fn ($m, $k) => ['data.'.$k => $m])->all()

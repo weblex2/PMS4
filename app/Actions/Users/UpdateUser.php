@@ -31,13 +31,25 @@ final class UpdateUser
             unset($validated['password']);
         }
 
-        return DB::transaction(function () use ($user, $validated, $roles) {
+        $admin = in_array(Role::Admin->value, $roles, true);
+        $deactivates = ! ($validated['is_active'] ?? true);
+
+        return DB::transaction(function () use ($actor, $user, $validated, $roles, $admin, $deactivates) {
+            // Muss vor dem ersten Schreiben stehen (Sperrreihenfolge, siehe AdminGuard).
+            if ($user->is_admin && ($deactivates || ! $admin)) {
+                AdminGuard::assertNotLastActiveAdmin($user);
+            }
+
             $user->fill(collect($validated)->only(['first_name', 'name', 'email', 'password', 'is_active', 'locale'])->all())->save();
 
             $oldRoles = $user->getRoleNames()->sort()->values()->all();
             if ($oldRoles !== $roles) {
                 $user->syncRoles($roles);
                 $user->recordAudit('roles_synced', $oldRoles, $roles);
+            }
+
+            if ($admin !== $user->is_admin) {
+                app(SetUserAdminFlag::class)->handle($actor, $user, $admin);
             }
 
             if (array_key_exists('houses', $validated)) {

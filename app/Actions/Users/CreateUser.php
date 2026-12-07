@@ -2,15 +2,22 @@
 
 namespace App\Actions\Users;
 
+use App\Enums\Role;
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 final class CreateUser
 {
     /** @param array<string, mixed> $data */
-    public function handle(array $data): User
+    public function handle(User $actor, array $data): User
     {
+        // Benutzer anlegen ist Admin-only (D-04).
+        if (! $actor->is_active || ! $actor->is_admin) {
+            throw new AuthorizationException;
+        }
+
         $data = array_merge([
             'is_active' => true,
             'locale' => 'de',
@@ -22,11 +29,15 @@ final class CreateUser
         $roles = collect($validated['roles'])->unique()->sort()->values()->all();
         $houses = collect($validated['houses'] ?? [])->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
 
-        return DB::transaction(function () use ($validated, $roles, $houses) {
+        return DB::transaction(function () use ($actor, $validated, $roles, $houses) {
             $user = User::create(collect($validated)->only(['first_name', 'name', 'email', 'password', 'is_active', 'locale'])->all());
 
             $user->syncRoles($roles);
             $user->houses()->sync($houses);
+
+            if (in_array(Role::Admin->value, $roles, true)) {
+                app(SetUserAdminFlag::class)->handle($actor, $user, true);
+            }
 
             if ($roles !== []) {
                 $user->recordAudit('roles_synced', [], $roles);
