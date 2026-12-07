@@ -1,15 +1,20 @@
 <?php
 
+use App\Actions\Houses\AccessibleHouses;
 use App\Actions\Users\AdminGuard;
 use App\Actions\Users\CreateUser;
 use App\Actions\Users\SetUserActive;
 use App\Actions\Users\SetUserAdminFlag;
 use App\Actions\Users\UpdateUser;
+use App\Filament\Resources\Houses\HouseResource;
+use App\Filament\Resources\Users\UserResource;
+use App\Models\House;
 use App\Models\Audit;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role as SpatieRole;
 use Illuminate\Validation\ValidationException;
 
 beforeEach(fn () => $this->seed(RoleSeeder::class));
@@ -177,4 +182,40 @@ it('locks the admin rows before writing the user on update', function () {
     $lock = $queries->search(fn ($q) => str_ends_with($q, 'for update'));
     $write = $queries->search(fn ($q) => str_starts_with($q, 'update `users`'));
     expect($lock)->not->toBeFalse()->and($lock)->toBeLessThan($write);
+});
+
+it('treats a user with only the flag as admin everywhere', function () {
+    $user = User::factory()->create();
+    $user->forceFill(['is_admin' => true])->save();
+    $this->actingAs($user);
+
+    expect(UserResource::canViewAny())->toBeTrue()
+        ->and(UserResource::canCreate())->toBeTrue()
+        ->and(UserResource::canEdit($user))->toBeTrue()
+        ->and(HouseResource::canViewAny())->toBeTrue()
+        ->and(HouseResource::canCreate())->toBeTrue();
+    $this->get('/admin')->assertOk()
+        ->assertSee(__('pms.switcher.none_exist'))
+        ->assertSee(__('pms.dashboard.no_house.admin_heading'));
+
+    $house = House::factory()->create();
+    expect(app(AccessibleHouses::class)->forUser($user)->modelKeys())->toBe([$house->id])
+        ->and(app(AccessibleHouses::class)->canAccess($user, $house))->toBeTrue();
+});
+
+it('does not treat a user with only the spatie role as admin', function () {
+    $user = User::factory()->create();
+    SpatieRole::findOrCreate('admin', 'web');
+    $user->assignRole('admin');
+    $this->actingAs($user);
+
+    expect(UserResource::canViewAny())->toBeFalse()
+        ->and(HouseResource::canViewAny())->toBeFalse();
+    $this->get('/admin')->assertOk()
+        ->assertSee(__('pms.switcher.none_assigned'))
+        ->assertDontSee(__('pms.dashboard.no_house.admin_heading'));
+
+    $house = House::factory()->create();
+    expect(app(AccessibleHouses::class)->forUser($user))->toBeEmpty()
+        ->and(app(AccessibleHouses::class)->canAccess($user, $house))->toBeFalse();
 });
