@@ -77,6 +77,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 - [Phase ?]: [Phase 01.1]: is_admin wird nur über SetUserAdminFlag geschrieben; AdminGuard sperrt alle aktiven Admins vor dem ersten Schreiben
 - [Phase 01.1]: Admin wird nur noch über users.is_admin erkannt; Enum Role hat keinen Admin-Case mehr
 - [Phase 01.1]: Kein Enum Role und kein HasRoles mehr; Spatie-Paket und Alttabellen bleiben bis Plan 14
+- [Phase 01.1]: Hausentzug protokolliert rights_removed; UpdateUser nur für aktive Admins
 
 ### Pending Todos
 
