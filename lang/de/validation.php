@@ -33,9 +33,6 @@ return [
             'mimes' => 'Das Logo muss eine Datei vom Typ PNG, JPG oder WebP sein.',
             'max' => 'Das Logo darf höchstens 2 MB groß sein.',
         ],
-        'roles' => [
-            'min' => 'Bitte wählen Sie mindestens eine Rolle aus.',
-        ],
         'vat_id' => [
             'regex' => 'Bitte geben Sie eine gültige USt-IdNr. ein, z. B. DE123456789.',
         ],
@@ -55,7 +52,6 @@ return [
         'check_in_time' => 'Check-in ab',
         'check_out_time' => 'Check-out bis',
         'logo_path' => 'Logo',
-        'roles' => 'Rollen',
         'houses' => 'Häuser',
         'locale' => 'Sprache',
         'is_admin' => 'Administrator',

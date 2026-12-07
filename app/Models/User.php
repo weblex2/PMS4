@@ -18,14 +18,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['first_name', 'name', 'email', 'password', 'is_active', 'locale'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasName, HasAppAuthentication, HasAppAuthenticationRecovery
 {
     /** @use HasFactory<UserFactory> */
-    use Auditable, HasFactory, HasRoles, InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery, Notifiable;
+    use Auditable, HasFactory, InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery, Notifiable;
 
     /** Entspricht den DB-Defaults, damit frisch erzeugte Modelle ohne Reload stimmen. */
     protected $attributes = [
@@ -65,7 +64,7 @@ class User extends Authenticatable implements FilamentUser, HasName, HasAppAuthe
         return $this->belongsToMany(House::class)->withTimestamps();
     }
 
-    /** Rollenvorlagen im Haus. Nicht `roles`: den Namen belegt Spatie. */
+    /** Rollenvorlagen im Haus. Nicht `roles`: die gleichnamige Alttabelle gehört noch Spatie. */
     public function rolesInHouse(int $houseId): BelongsToMany
     {
         return $this->belongsToMany(AccessRole::class, 'user_house_roles', 'user_id', 'role_id')

@@ -32,7 +32,6 @@ it('provides the german validation messages', function () {
         'validation.custom.locale.in' => 'Bitte wählen Sie eine gültige Sprache aus.',
         'validation.custom.logo_path.mimes' => 'Das Logo muss eine Datei vom Typ PNG, JPG oder WebP sein.',
         'validation.custom.logo_path.max' => 'Das Logo darf höchstens 2 MB groß sein.',
-        'validation.custom.roles.min' => 'Bitte wählen Sie mindestens eine Rolle aus.',
         'validation.custom.vat_id.regex' => 'Bitte geben Sie eine gültige USt-IdNr. ein, z. B. DE123456789.',
         'validation.attributes.email' => 'E-Mail-Adresse',
         'validation.attributes.password' => 'Passwort',
@@ -48,7 +47,6 @@ it('provides the german validation messages', function () {
         'validation.attributes.check_in_time' => 'Check-in ab',
         'validation.attributes.check_out_time' => 'Check-out bis',
         'validation.attributes.logo_path' => 'Logo',
-        'validation.attributes.roles' => 'Rollen',
         'validation.attributes.is_admin' => 'Administrator',
         'validation.attributes.houses' => 'Häuser',
         'validation.attributes.locale' => 'Sprache',
@@ -76,7 +74,6 @@ it('provides the english validation messages', function () {
         'validation.custom.locale.in' => 'Please select a valid language.',
         'validation.custom.logo_path.mimes' => 'The logo must be a PNG, JPG or WebP file.',
         'validation.custom.logo_path.max' => 'The logo may be at most 2 MB in size.',
-        'validation.custom.roles.min' => 'Please select at least one role.',
         'validation.custom.vat_id.regex' => 'Please enter a valid VAT ID, e.g. DE123456789.',
         'validation.attributes.email' => 'Email address',
         'validation.attributes.password' => 'Password',
@@ -92,7 +89,6 @@ it('provides the english validation messages', function () {
         'validation.attributes.check_in_time' => 'Check-in from',
         'validation.attributes.check_out_time' => 'Check-out until',
         'validation.attributes.logo_path' => 'Logo',
-        'validation.attributes.roles' => 'Roles',
         'validation.attributes.is_admin' => 'Administrator',
         'validation.attributes.houses' => 'Houses',
         'validation.attributes.locale' => 'Language',
@@ -100,6 +96,13 @@ it('provides the english validation messages', function () {
 
     foreach ($en as $key => $value) {
         expect(trans($key, [], 'en'))->toBe($value, "en: {$key}");
+    }
+});
+
+it('drops the global role validation strings', function () {
+    foreach (['custom.roles.min', 'attributes.roles'] as $key) {
+        expect(trans()->has("validation.{$key}", 'de'))->toBeFalse("de: {$key}")
+            ->and(trans()->has("validation.{$key}", 'en'))->toBeFalse("en: {$key}");
     }
 });
 

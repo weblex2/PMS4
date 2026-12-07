@@ -12,12 +12,6 @@ return [
     'admin' => [
         'label' => 'Administrator',
     ],
-    'roles' => [
-        'admin' => 'Admin',
-        'reception' => 'Rezeption',
-        'housekeeping' => 'Housekeeping',
-        'accounting' => 'Buchhaltung',
-    ],
     'common' => [
         'back_to_list' => 'Zurück zur Liste',
         'active' => 'Aktiv',

@@ -1,15 +1,11 @@
 <?php
 
-it('provides the nav, roles, common, locale and meta strings in german and english', function () {
+it('provides the nav, common, locale and meta strings in german and english', function () {
     $de = [
         'pms.nav.dashboard' => 'Dashboard',
         'pms.nav.group.administration' => 'Verwaltung',
         'pms.nav.houses' => 'Häuser',
         'pms.nav.users' => 'Benutzer',
-        'pms.roles.admin' => 'Admin',
-        'pms.roles.reception' => 'Rezeption',
-        'pms.roles.housekeeping' => 'Housekeeping',
-        'pms.roles.accounting' => 'Buchhaltung',
         'pms.common.back_to_list' => 'Zurück zur Liste',
         'pms.common.active' => 'Aktiv',
         'pms.common.inactive' => 'Inaktiv',
@@ -36,10 +32,6 @@ it('provides the nav, roles, common, locale and meta strings in german and engli
         'pms.nav.group.administration' => 'Administration',
         'pms.nav.houses' => 'Houses',
         'pms.nav.users' => 'Users',
-        'pms.roles.admin' => 'Admin',
-        'pms.roles.reception' => 'Reception',
-        'pms.roles.housekeeping' => 'Housekeeping',
-        'pms.roles.accounting' => 'Accounting',
         'pms.common.back_to_list' => 'Back to list',
         'pms.common.active' => 'Active',
         'pms.common.inactive' => 'Inactive',
@@ -68,4 +60,9 @@ it('provides the nav, roles, common, locale and meta strings in german and engli
     foreach ($en as $key => $value) {
         expect(trans($key, [], 'en'))->toBe($value, "en: {$key}");
     }
+});
+
+it('drops the translated role names', function () {
+    expect(trans()->has('pms.roles', 'de'))->toBeFalse()
+        ->and(trans()->has('pms.roles', 'en'))->toBeFalse();
 });

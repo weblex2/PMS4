@@ -119,7 +119,7 @@ it('labels both buttons of every confirmation modal', function () {
 
 it('writes data only through actions, never directly in Filament classes', function () {
     foreach (sourcesIn('app/Filament') as $path => $source) {
-        foreach (['->save(', '::create(', '->update(', '->delete(', '->sync(', 'syncRoles(', 'DB::'] as $needle) {
+        foreach (['->save(', '::create(', '->update(', '->delete(', '->sync(', 'hasRole(', 'DB::'] as $needle) {
             expect(str_contains($source, $needle))->toBeFalse("{$needle} in {$path}");
         }
     }
