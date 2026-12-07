@@ -24,13 +24,6 @@ beforeEach(function () {
     Filament::setCurrentPanel('admin');
 });
 
-/** Alt-Zuordnung direkt in den Spatie-Tabellen (bestehen bis Plan 14). */
-function giveLegacyAdminRole(User $user): void
-{
-    $roleId = DB::table('roles')->insertGetId(['name' => 'admin', 'guard_name' => 'web']);
-    DB::table('model_has_roles')->insert(['role_id' => $roleId, 'model_type' => User::class, 'model_id' => $user->id]);
-}
-
 function flagErrors(callable $fn): array
 {
     try {
@@ -216,22 +209,6 @@ it('treats a user with only the flag as admin everywhere', function () {
         ->and(app(AccessibleHouses::class)->canAccess($user, $house))->toBeTrue();
 });
 
-it('does not treat a user with only the spatie role as admin', function () {
-    $user = User::factory()->create();
-    giveLegacyAdminRole($user);
-    $this->actingAs($user);
-
-    expect(UserResource::canViewAny())->toBeFalse()
-        ->and(HouseResource::canViewAny())->toBeFalse();
-    $this->get('/admin')->assertOk()
-        ->assertSee(__('pms.switcher.none_assigned'))
-        ->assertDontSee(__('pms.dashboard.no_house.admin_heading'));
-
-    $house = House::factory()->create();
-    expect(app(AccessibleHouses::class)->forUser($user))->toBeEmpty()
-        ->and(app(AccessibleHouses::class)->canAccess($user, $house))->toBeFalse();
-});
-
 it('lets an admin set and remove the flag of another user in the form', function () {
     $user = User::factory()->create();
     $this->actingAs(User::factory()->admin()->create());
@@ -313,20 +290,6 @@ it('has an administrator column and ternary filter', function () {
         ->filterTable('is_admin', false)
         ->assertCanSeeTableRecords([$user])
         ->assertCanNotSeeTableRecords([$admin]);
-});
-
-// Bestandsadmins haben bis Plan 14 noch Alt-Zeilen in den Spatie-Tabellen.
-it('lists and saves a user who still has the legacy spatie admin role', function () {
-    $admin = User::factory()->admin()->create();
-    giveLegacyAdminRole($admin);
-    $this->actingAs($admin);
-
-    $this->get('/admin/users')->assertOk();
-    Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
-        ->call('save')
-        ->assertHasNoFormErrors();
-
-    expect($admin->fresh()->is_admin)->toBeTrue();
 });
 
 it('writes is_admin only in SetUserAdminFlag', function () {

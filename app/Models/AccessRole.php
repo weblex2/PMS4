@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-/** Rollenvorlage (Tabelle `access_roles`, weil Spatie `roles` belegt). */
+/** Rollenvorlage (Tabelle `access_roles`). */
 class AccessRole extends Model
 {
     /** @use HasFactory<AccessRoleFactory> */

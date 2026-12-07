@@ -65,7 +65,7 @@ class User extends Authenticatable implements FilamentUser, HasName, HasAppAuthe
         return $this->belongsToMany(House::class)->withTimestamps();
     }
 
-    /** Rollenvorlagen im Haus. Nicht `roles`: die gleichnamige Alttabelle gehört noch Spatie. */
+    /** Rollenvorlagen im Haus. */
     public function rolesInHouse(int $houseId): BelongsToMany
     {
         return $this->belongsToMany(AccessRole::class, 'user_house_roles', 'user_id', 'role_id')
