@@ -5,18 +5,18 @@ use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Spatie\Permission\Models\Role as RoleModel;
 
-it('seeds exactly the four roles', function () {
+it('seeds exactly the three roles', function () {
     $this->seed(RoleSeeder::class);
 
     expect(RoleModel::pluck('name')->sort()->values()->all())
-        ->toBe(['accounting', 'admin', 'housekeeping', 'reception']);
+        ->toBe(['accounting', 'housekeeping', 'reception']);
 });
 
 it('is idempotent', function () {
     $this->seed(RoleSeeder::class);
     $this->seed(RoleSeeder::class);
 
-    expect(RoleModel::count())->toBe(4);
+    expect(RoleModel::count())->toBe(3);
 });
 
 it('assigns a role to a user', function () {
@@ -30,8 +30,7 @@ it('assigns a role to a user', function () {
 });
 
 it('provides german labels', function () {
-    expect(Role::Admin->label())->toBe('Admin')
-        ->and(Role::Reception->label())->toBe('Rezeption')
+    expect(Role::Reception->label())->toBe('Rezeption')
         ->and(Role::Housekeeping->label())->toBe('Housekeeping')
         ->and(Role::Accounting->label())->toBe('Buchhaltung');
 });

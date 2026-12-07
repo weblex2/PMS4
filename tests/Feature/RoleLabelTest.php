@@ -5,8 +5,7 @@ use App\Enums\Role;
 it('translates role labels to german', function () {
     app()->setLocale('de');
 
-    expect(Role::Admin->label())->toBe('Admin')
-        ->and(Role::Reception->label())->toBe('Rezeption')
+    expect(Role::Reception->label())->toBe('Rezeption')
         ->and(Role::Housekeeping->label())->toBe('Housekeeping')
         ->and(Role::Accounting->label())->toBe('Buchhaltung');
 });
@@ -14,8 +13,7 @@ it('translates role labels to german', function () {
 it('translates role labels to english', function () {
     app()->setLocale('en');
 
-    expect(Role::Admin->label())->toBe('Admin')
-        ->and(Role::Reception->label())->toBe('Reception')
+    expect(Role::Reception->label())->toBe('Reception')
         ->and(Role::Housekeeping->label())->toBe('Housekeeping')
         ->and(Role::Accounting->label())->toBe('Accounting');
 });

@@ -77,16 +77,15 @@ it('rejects a short password with the documented text', function () {
     expect(User::query()->where('email', 'rita@example.com')->exists())->toBeFalse();
 });
 
-it('requires at least one role', function () {
+it('creates a user without any role', function () {
     $this->actingAs(User::factory()->admin()->create());
 
-    $errors = Livewire::test(CreateUser::class)
+    Livewire::test(CreateUser::class)
         ->fillForm(userFormData(['roles' => []]))
         ->call('create')
-        ->assertHasFormErrors(['roles'])
-        ->errors();
+        ->assertHasNoFormErrors();
 
-    expect($errors->get('data.roles'))->toContain('Bitte wählen Sie mindestens eine Rolle aus.');
+    expect(User::query()->where('email', 'rita@example.com')->firstOrFail()->getRoleNames())->toBeEmpty();
 });
 
 it('updates another user and keeps the password when left empty', function () {
@@ -116,17 +115,18 @@ it('fills roles and houses when editing', function () {
         ->assertFormSet(['roles' => [Role::Accounting->value], 'houses' => [$house->id]]);
 });
 
-it('locks is_active and the admin role on the own record', function () {
+it('locks is_active and the admin flag on the own record', function () {
     $admin = User::factory()->admin()->create();
     $this->actingAs($admin);
 
     Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
         ->assertFormFieldIsDisabled('is_active')
+        ->assertFormFieldIsDisabled('is_admin')
         ->call('save')
         ->assertHasNoFormErrors();
 
     expect($admin->fresh()->is_active)->toBeTrue()
-        ->and($admin->fresh()->hasRole(Role::Admin->value))->toBeTrue();
+        ->and($admin->fresh()->is_admin)->toBeTrue();
 });
 
 it('blocks a manipulated self deactivation on the server', function () {
@@ -140,15 +140,15 @@ it('blocks a manipulated self deactivation on the server', function () {
     expect($admin->fresh()->is_active)->toBeTrue();
 });
 
-it('blocks a manipulated removal of the own admin role on the server', function () {
+it('blocks a manipulated removal of the own admin flag on the server', function () {
     $admin = User::factory()->admin()->create();
     $this->actingAs($admin);
 
     Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
-        ->set('data.roles', [Role::Reception->value])
+        ->set('data.is_admin', false)
         ->call('save');
 
-    expect($admin->fresh()->hasRole(Role::Admin->value))->toBeTrue();
+    expect($admin->fresh()->is_admin)->toBeTrue();
 });
 
 it('lists active and inactive houses with suffix', function () {

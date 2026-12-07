@@ -17,6 +17,7 @@ it('shows the user columns', function () {
     Livewire::test(ListUsers::class)
         ->assertTableColumnExists('name')
         ->assertTableColumnExists('email')
+        ->assertTableColumnExists('is_admin')
         ->assertTableColumnExists('role_labels')
         ->assertTableColumnExists('house_names')
         ->assertTableColumnExists('two_factor')

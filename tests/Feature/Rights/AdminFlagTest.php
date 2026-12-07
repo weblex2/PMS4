@@ -7,17 +7,25 @@ use App\Actions\Users\SetUserActive;
 use App\Actions\Users\SetUserAdminFlag;
 use App\Actions\Users\UpdateUser;
 use App\Filament\Resources\Houses\HouseResource;
+use App\Filament\Resources\Users\Pages\CreateUser as CreateUserPage;
+use App\Filament\Resources\Users\Pages\EditUser;
+use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Resources\Users\UserResource;
 use App\Models\House;
 use App\Models\Audit;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
+use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role as SpatieRole;
 use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
 
-beforeEach(fn () => $this->seed(RoleSeeder::class));
+beforeEach(function () {
+    $this->seed(RoleSeeder::class);
+    Filament::setCurrentPanel('admin');
+});
 
 function flagErrors(callable $fn): array
 {
@@ -110,11 +118,11 @@ it('audits the flag change with old, new and acting user', function () {
         ->and($audit->user_id)->toBe($actor->id);
 });
 
-function mirrorData(User $user, array $roles, array $data = []): array
+function updateData(User $user, array $data = []): array
 {
     return array_merge([
         'first_name' => $user->first_name, 'name' => $user->name, 'email' => $user->email,
-        'locale' => 'de', 'roles' => $roles, 'houses' => [],
+        'locale' => 'de', 'houses' => [],
     ], $data);
 }
 
@@ -122,22 +130,24 @@ function newAdminData(): array
 {
     return [
         'first_name' => 'Neu', 'name' => 'Admin', 'email' => 'neu@example.test',
-        'password' => 'geheim1234', 'password_confirmation' => 'geheim1234', 'roles' => ['admin'],
+        'password' => 'geheim1234', 'password_confirmation' => 'geheim1234', 'is_admin' => true,
     ];
 }
 
-it('mirrors the admin role to the flag on create and update', function () {
+it('sets the flag on create and update only when it is passed', function () {
     $actor = User::factory()->admin()->create();
 
     $user = app(CreateUser::class)->handle($actor, newAdminData());
     expect($user->fresh()->is_admin)->toBeTrue()
-        ->and($user->fresh()->hasRole('admin'))->toBeTrue();
+        ->and($user->fresh()->getRoleNames())->toBeEmpty();
 
-    app(UpdateUser::class)->handle($actor, $user, mirrorData($user, ['reception']));
-    expect($user->fresh()->is_admin)->toBeFalse()
-        ->and($user->fresh()->hasRole('admin'))->toBeFalse();
+    app(UpdateUser::class)->handle($actor, $user, updateData($user));
+    expect($user->fresh()->is_admin)->toBeTrue();
 
-    app(UpdateUser::class)->handle($actor, $user, mirrorData($user, ['admin']));
+    app(UpdateUser::class)->handle($actor, $user, updateData($user, ['is_admin' => false]));
+    expect($user->fresh()->is_admin)->toBeFalse();
+
+    app(UpdateUser::class)->handle($actor, $user, updateData($user, ['is_admin' => true]));
     expect($user->fresh()->is_admin)->toBeTrue();
 });
 
@@ -160,14 +170,13 @@ it('does not deactivate or demote the last active admin', function (Closure $cha
     expect($errors['is_admin'][0])->toBe(__('pms.user.notifications.last_admin.body'))
         ->and($last->fresh()->is_active)->toBeTrue()
         ->and($last->fresh()->is_admin)->toBeTrue()
-        ->and($last->fresh()->hasRole('admin'))->toBeTrue()
         ->and($last->fresh()->name)->toBe('Letzte');
 })->with([
     'SetUserActive' => [fn (User $a, User $u) => app(SetUserActive::class)->handle($a, $u, false)],
     'UpdateUser deactivate' => [fn (User $a, User $u) => app(UpdateUser::class)
-        ->handle($a, $u, mirrorData($u, ['admin'], ['is_active' => false, 'name' => 'Anders']))],
-    'UpdateUser role removal' => [fn (User $a, User $u) => app(UpdateUser::class)
-        ->handle($a, $u, mirrorData($u, ['reception'], ['name' => 'Anders']))],
+        ->handle($a, $u, updateData($u, ['is_active' => false, 'name' => 'Anders']))],
+    'UpdateUser flag removal' => [fn (User $a, User $u) => app(UpdateUser::class)
+        ->handle($a, $u, updateData($u, ['is_admin' => false, 'name' => 'Anders']))],
 ]);
 
 it('locks the admin rows before writing the user on update', function () {
@@ -175,7 +184,7 @@ it('locks the admin rows before writing the user on update', function () {
     $other = User::factory()->admin()->create();
     DB::enableQueryLog();
 
-    app(UpdateUser::class)->handle($actor, $other, mirrorData($other, ['admin'], ['is_active' => false]));
+    app(UpdateUser::class)->handle($actor, $other, updateData($other, ['is_active' => false]));
 
     $queries = collect(DB::getQueryLog())->pluck('query');
     DB::disableQueryLog();
@@ -218,4 +227,115 @@ it('does not treat a user with only the spatie role as admin', function () {
     $house = House::factory()->create();
     expect(app(AccessibleHouses::class)->forUser($user))->toBeEmpty()
         ->and(app(AccessibleHouses::class)->canAccess($user, $house))->toBeFalse();
+});
+
+it('lets an admin set and remove the flag of another user in the form', function () {
+    $user = User::factory()->create();
+    $this->actingAs(User::factory()->admin()->create());
+
+    foreach ([true, false] as $value) {
+        Livewire::test(EditUser::class, ['record' => $user->getRouteKey()])
+            ->fillForm(['is_admin' => $value])
+            ->call('save')
+            ->assertHasNoFormErrors();
+        expect($user->fresh()->is_admin)->toBe($value);
+    }
+});
+
+it('creates an admin without any role in the form', function () {
+    $this->actingAs(User::factory()->admin()->create());
+
+    Livewire::test(CreateUserPage::class)
+        ->fillForm(['first_name' => 'Neu', 'name' => 'Admin', 'email' => 'neu@example.test',
+            'password' => 'geheim1234', 'password_confirmation' => 'geheim1234', 'is_admin' => true])
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(User::query()->where('email', 'neu@example.test')->firstOrFail()->is_admin)->toBeTrue();
+});
+
+it('ignores a manipulated own flag', function () {
+    $admin = User::factory()->admin()->create();
+    User::factory()->admin()->create();
+    $this->actingAs($admin);
+
+    Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
+        ->assertFormFieldIsDisabled('is_admin')
+        ->set('data.is_admin', false)
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($admin->fresh()->is_admin)->toBeTrue();
+});
+
+it('shows a danger notification when the form would remove the last admin', function (array $change) {
+    $actor = staleAdmin();
+    $last = User::factory()->admin()->create(['name' => 'Letzte']);
+    $this->actingAs($actor);
+
+    Livewire::test(EditUser::class, ['record' => $last->getRouteKey()])
+        ->fillForm($change + ['name' => 'Anders'])
+        ->call('save')
+        ->assertNotified(__('pms.user.notifications.last_admin.title'))
+        ->assertNotNotified(__('pms.user.notifications.saved.title'));
+
+    expect($last->fresh()->is_admin)->toBeTrue()
+        ->and($last->fresh()->is_active)->toBeTrue()
+        ->and($last->fresh()->name)->toBe('Letzte');
+})->with(['flag' => [['is_admin' => false]], 'active' => [['is_active' => false]]]);
+
+it('shows a danger notification when the table would deactivate the last admin', function () {
+    $actor = staleAdmin();
+    $last = User::factory()->admin()->create();
+    $this->actingAs($actor);
+
+    Livewire::test(ListUsers::class)
+        ->callTableAction('deactivate', $last)
+        ->assertNotified(__('pms.user.notifications.last_admin.title'));
+
+    expect($last->fresh()->is_active)->toBeTrue();
+});
+
+it('has an administrator column and ternary filter', function () {
+    $admin = User::factory()->admin()->create();
+    $user = User::factory()->create();
+    $this->actingAs($admin);
+
+    Livewire::test(ListUsers::class)
+        ->assertTableColumnStateSet('is_admin', true, $admin)
+        ->assertTableColumnStateSet('is_admin', false, $user)
+        ->filterTable('is_admin', true)
+        ->assertCanSeeTableRecords([$admin])
+        ->assertCanNotSeeTableRecords([$user])
+        ->filterTable('is_admin', false)
+        ->assertCanSeeTableRecords([$user])
+        ->assertCanNotSeeTableRecords([$admin]);
+});
+
+// Bestandsadmins tragen bis Plan 07 noch die Spatie-Rolle admin, für die es keinen Enum-Case mehr gibt.
+it('lists and saves a user who still has the legacy spatie admin role', function () {
+    $admin = User::factory()->admin()->create();
+    SpatieRole::findOrCreate('admin', 'web');
+    $admin->assignRole('admin');
+    $this->actingAs($admin);
+
+    $this->get('/admin/users')->assertOk();
+    Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($admin->fresh()->is_admin)->toBeTrue();
+});
+
+it('writes is_admin only in SetUserAdminFlag', function () {
+    $writers = [];
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(app_path(), FilesystemIterator::SKIP_DOTS)) as $file) {
+        $source = file_get_contents($file->getPathname());
+        if (preg_match('/->is_admin\s*=(?!=)|(?:fill|forceFill|create|forceCreate|update|insert|upsert|setAttribute)\s*\(\s*\[?[^\])]*[\'"]is_admin[\'"]/i', $source)) {
+            $writers[] = $file->getFilename();
+        }
+    }
+
+    expect($writers)->toBe(['SetUserAdminFlag.php'])
+        ->and((new User)->isFillable('is_admin'))->toBeFalse();
 });

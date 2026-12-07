@@ -49,6 +49,7 @@ it('provides the german validation messages', function () {
         'validation.attributes.check_out_time' => 'Check-out bis',
         'validation.attributes.logo_path' => 'Logo',
         'validation.attributes.roles' => 'Rollen',
+        'validation.attributes.is_admin' => 'Administrator',
         'validation.attributes.houses' => 'Häuser',
         'validation.attributes.locale' => 'Sprache',
     ];
@@ -92,6 +93,7 @@ it('provides the english validation messages', function () {
         'validation.attributes.check_out_time' => 'Check-out until',
         'validation.attributes.logo_path' => 'Logo',
         'validation.attributes.roles' => 'Roles',
+        'validation.attributes.is_admin' => 'Administrator',
         'validation.attributes.houses' => 'Houses',
         'validation.attributes.locale' => 'Language',
     ];

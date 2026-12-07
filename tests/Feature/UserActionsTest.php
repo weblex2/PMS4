@@ -71,7 +71,7 @@ it('rejects invalid create input', function (array $data, string $key, ?string $
 })->with([
     'password short' => [['password' => '1234567', 'password_confirmation' => '1234567'], 'password', 'Das Passwort muss mindestens 8 Zeichen lang sein.'],
     'password mismatch' => [['password_confirmation' => 'anders1234'], 'password', null],
-    'roles empty' => [['roles' => []], 'roles', 'Bitte wählen Sie mindestens eine Rolle aus.'],
+    'admin is no role' => [['roles' => ['admin']], 'roles.0', null],
     'role unknown' => [['roles' => ['superuser']], 'roles.0', null],
     'house unknown' => [['houses' => [999999]], 'houses.0', null],
     'locale' => [['locale' => 'fr'], 'locale', null],
@@ -154,19 +154,20 @@ it('rejects a too short new password on update', function () {
     expect($errors)->toHaveKey('password');
 });
 
-it('blocks self deactivation and removing own admin role', function () {
+it('blocks self deactivation and removing the own admin flag', function () {
     $admin = User::factory()->admin()->create();
-    $base = ['first_name' => 'Erika', 'name' => $admin->name, 'email' => $admin->email, 'locale' => 'de', 'roles' => ['admin'], 'houses' => []];
+    User::factory()->admin()->create();
+    $base = ['first_name' => 'Erika', 'name' => $admin->name, 'email' => $admin->email, 'locale' => 'de', 'houses' => []];
 
     $e1 = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $admin, array_merge($base, ['is_active' => false])));
-    $e2 = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $admin, array_merge($base, ['roles' => ['reception']])));
+    $e2 = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $admin, array_merge($base, ['is_admin' => false])));
 
     expect($e1)->toHaveKey('is_active')
         ->and($e1['is_active'][0])->toBe(__('pms.user.helpers.self_deactivate'))
-        ->and($e2)->toHaveKey('roles')
-        ->and($e2['roles'][0])->toBe(__('pms.user.helpers.self_admin'))
+        ->and($e2)->toHaveKey('is_admin')
+        ->and($e2['is_admin'][0])->toBe(__('pms.user.helpers.self_is_admin'))
         ->and($admin->fresh()->is_active)->toBeTrue()
-        ->and($admin->fresh()->hasRole('admin'))->toBeTrue();
+        ->and($admin->fresh()->is_admin)->toBeTrue();
 });
 
 it('lets another admin deactivate and demote an admin', function () {
@@ -175,10 +176,11 @@ it('lets another admin deactivate and demote an admin', function () {
 
     app(UpdateUser::class)->handle($actor, $other, [
         'first_name' => 'Erika', 'name' => $other->name, 'email' => $other->email, 'locale' => 'de',
-        'is_active' => false, 'roles' => ['reception'], 'houses' => [],
+        'is_active' => false, 'is_admin' => false, 'roles' => ['reception'], 'houses' => [],
     ]);
 
     expect($other->fresh()->is_active)->toBeFalse()
+        ->and($other->fresh()->is_admin)->toBeFalse()
         ->and($other->fresh()->getRoleNames()->all())->toBe(['reception']);
 });
 
