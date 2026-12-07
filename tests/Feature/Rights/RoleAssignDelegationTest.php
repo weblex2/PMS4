@@ -14,7 +14,7 @@ beforeEach(function () {
     $this->clerk = AccessRole::factory()->create();
     $this->helper = AccessRole::factory()->create();
     $this->foreign = AccessRole::factory()->create();
-    $this->manager = AccessRole::factory()->withPermissions(['users.roles.assign'])->create();
+    $this->manager = AccessRole::factory()->withPermissions(['users.view', 'users.roles.assign'])->create();
     assignGrant($this->manager, $this->clerk);
     assignGrant($this->manager, $this->helper);
 
@@ -158,4 +158,10 @@ it('audits assigned and removed roles with actor and house', function () {
         ->and($audits->pluck('user_id')->all())->toBe([$this->actor->id, $this->actor->id])
         ->and($audits[0]->new_values)->toEqual($values)
         ->and($audits[1]->old_values)->toEqual($values);
+});
+
+it('requires users.view in addition to users.roles.assign', function () {
+    DB::table('access_role_permissions')->where(['role_id' => $this->manager->id, 'permission' => 'users.view'])->delete();
+
+    expectAssignRejected($this->actor, $this->target, $this->house, [$this->foreign->id, $this->clerk->id]);
 });

@@ -54,7 +54,9 @@ final class DelegationRules
     public function rightsBlocker(User $actor, User $target, int $houseId): ?string
     {
         // can() prüft aktiven Akteur, aktives Haus und Mitgliedschaft; Admins brauchen keine.
-        if (! $this->permissions->can($actor, $houseId, 'users.rights.manage') || ! $target->hasHouse($houseId)) {
+        // users.view ist für jede Delegation Pflicht (D-25).
+        if (! $this->permissions->can($actor, $houseId, 'users.view')
+            || ! $this->permissions->can($actor, $houseId, 'users.rights.manage') || ! $target->hasHouse($houseId)) {
             return 'no_permission';
         }
 
@@ -84,7 +86,8 @@ final class DelegationRules
     /** @return list<int> Rollen, die der Akteur dem Ziel im Haus geben oder nehmen darf (D-18). */
     public function assignableRoleIds(User $actor, User $target, int $houseId): array
     {
-        if (! $this->permissions->can($actor, $houseId, 'users.roles.assign')
+        if (! $this->permissions->can($actor, $houseId, 'users.view')
+            || ! $this->permissions->can($actor, $houseId, 'users.roles.assign')
             || ! $target->hasHouse($houseId) || $target->is_admin || $actor->is($target)) {
             return [];
         }

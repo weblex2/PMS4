@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 beforeEach(function () {
     $this->house = House::factory()->create();
     $this->clerk = AccessRole::factory()->create();
-    $this->manager = AccessRole::factory()->withPermissions(['users.rights.manage'])->create();
+    $this->manager = AccessRole::factory()->withPermissions(['users.view', 'users.rights.manage'])->create();
     delegationGrant($this->manager, $this->clerk);
 
     $this->actor = User::factory()->withRoleIn($this->house, $this->manager)->create();
@@ -230,4 +230,11 @@ it('offers houses with a users right, admins all active houses', function () {
         ->and($rules->housesFor(User::factory()->admin()->create())->modelKeys())
         ->toEqualCanonicalizing([$this->house->id, $without->id])
         ->and($rules->housesFor(User::factory()->admin()->inactive()->create())->modelKeys())->toBe([]);
+});
+
+it('requires users.view in addition to users.rights.manage', function () {
+    DB::table('access_role_permissions')->where(['role_id' => $this->manager->id, 'permission' => 'users.view'])->delete();
+
+    expect(app(DelegationRules::class)->rightsBlocker($this->actor->fresh(), $this->target->fresh(), $this->house->id))
+        ->toBe('no_permission');
 });
