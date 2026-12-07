@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Users;
 
-use App\Enums\Role;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
@@ -71,7 +70,7 @@ class UserResource extends Resource
 
     private static function isAdmin(): bool
     {
-        return auth()->user()?->hasRole(Role::Admin->value) ?? false;
+        return (bool) auth()->user()?->is_admin;
     }
 
     public static function form(Schema $schema): Schema

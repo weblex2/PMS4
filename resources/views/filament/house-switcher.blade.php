@@ -2,7 +2,7 @@
     $switcherUser = auth()->user();
     $switcherHouses = $switcherUser ? app(\App\Actions\Houses\AccessibleHouses::class)->forUser($switcherUser) : collect();
     $switcherCurrent = app(\App\Support\CurrentHouse::class)->house;
-    $switcherIsAdmin = $switcherUser?->hasRole(\App\Enums\Role::Admin->value) ?? false;
+    $switcherIsAdmin = (bool) $switcherUser?->is_admin;
     $switcherBox = 'flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-950 min-h-11 lg:min-h-0';
 @endphp
 

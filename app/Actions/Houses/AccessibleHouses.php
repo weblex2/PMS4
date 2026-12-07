@@ -2,7 +2,6 @@
 
 namespace App\Actions\Houses;
 
-use App\Enums\Role;
 use App\Models\House;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -33,6 +32,6 @@ final class AccessibleHouses
 
     private function isAdmin(User $user): bool
     {
-        return $user->hasRole(Role::Admin->value);
+        return (bool) $user->is_admin;
     }
 }

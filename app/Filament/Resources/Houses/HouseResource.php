@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Houses;
 
-use App\Enums\Role;
 use App\Filament\Resources\Houses\Pages\CreateHouse;
 use App\Filament\Resources\Houses\Pages\EditHouse;
 use App\Filament\Resources\Houses\Pages\ListHouses;
@@ -71,7 +70,7 @@ class HouseResource extends Resource
 
     private static function isAdmin(): bool
     {
-        return auth()->user()?->hasRole(Role::Admin->value) ?? false;
+        return (bool) auth()->user()?->is_admin;
     }
 
     public static function form(Schema $schema): Schema

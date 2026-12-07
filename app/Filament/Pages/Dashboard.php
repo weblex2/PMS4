@@ -2,7 +2,6 @@
 
 namespace App\Filament\Pages;
 
-use App\Enums\Role;
 use App\Support\CurrentHouse;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Illuminate\Contracts\Support\Htmlable;
@@ -40,7 +39,7 @@ class Dashboard extends BaseDashboard
         return [
             'house' => $house,
             'available' => $current->available,
-            'isAdmin' => $user->hasRole(Role::Admin->value),
+            'isAdmin' => (bool) $user->is_admin,
             'firstName' => $user->first_name ?: Str::before(trim($user->name), ' '),
             'address' => $house
                 ? collect([$house->street, trim($house->zip.' '.$house->city)])->filter()->implode(', ')
