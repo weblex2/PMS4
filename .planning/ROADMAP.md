@@ -7,6 +7,7 @@ Milestone v1 (MVP) liefert in elf Phasen ein mehrhausfähiges, mehrsprachiges (D
 ## Phases
 
 **Phase Numbering:**
+
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
@@ -31,10 +32,12 @@ Jede Phase ab Phase 3 hat ein Success Criterion: **Die Funktionen dieser Phase s
 ## Phase Details
 
 ### Phase 1: Fundament
+
 **Goal**: Benutzer können sich anmelden, haben Rollen und Häuser; jedes Haus hat eine eigene Datenbank (eigene Lösung, kein stancl/tenancy); Änderungen werden im Audit-Log protokolliert; Tests laufen sicher gegen `pms_test`; die Oberfläche ist in Deutsch und Englisch nutzbar (Sprache pro Benutzer, D-R10).
 **Depends on**: Nothing (first phase)
 **Requirements**: TEST-01, I18N-01, I18N-02, AUTH-01, AUTH-02, AUTH-03, AUTH-04, HOUSE-01, HOUSE-02, HOUSE-03, HOUSE-04, HOUSE-05, HOUSE-06, AUDIT-01, AUDIT-02
 **Success Criteria** (what must be TRUE):
+
   1. Ein aktiver Benutzer kann sich unter `/admin` mit E-Mail und Passwort (deutsche Oberfläche) anmelden, ein inaktiver nicht
   2. Die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung existieren; Admin kann Benutzer mit Rollen und Häusern verwalten; 2FA ist optional und standardmäßig aus
   3. Admin kann ein Haus anlegen; dabei entsteht automatisch dessen Datenbank `<Präfix><id>` mit den Haus-Migrationen
@@ -43,9 +46,11 @@ Jede Phase ab Phase 3 hat ein Success Criterion: **Die Funktionen dieser Phase s
   6. `php artisan test` ist grün; Tests laufen nur gegen `pms_test` und `pms_test_house_*`
   7. Fachlogik liegt in Action-/Service-Klassen (`app/Actions/…`); Filament-Resources und Livewire enthalten keine Fachlogik und rufen nur diese Actions auf (Basis für API/MCP, D-R14)
   8. Ein Benutzer kann im Profil Deutsch oder Englisch wählen; die Oberfläche (inkl. Filament-Texte) wechselt ohne hart codierte Texte; Standard ist Deutsch
+
 **Plans**: 20 plans (11 waves; Gwen-Pläne nie parallel)
 
 Plans:
+
 - [x] 01-01-PLAN.md — Wave 0 Test-Sicherheit (Cleanup, Guard, auto_provision) + HouseDatabase create/connect (T00, T04, T05)
 - [x] 01-02-PLAN.md — house_user-Pivot + Relationen User↔House (T03a–c, Gwen)
 - [x] 01-03-PLAN.md — audits-Migrationen Haus-DB + zentral (T15a, T15b, Gwen)
@@ -78,6 +83,7 @@ Plans:
 **Entscheidungen:** D-01 bis D-24 (`01.1-CONTEXT.md`)
 
 Plans:
+
 - [ ] 01.1-01-PLAN.md — Test-Guard, Admin-Prüfskript, Schema, additive Live-Migration (Wave 1)
 - [ ] 01.1-02-PLAN.md — Modell, Katalog, Resolver (D-22, D-23) (Wave 2)
 - [ ] 01.1-03-PLAN.md — Startrollen und Datenübernahme (live, Migration 100004) (Wave 3)
@@ -93,52 +99,67 @@ Plans:
 - [ ] 01.1-13-PLAN.md — Abnahme und Freigabe Spatie-Abbau (zwei Checkpoints) (Wave 13)
 - [ ] 01.1-14-PLAN.md — Spatie-Abbau und Doku (Wave 14)
 
+**Cross-cutting constraints:**
+
+- Jede Änderung steht mit handelndem Benutzer im zentralen Audit-Log
+
 ### Phase 2: API & MCP-Grundlage
+
 **Goal**: Das PMS lässt sich über eine versionierte REST-API und einen MCP-Server steuern; Zugriff nur mit Token, mit den Rechten der Rolle des Benutzers; alle Phase-1-Funktionen (Häuser, Benutzer, Hauswahl) sind darüber nutzbar.
 **Depends on**: Phase 01.1
 **Übertrag aus 01.1 (D-07)**: Ohne Leserecht liefert die API 403; Prüfung über `EffectivePermissions`, Delegation über `DelegationRules` (mit Test)
 **Requirements**: API-01, API-02, API-03, API-04, API-05, API-06, MCP-01, MCP-02, MCP-03
 **Success Criteria** (what must be TRUE):
+
   1. Admin kann API-Tokens je Benutzer erstellen und widerrufen; ein Token trägt genau die Rechte der Rollen seines Benutzers; ein widerrufener oder fehlender Token führt zu 401
   2. Unter `/api/v1` sind Häuser, Benutzer und Hauswahl nutzbar; das Haus wird per Header `X-House-Id` gewählt (gleiche Zugehörigkeitsprüfung wie `SetCurrentHouse`, Admins sehen alle Häuser, D-R8); ein unzulässiges Haus ergibt 403
   3. Fehler kommen in einem einheitlichen JSON-Format; die API ist versioniert; die OpenAPI-Dokumentation ist abrufbar und passt zu den Endpunkten
   4. Der MCP-Server (`laravel/mcp`) bietet Tools für Häuser, Benutzer und Hauswahl, die dieselben Actions aufrufen wie Filament und REST-API, mit denselben Rechten
   5. API- und MCP-Zugriffe (Benutzer, Token, Aktion) stehen im Audit-Log; ein Rate-Limit begrenzt Aufrufe pro Token (Test: Überschreitung ergibt 429)
+
 **Plans**: TBD
 
 ### Phase 3: Stammdaten & Inventar
+
 **Goal**: Alle Stammdaten eines Hauses (Zimmertypen, Zimmer, buchbare Units, Steuersätze, Verpflegungsarten, Gästekategorien, Artikel) und die Nummernkreise sind pflegbar; Units sind sperrbar.
 **Depends on**: Phase 2
 **Requirements**: INV-01, INV-02, INV-03, INV-04, INV-05, MD-01, MD-02, MD-03, MD-04, NUM-01
 **Success Criteria** (what must be TRUE):
+
   1. Zimmertypen und Zimmer lassen sich pro Haus in der Haus-DB anlegen und bearbeiten
   2. Schlafsaal-Betten sind als eigene buchbare Units vorhanden; Schlafsäle können geschlechtsbeschränkt sein
   3. Units können mit Zeitraum und Grund gesperrt werden
   4. Steuersätze, Verpflegungsarten (Frühstück, Lunchpaket, Mittag, Abend, HP, VP), Gästekategorien (Schüler, Lehrer, Begleiter, Erwachsene, Familie) und Artikel sind pro Haus pflegbar (Anzeige DE/EN)
   5. Admin kann Nummernkreise (Präfix, Startwert, Stellen, Geltungsbereich je Haus oder firmenweit) anlegen; zwei parallele Vergaben liefern nie dieselbe Nummer (Test)
   6. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 4: Preise & Artikel
+
 **Goal**: Der Gesamtpreis für einen Aufenthalt wird automatisch und nachvollziehbar aus Artikeln, Saisons, Gästekategorien, Gruppenrabatten, Verpflegung und City-Tax berechnet.
 **Depends on**: Phase 3
 **Requirements**: PRICE-01, PRICE-02, PRICE-03, PRICE-04, PRICE-05, PRICE-06, ACC-01
 **Hinweis**: ACC-01 (artikelbasierte Buchhaltung) — **Detailklärung mit Alex vor Phase-Planung nötig** (Artikelarten, Kontenrahmen, Preisbildung je Artikel); prägt das Preismodell dieser Phase.
 **Success Criteria** (what must be TRUE):
+
   1. Übernachtung, Verpflegung, Extras und City-Tax sind Artikel mit Preis, Steuersatz und Konto
   2. Ratenpläne, Saisons und Tagespreise sind pro Zimmertyp pflegbar (Preis pro Bett oder Zimmer); Extras und Altersgruppen/Gästekategorien fließen ein
   3. Der Preisberechnungs-Service liefert für Zeitraum, Gästezahl je Kategorie, Verpflegung und Gruppenrabatt per Test den korrekten Gesamtbetrag in Cent mit Aufschlüsselung je Artikel
   4. Die City-Tax-Regel (Prozent oder Pauschale pro Person/Nacht, Befreiungen) ist je Haus konfigurierbar und im Gesamtpreis enthalten (fachlich ungeprüft)
   5. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 5: Reservierungen & Gäste
+
 **Goal**: Reservierungen und Gruppenbuchungen sind möglich, Überbuchung ist ausgeschlossen; Gäste liegen je Haus oder firmenweit im Gästestamm mit Blacklist.
 **Depends on**: Phase 4
 **Requirements**: RES-01, RES-02, RES-03, RES-04, RES-05, RES-06, RES-07, RES-08, GUEST-01, GUEST-02, NUM-02, NUM-04
 **Success Criteria** (what must be TRUE):
+
   1. Eine Reservierung mit mehreren Units und Gästen kann angelegt, geändert und storniert werden; sie erhält eine Reservierungsnummer aus dem Nummernkreis
   2. Überbuchung einer Unit ist per Test (Transaktion + Lock) ausgeschlossen
   3. Betten in Schlafsälen werden automatisch zugewiesen
@@ -147,85 +168,104 @@ Plans:
   6. Der Gästestamm läuft im Modus `per_house` (Default) oder `shared` (firmenweit); Gäste und Blacklist sind im jeweiligen Modus haus- bzw. hausübergreifend sichtbar; ein Blacklist-Gast löst bei der Reservierung eine Warnung aus (fachlich ungeprüft, DSGVO)
   7. Jeder Gast/jede Firma erhält eine Debitorennummer aus einem Nummernkreis (haus- oder firmenweit je Konfiguration)
   8. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 6: Gruppen-Zimmerbelegung
+
 **Goal**: Gruppen und Schulklassen werden automatisch auf Zimmer und Betten verteilt; das Ergebnis ist ein Vorschlag, den die Rezeption manuell korrigieren kann.
 **Depends on**: Phase 5
 **Requirements**: GRP-01, GRP-02, GRP-03
 **Success Criteria** (what must be TRUE):
+
   1. Zu einer Gruppe mit Teilnehmerliste erzeugt das System einen Verteilungsvorschlag nach Geschlecht und Zimmergrößen; Lehrer/Begleiter werden getrennt von Schülern untergebracht
   2. Zimmerwünsche (z. B. Teilnehmer zusammen/getrennt) werden berücksichtigt, soweit möglich; nicht erfüllbare Wünsche werden angezeigt
   3. Die Rezeption kann den Vorschlag manuell ändern (Teilnehmer verschieben/tauschen) und übernehmen; die Übernahme verletzt nie die Überbuchungsregel (RES-04)
   4. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 7: Verpflegung
+
 **Goal**: Verpflegung ist pro Gast/Gruppe und Tag planbar; die Küche erhält pro Tag eine Liste mit Mengen, Allergien und Diäten.
 **Depends on**: Phase 5
 **Requirements**: MEAL-01, MEAL-02, MEAL-03
 **Success Criteria** (what must be TRUE):
+
   1. Verpflegungsarten (Frühstück, Lunchpaket, Mittag, Abend, HP/VP) sind pro Gast oder Gruppe und Tag zuordenbar; Abrechnung läuft über die Verpflegungsartikel (ACC-01)
   2. Pro Gast sind Allergien/Diäten (vegetarisch, vegan, halal, Allergene) erfassbar
   3. Die Küchenliste pro Tag zeigt je Mahlzeit die Anzahl Portionen sowie Diäten/Allergien und ist druckbar
   4. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 8: Kalender & Tagesübersicht
+
 **Goal**: Die Belegung ist je Unit und Tag sichtbar; die Rezeption sieht pro Raum, wer heute wo liegt.
 **Depends on**: Phase 6
 **Requirements**: CAL-01, CAL-02, CAL-03
 **Success Criteria** (what must be TRUE):
+
   1. Der Belegungskalender zeigt die Belegung je Unit und Tag
   2. An-/Abreiseliste und In-House-Liste zeigen die richtigen Reservierungen
   3. Die Tagesübersicht pro Raum zeigt für ein Datum je Raum/Bett die Gäste, An-/Abreisen und die Belegung
   4. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 9: Front Office
+
 **Goal**: Ein Gast kann komplett ein- und ausgecheckt werden, inklusive Meldeschein, City-Tax und Folio.
 **Depends on**: Phase 8
 **Requirements**: FO-01, FO-02, FO-03, FO-04, FO-05, LEGAL-01
 **Success Criteria** (what must be TRUE):
+
   1. Check-in (mit Ausweiserfassung und Unit-Zuweisung) und Check-out (Folio ausgeglichen) funktionieren
   2. Ein Meldeschein wird erfasst, Gruppen erhalten einen Sammelmeldeschein
   3. City-Tax (Regel aus Phase 4) wird als eigener Folio-Posten gebucht
   4. Mehrere Folios pro Reservierung (Split) sind möglich; Night Audit bucht Übernachtungen und markiert No-Shows
   5. Angebote zeigen Endpreise inkl. MwSt. und City-Tax
   6. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 10: Abrechnung
+
 **Goal**: GoBD-konforme Rechnungen mit Storno, Zahlungen und Anzahlungen; Positionen stammen aus Artikeln.
 **Depends on**: Phase 9
 **Requirements**: BILL-01, BILL-02, BILL-03, BILL-04, BILL-05, ACC-02, NUM-03
 **Hinweis**: ACC-02 — **Detailklärung mit Alex vor Phase-Planung nötig** (Konten/Erlöskonten, Steuerschlüssel, Folio-Zuordnung je Artikel). NUM-03: Lücken in Rechnungsnummern sind GoBD-relevant — Behandlung fachlich ungeprüft, vor Planung klären.
 **Success Criteria** (what must be TRUE):
+
   1. Aus einem Folio entsteht eine Rechnung mit Nummer aus dem Nummernkreis, korrekter MwSt. je Artikel und PDF
   2. Eine erstellte Rechnung ist unveränderlich; Korrektur geht nur per Stornorechnung
   3. Zahlungen (auch Teilzahlungen) und Anzahlungen werden erfasst und angerechnet
   4. Gruppen erhalten Sammelrechnung oder Einzelrechnungen
   5. Jede Rechnungsposition trägt Artikel, Steuersatz und Konto; vergebene, aber nicht verwendete Rechnungsnummern werden protokolliert
   6. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 11: Housekeeping, Reports & Rechte
+
 **Goal**: Housekeeping-Betrieb, Reports, DSGVO-Funktionen und feingranulare Rechte je Rolle; danach ist der MVP fertig.
 **Depends on**: Phase 10
 **Requirements**: HK-01, HK-02, HK-03, REP-01, REP-02, REP-03, DSGVO-01, DSGVO-02, DSGVO-03, LEGAL-02
 **Success Criteria** (what must be TRUE):
+
   1. Zimmer-/Bettstatus wird gepflegt und bei Check-out automatisch auf „schmutzig“ gesetzt
   2. Die Reinigungstagesliste ist mobil nutzbar
   3. Belegungs- und Umsatzreports sind verfügbar und als CSV/Excel exportierbar
   4. Gästedaten können per DSGVO-Export ausgegeben und gelöscht werden; Ausweisnummern sind verschlüsselt
   5. Admin sieht eine Rechte-Matrix (Permissions je Rolle) und kann Rechte je Rolle ändern; die Änderung wirkt sofort und wird im Audit-Log protokolliert
   6. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
+
 **Plans**: TBD
 **UI hint**: yes
 
