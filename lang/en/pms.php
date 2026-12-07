@@ -8,6 +8,7 @@ return [
         ],
         'houses' => 'Houses',
         'users' => 'Users',
+        'roles' => 'Roles',
     ],
     'admin' => [
         'label' => 'Administrator',
@@ -40,6 +41,9 @@ return [
             'user_create' => 'Create user',
             'user_edit' => 'Edit user',
             'profile' => 'Profile',
+            'roles' => 'Roles',
+            'role_create' => 'Create role',
+            'role_edit' => 'Edit role',
         ],
     ],
     'profile' => [
@@ -259,6 +263,74 @@ return [
                 'body' => 'The role “:name” is still assigned: :users. Remove the assignments first.',
                 'more' => 'and :count more',
             ],
+            'created' => [
+                'title' => 'Role created',
+            ],
+            'copied' => [
+                'title' => 'Role created',
+                'body' => '“:name” was created as a copy of “:source”. Target roles were not copied.',
+            ],
+            'saved' => [
+                'title' => 'Role saved',
+                'body' => 'The change applies immediately to all users of this role.',
+            ],
+        ],
+        'model' => 'Role',
+        'plural' => 'Roles',
+        'actions' => [
+            'create' => 'Create role',
+            'save' => 'Save role',
+            'copy' => 'Copy',
+            'delete' => 'Delete',
+            'matrix' => 'Go to rights matrix',
+            'matrix_back' => 'Back to roles',
+        ],
+        'columns' => [
+            'name' => 'Name',
+            'rights_count' => 'Rights',
+            'assignments' => 'Assignments',
+            'grants_rights' => 'May manage rights of',
+            'grants_assign' => 'May assign roles to',
+        ],
+        'empty' => [
+            'heading' => 'No role created yet',
+            'body' => 'Create a role to bundle rights.',
+        ],
+        'sections' => [
+            'name' => 'Name',
+            'rights' => 'Rights',
+            'delegation' => 'Delegation',
+            'delegation_description' => 'These settings define whose rights and roles users with this role may manage. Only administrators change them.',
+        ],
+        'fields' => [
+            'name' => 'Role name',
+            'copy_from' => 'Copy of',
+            'grants_rights' => 'May manage rights of',
+            'grants_assign' => 'May assign roles to',
+            'copy_name' => 'Name of the new role',
+        ],
+        'helpers' => [
+            'name' => 'Free choice, e.g. Team lead. The name is not translated.',
+            'copy_from' => 'Leave empty for an empty role. Rights are copied, target roles are not.',
+            'grants_rights' => 'Users with this role can change rights of users whose roles are all selected here.',
+            'grants_assign' => 'Users with this role may only add and remove the roles selected here.',
+        ],
+        'modal' => [
+            'copy' => [
+                'heading' => 'Copy role',
+                'body' => 'The rights of the role “:name” are copied into a new role.',
+                'confirm' => 'Create copy',
+                'cancel' => 'Do not copy',
+            ],
+            'delete' => [
+                'heading' => 'Delete role',
+                'body' => 'The role “:name” and its rights will be deleted. This action cannot be undone.',
+                'confirm' => 'Delete role',
+                'cancel' => 'Keep role',
+            ],
+        ],
+        'validation' => [
+            'name_taken' => 'A role with this name already exists.',
         ],
     ],
     'user' => [
@@ -346,6 +418,36 @@ return [
                 'body' => ':name will no longer be able to sign in afterwards. The user is kept and can be activated again.',
                 'confirm' => 'Deactivate user',
                 'cancel' => 'Keep user',
+            ],
+        ],
+    ],
+    'permission' => [
+        'groups' => [
+            'users' => 'Users',
+            'audit' => 'Audit log',
+        ],
+        'users' => [
+            'view' => [
+                'label' => 'View users',
+                'helper' => 'Sees users of own houses with roles and rights. No email addresses, no administrators.',
+            ],
+            'rights' => [
+                'manage' => [
+                    'label' => 'Manage rights',
+                    'helper' => 'Allows and revokes individual rights. Only for users whose roles are all target roles.',
+                ],
+            ],
+            'roles' => [
+                'assign' => [
+                    'label' => 'Assign roles',
+                    'helper' => 'Adds and removes roles, only from your own target list.',
+                ],
+            ],
+        ],
+        'audit' => [
+            'view' => [
+                'label' => 'View audit log',
+                'helper' => 'Takes effect once an audit log view exists.',
             ],
         ],
     ],

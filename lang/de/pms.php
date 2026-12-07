@@ -8,6 +8,7 @@ return [
         ],
         'houses' => 'Häuser',
         'users' => 'Benutzer',
+        'roles' => 'Rollen',
     ],
     'admin' => [
         'label' => 'Administrator',
@@ -40,6 +41,9 @@ return [
             'user_create' => 'Benutzer anlegen',
             'user_edit' => 'Benutzer bearbeiten',
             'profile' => 'Profil',
+            'roles' => 'Rollen',
+            'role_create' => 'Rolle anlegen',
+            'role_edit' => 'Rolle bearbeiten',
         ],
     ],
     'profile' => [
@@ -259,6 +263,74 @@ return [
                 'body' => 'Die Rolle „:name“ ist noch zugewiesen: :users. Entfernen Sie die Zuweisungen zuerst.',
                 'more' => 'und :count weitere',
             ],
+            'created' => [
+                'title' => 'Rolle angelegt',
+            ],
+            'copied' => [
+                'title' => 'Rolle angelegt',
+                'body' => '„:name“ wurde als Kopie von „:source“ angelegt. Zielrollen wurden nicht übernommen.',
+            ],
+            'saved' => [
+                'title' => 'Rolle gespeichert',
+                'body' => 'Die Änderung gilt sofort für alle Benutzer dieser Rolle.',
+            ],
+        ],
+        'model' => 'Rolle',
+        'plural' => 'Rollen',
+        'actions' => [
+            'create' => 'Rolle anlegen',
+            'save' => 'Rolle speichern',
+            'copy' => 'Kopieren',
+            'delete' => 'Löschen',
+            'matrix' => 'Zur Rechte-Matrix',
+            'matrix_back' => 'Zurück zu den Rollen',
+        ],
+        'columns' => [
+            'name' => 'Name',
+            'rights_count' => 'Rechte',
+            'assignments' => 'Zuweisungen',
+            'grants_rights' => 'Darf Rechte verwalten bei',
+            'grants_assign' => 'Darf Rollen zuweisen an',
+        ],
+        'empty' => [
+            'heading' => 'Noch keine Rolle angelegt',
+            'body' => 'Legen Sie eine Rolle an, um Rechte zu bündeln.',
+        ],
+        'sections' => [
+            'name' => 'Name',
+            'rights' => 'Rechte',
+            'delegation' => 'Delegation',
+            'delegation_description' => 'Diese Angaben bestimmen, wessen Rechte und Rollen Benutzer mit dieser Rolle verwalten dürfen. Nur Administratoren ändern sie.',
+        ],
+        'fields' => [
+            'name' => 'Name der Rolle',
+            'copy_from' => 'Kopie von',
+            'grants_rights' => 'Darf Rechte verwalten bei',
+            'grants_assign' => 'Darf Rollen zuweisen an',
+            'copy_name' => 'Name der neuen Rolle',
+        ],
+        'helpers' => [
+            'name' => 'Frei wählbar, z. B. Teamleitung. Der Name wird nicht übersetzt.',
+            'copy_from' => 'Leer lassen für eine leere Rolle. Die Rechte werden übernommen, die Zielrollen nicht.',
+            'grants_rights' => 'Benutzer mit dieser Rolle können Rechte von Benutzern ändern, deren Rollen alle hier gewählt sind.',
+            'grants_assign' => 'Benutzer mit dieser Rolle dürfen nur die hier gewählten Rollen hinzufügen und entfernen.',
+        ],
+        'modal' => [
+            'copy' => [
+                'heading' => 'Rolle kopieren',
+                'body' => 'Die Rechte der Rolle „:name“ werden in eine neue Rolle übernommen.',
+                'confirm' => 'Kopie anlegen',
+                'cancel' => 'Nicht kopieren',
+            ],
+            'delete' => [
+                'heading' => 'Rolle löschen',
+                'body' => 'Die Rolle „:name“ und ihre Rechte werden gelöscht. Diese Aktion lässt sich nicht rückgängig machen.',
+                'confirm' => 'Rolle löschen',
+                'cancel' => 'Rolle behalten',
+            ],
+        ],
+        'validation' => [
+            'name_taken' => 'Eine Rolle mit diesem Namen gibt es bereits.',
         ],
     ],
     'user' => [
@@ -346,6 +418,36 @@ return [
                 'body' => ':name kann sich danach nicht mehr anmelden. Der Benutzer bleibt gespeichert und kann wieder aktiviert werden.',
                 'confirm' => 'Benutzer deaktivieren',
                 'cancel' => 'Benutzer behalten',
+            ],
+        ],
+    ],
+    'permission' => [
+        'groups' => [
+            'users' => 'Benutzer',
+            'audit' => 'Protokoll',
+        ],
+        'users' => [
+            'view' => [
+                'label' => 'Benutzer ansehen',
+                'helper' => 'Sieht Benutzer der eigenen Häuser mit Rollen und Rechten. Keine E-Mail-Adressen, keine Administratoren.',
+            ],
+            'rights' => [
+                'manage' => [
+                    'label' => 'Rechte verwalten',
+                    'helper' => 'Erlaubt und entzieht Einzelrechte. Nur bei Benutzern, deren Rollen alle Zielrollen sind.',
+                ],
+            ],
+            'roles' => [
+                'assign' => [
+                    'label' => 'Rollen zuweisen',
+                    'helper' => 'Fügt Rollen hinzu und entfernt sie, nur aus der eigenen Zielliste.',
+                ],
+            ],
+        ],
+        'audit' => [
+            'view' => [
+                'label' => 'Audit-Log ansehen',
+                'helper' => 'Wirkt, sobald eine Audit-Ansicht existiert.',
             ],
         ],
     ],
