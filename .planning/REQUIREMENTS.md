@@ -39,8 +39,8 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [x] **AUTH-02**: Es gibt die vier Rollen Admin, Rezeption, Housekeeping, Buchhaltung (spatie/laravel-permission, Enum `Role`, `RoleSeeder`, `HasRoles` am User) (T09)
 - [x] **AUTH-03**: Admin kann Benutzer inkl. Rollen und Haus-Zuordnung in Filament verwalten (T13)
 - [x] **AUTH-04**: Benutzer kann 2FA optional aktivieren; Standard ist aus, auch für Admins (T14)
-- [ ] **AUTH-05**: Admin sieht in einer Rechte-Matrix, welche Rechte (Permissions) jede Rolle hat (read-only; erst nach Phase 9 sinnvoll, da erst dann alle Ressourcen existieren)
-- [ ] **AUTH-06**: Admin kann feingranulare Rechte („User Level“) je Rolle zuweisen/entziehen (spatie/laravel-permission); Änderungen wirken sofort und werden auditiert. Phase 1 kennt nur die vier festen Rollen (Begründung: Permissions entstehen erst mit den Fachressourcen)
+- [ ] **AUTH-05**: Rollen sind selbst anlegbare Live-Vorlagen mit Matrix Rollen × Rechte; Zuweisung je Haus, mehrere Rollen; je Benutzer und Haus Einzelrechte wie Rolle/erlaubt/entzogen (D-R18, Phase 01.1 CONTEXT)
+- [ ] **AUTH-06**: Rechte vergeben und Rollen zuweisen sind delegierbar, begrenzt auf Zielrollen und eigene Häuser; Änderungen wirken sofort und werden auditiert (D-R19)
 
 ### Häuser und Mehrhaus-Datenbanken
 
