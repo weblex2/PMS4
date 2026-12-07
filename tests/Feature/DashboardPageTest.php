@@ -1,8 +1,10 @@
 <?php
 
+use App\Filament\Pages\Dashboard;
 use App\Models\House;
 use App\Models\User;
 use App\Services\HouseDatabase;
+use Illuminate\Support\Facades\DB;
 
 function dashHouse(array $attrs = []): House
 {
@@ -95,4 +97,60 @@ it('sets the page title and shows navigation for all roles', function () {
             ->assertSee('fi-sidebar-item', false)
             ->assertSee('Dashboard');
     }
+});
+
+it('hints at missing rights for a non-admin without role and permission', function (string $locale) {
+    $house = dashHouse();
+    $user = User::factory()->create(['locale' => $locale]);
+    $user->houses()->attach($house->id);
+
+    $this->actingAs($user)->get('/admin')
+        ->assertOk()
+        ->assertSeeInOrder([
+            trans('pms.dashboard.no_rights.heading', [], $locale),
+            trans('pms.dashboard.no_rights.body', [], $locale),
+            trans('pms.dashboard.current_house.title', [], $locale),
+        ]);
+})->with(['de', 'en']);
+
+it('shows no rights hint with a role, even one without permissions', function () {
+    $house = dashHouse();
+    $user = User::factory()->withRoleIn($house, startRole('Housekeeping'))->create();
+    DB::table('access_role_permissions')->where('role_id', startRole('Housekeeping')->id)->delete();
+
+    $this->actingAs($user)->get('/admin')
+        ->assertOk()
+        ->assertSee('Aktuelles Haus')
+        ->assertDontSee('Keine Rechte in diesem Haus');
+});
+
+it('shows no rights hint with only an allow exception', function () {
+    $house = dashHouse();
+    $user = User::factory()->create();
+    $user->houses()->attach($house->id);
+    DB::table('user_house_permissions')->insert([
+        'user_id' => $user->id, 'house_id' => $house->id, 'permission' => 'audit.view', 'effect' => 'allow',
+    ]);
+
+    $this->actingAs($user)->get('/admin')
+        ->assertOk()
+        ->assertSee('Aktuelles Haus')
+        ->assertDontSee('Keine Rechte in diesem Haus');
+});
+
+it('shows no rights hint to admins or without a house', function () {
+    $this->actingAs(User::factory()->create())->get('/admin')->assertDontSee('Keine Rechte in diesem Haus');
+
+    dashHouse();
+    $this->actingAs(User::factory()->admin()->create())->get('/admin')
+        ->assertSee('Aktuelles Haus')
+        ->assertDontSee('Keine Rechte in diesem Haus');
+});
+
+it('grants dashboard access to active users only', function () {
+    $this->actingAs(User::factory()->create());
+    expect(Dashboard::canAccess())->toBeTrue();
+
+    $this->actingAs(User::factory()->inactive()->create());
+    expect(Dashboard::canAccess())->toBeFalse();
 });
