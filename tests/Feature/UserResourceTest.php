@@ -6,10 +6,12 @@ use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Models\House;
 use App\Models\User;
+use Database\Seeders\RoleSeeder;
 use Filament\Facades\Filament;
 use Livewire\Livewire;
 
 beforeEach(function () {
+    $this->seed(RoleSeeder::class);
     Filament::setCurrentPanel('admin');
 });
 
@@ -153,7 +155,9 @@ it('lists active and inactive houses with suffix', function () {
     House::factory()->create(['name' => 'Haus Alt', 'is_active' => false]);
     $this->actingAs(User::factory()->admin()->create());
 
-    $this->get('/admin/users/create')->assertSee('Haus Aktiv')->assertSee('Haus Alt (inaktiv)', false);
+    Livewire::test(CreateUser::class)->assertFormFieldExists('houses', function ($field): bool {
+        return collect($field->getOptions())->values()->all() === ['Haus Aktiv', 'Haus Alt (inaktiv)'];
+    });
 });
 
 it('offers no delete action', function () {
