@@ -31,6 +31,7 @@ class User extends Authenticatable implements FilamentUser, HasName, HasAppAuthe
     protected $attributes = [
         'is_active' => true,
         'locale' => 'de',
+        'is_admin' => false,
     ];
 
     /**
@@ -44,6 +45,7 @@ class User extends Authenticatable implements FilamentUser, HasName, HasAppAuthe
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -61,6 +63,13 @@ class User extends Authenticatable implements FilamentUser, HasName, HasAppAuthe
     public function houses(): BelongsToMany
     {
         return $this->belongsToMany(House::class)->withTimestamps();
+    }
+
+    /** Rollenvorlagen im Haus. Nicht `roles`: den Namen belegt Spatie. */
+    public function rolesInHouse(int $houseId): BelongsToMany
+    {
+        return $this->belongsToMany(AccessRole::class, 'user_house_roles', 'user_id', 'role_id')
+            ->withPivotValue('house_id', $houseId);
     }
 
     public function hasHouse(House|int $house): bool
