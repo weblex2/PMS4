@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Users\Tables;
 
 use App\Actions\Users\SetUserActive;
-use App\Enums\Role;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -11,7 +10,6 @@ use Filament\Notifications\Notification;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -22,7 +20,7 @@ class UsersTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->with(['roles', 'houses']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['houses']))
             ->columns([
                 TextColumn::make('first_name')->label(__('pms.user.columns.first_name'))->searchable()->sortable(),
                 TextColumn::make('name')->label(__('pms.user.columns.name'))->searchable()->sortable()->weight(FontWeight::SemiBold),
@@ -34,9 +32,6 @@ class UsersTable
                         ? __('pms.user.columns.is_admin_on') : __('pms.user.columns.is_admin_off'))
                     ->extraAttributes(fn (User $record): array => ['aria-label' => $record->is_admin
                         ? __('pms.user.columns.is_admin_on') : __('pms.user.columns.is_admin_off')]),
-                TextColumn::make('role_labels')->label(__('pms.user.columns.roles'))->badge()->color('gray')
-                    ->state(fn (User $record): array => $record->roles->pluck('name')
-                        ->map(fn (string $name): ?string => Role::tryFrom($name)?->label())->filter()->values()->all()),
                 TextColumn::make('house_names')->label(__('pms.user.columns.houses'))->badge()->color('gray')
                     ->state(function (User $record): array {
                         $names = $record->houses->sortBy('name')->pluck('name');
@@ -61,11 +56,6 @@ class UsersTable
             ->paginationPageOptions([10, 25, 50])
             ->defaultPaginationPageOption(25)
             ->filters([
-                SelectFilter::make('role')->label(__('pms.user.filters.role'))
-                    ->options(collect(Role::cases())->mapWithKeys(fn (Role $role): array => [$role->value => $role->label()])->all())
-                    ->query(fn (Builder $query, array $data): Builder => filled($data['value'] ?? null)
-                        ? $query->role($data['value'])
-                        : $query),
                 TernaryFilter::make('is_admin')->label(__('pms.user.filters.is_admin'))
                     ->placeholder(__('pms.common.all'))
                     ->trueLabel(__('pms.common.yes'))

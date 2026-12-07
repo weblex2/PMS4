@@ -270,7 +270,6 @@ return [
             'first_name' => 'Vorname',
             'name' => 'Nachname',
             'email' => 'E-Mail-Adresse',
-            'roles' => 'Rollen',
             'houses' => 'Häuser',
             'houses_more' => '+:count',
             'is_admin' => 'Administrator',
@@ -282,7 +281,6 @@ return [
             'status' => 'Status',
         ],
         'filters' => [
-            'role' => 'Rolle',
             'status' => 'Status',
             'is_admin' => 'Administrator',
         ],
