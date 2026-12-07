@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01.1-06-PLAN.md
-last_updated: "2026-12-07T13:23:49.069Z"
+stopped_at: Completed 01.1-07-PLAN.md
+last_updated: "2026-12-07T13:27:37.027Z"
 last_activity: 2026-12-07
 progress:
   total_phases: 12
   completed_phases: 1
   total_plans: 34
-  completed_plans: 26
+  completed_plans: 27
   percent: 8
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 ## Current Position
 
 Phase: 01.1 (rollen-und-rechte) — EXECUTING
-Plan: 7 of 14
+Plan: 8 of 14
 Status: Ready to execute
 Last activity: 2026-12-07
 
-Progress: [████████░░] 76%
+Progress: [████████░░] 79%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [████████░░] 76%
 | Phase 01.1 P04 | 6min | 2 tasks | 12 files |
 | Phase 01.1 P05 | 15min | 2 tasks | 27 files |
 | Phase 01.1 P06 | 8min | 2 tasks | 15 files |
+| Phase 01.1 P07 | 8min | 2 tasks | 25 files |
 
 ## Accumulated Context
 
@@ -74,6 +75,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 - [Phase 01.1]: 100004 ist live: is_admin und Startrollen übernommen; bis Plan 05 schreibt die Oberfläche nur Spatie
 - [Phase ?]: [Phase 01.1]: is_admin wird nur über SetUserAdminFlag geschrieben; AdminGuard sperrt alle aktiven Admins vor dem ersten Schreiben
 - [Phase 01.1]: Admin wird nur noch über users.is_admin erkannt; Enum Role hat keinen Admin-Case mehr
+- [Phase 01.1]: Kein Enum Role und kein HasRoles mehr; Spatie-Paket und Alttabellen bleiben bis Plan 14
 
 ### Pending Todos
 
@@ -102,6 +104,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-12-07T13:23:49.022Z
-Stopped at: Completed 01.1-06-PLAN.md
+Last session: 2026-12-07T13:27:36.970Z
+Stopped at: Completed 01.1-07-PLAN.md
 Resume file: None
