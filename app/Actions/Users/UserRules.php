@@ -2,7 +2,6 @@
 
 namespace App\Actions\Users;
 
-use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Validation\Rule;
 
@@ -26,13 +25,6 @@ final class UserRules
         ]);
     }
 
-    /** Fehlermeldung bei leerer Rollenliste (required greift vor min). */
-    /** @return array<string, string> */
-    public static function messages(): array
-    {
-        return ['roles.required' => __('validation.custom.roles.min')];
-    }
-
     /** @return array<string, mixed> */
     private static function common(): array
     {
@@ -42,8 +34,6 @@ final class UserRules
             'is_active' => ['boolean'],
             'locale' => ['required', 'in:de,en'],
             'is_admin' => ['boolean'],
-            'roles' => ['sometimes', 'array'],
-            'roles.*' => [Rule::enum(Role::class)],
             'houses' => ['array'],
             'houses.*' => ['integer', 'exists:houses,id'],
         ];

@@ -293,7 +293,6 @@ return [
         'sections' => [
             'rights' => 'Rechte',
             'access' => 'Zugang',
-            'roles' => 'Rollen',
             'houses' => 'Häuser',
             'preferences' => 'Einstellungen',
         ],
@@ -305,7 +304,6 @@ return [
             'password' => 'Passwort',
             'password_confirmation' => 'Passwort wiederholen',
             'is_active' => 'Aktiv',
-            'roles' => 'Rollen',
             'houses' => 'Häuser',
             'locale' => 'Sprache',
         ],
@@ -314,7 +312,6 @@ return [
             'roles_moved' => 'Rollen je Haus vergeben Sie unter Benutzerrechte.',
             'password_edit' => 'Leer lassen, um das Passwort nicht zu ändern.',
             'is_active' => 'Deaktivierte Benutzer können sich nicht anmelden.',
-            'roles' => 'Bestimmt, welche Menüpunkte der Benutzer sieht.',
             'houses' => 'Nicht-Admins sehen nur diese Häuser im Hausumschalter. Admins sehen immer alle aktiven Häuser.',
             'locale' => 'Sprache der Oberfläche für diesen Benutzer.',
             'self_deactivate' => 'Sie können Ihr eigenes Konto nicht deaktivieren.',

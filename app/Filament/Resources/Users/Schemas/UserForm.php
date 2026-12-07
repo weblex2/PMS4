@@ -2,10 +2,8 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
-use App\Enums\Role;
 use App\Models\House;
 use App\Models\User;
-use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -47,12 +45,7 @@ class UserForm
                     ->helperText(fn (?User $record): string => self::isOwn($record)
                         ? __('pms.user.helpers.self_is_admin') : __('pms.user.helpers.is_admin')),
             ]),
-            Section::make(__('pms.user.sections.roles'))->schema([
-                CheckboxList::make('roles')->label(__('pms.user.fields.roles'))
-                    ->options(collect(Role::cases())->mapWithKeys(fn (Role $r): array => [$r->value => $r->label()])->all())
-                    ->helperText(__('pms.user.helpers.roles')),
-            ]),
-            Section::make(__('pms.user.sections.houses'))->schema([
+            Section::make(__('pms.user.sections.houses'))->description(__('pms.user.helpers.roles_moved'))->schema([
                 Select::make('houses')->label(__('pms.user.fields.houses'))
                     ->multiple()->searchable()->preload()
                     ->options(fn (): array => House::query()->orderBy('name')->get()

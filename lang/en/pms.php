@@ -293,7 +293,6 @@ return [
         'sections' => [
             'rights' => 'Rights',
             'access' => 'Access',
-            'roles' => 'Roles',
             'houses' => 'Houses',
             'preferences' => 'Preferences',
         ],
@@ -305,7 +304,6 @@ return [
             'password' => 'Password',
             'password_confirmation' => 'Repeat password',
             'is_active' => 'Active',
-            'roles' => 'Roles',
             'houses' => 'Houses',
             'locale' => 'Language',
         ],
@@ -314,7 +312,6 @@ return [
             'roles_moved' => 'Assign roles per house under User rights.',
             'password_edit' => 'Leave empty to keep the current password.',
             'is_active' => 'Deactivated users cannot sign in.',
-            'roles' => 'Determines which menu items the user sees.',
             'houses' => 'Non-admins only see these houses in the house switcher. Admins always see all active houses.',
             'locale' => 'Interface language for this user.',
             'self_deactivate' => 'You cannot deactivate your own account.',

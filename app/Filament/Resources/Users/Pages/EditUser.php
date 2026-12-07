@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Users\Pages;
 
 use App\Actions\Users\UpdateUser;
-use App\Enums\Role;
 use App\Filament\Resources\Users\UserResource;
 use App\Models\User;
 use Filament\Actions\Action;
@@ -34,8 +33,6 @@ class EditUser extends EditRecord
     {
         /** @var User $user */
         $user = $this->getRecord();
-        // Die Spatie-Rolle admin der Bestandsbenutzer ist keine wählbare Rolle mehr.
-        $data['roles'] = $user->getRoleNames()->intersect(array_column(Role::cases(), 'value'))->values()->all();
         $data['houses'] = $user->houses()->pluck('houses.id')->all();
 
         return $data;

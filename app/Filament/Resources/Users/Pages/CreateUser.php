@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Pages;
 
 use App\Filament\Resources\Users\UserResource;
+use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
@@ -38,7 +39,13 @@ class CreateUser extends CreateRecord
 
     protected function getCreatedNotification(): ?Notification
     {
-        return Notification::make()->success()->title(__('pms.user.notifications.created.title'));
+        /** @var User $user */
+        $user = $this->getRecord();
+        $notification = Notification::make()->success()->title(__('pms.user.notifications.created.title'));
+
+        return $user->houses()->exists()
+            ? $notification->body(__('pms.user.notifications.created.body_houses'))
+            : $notification;
     }
 
     protected function getCreateFormAction(): Action
