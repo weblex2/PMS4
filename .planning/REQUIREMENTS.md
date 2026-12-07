@@ -259,8 +259,8 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | LEGAL-02 | Phase 11 | Pending |
 | I18N-01 | Phase 1 | Complete |
 | I18N-02 | Phase 1 | Complete |
-| AUTH-05 | Phase 11 | Pending |
-| AUTH-06 | Phase 11 | Pending |
+| AUTH-05 | Phase 01.1 | Pending |
+| AUTH-06 | Phase 01.1 | Pending |
 | MD-01 | Phase 3 | Pending |
 | MD-02 | Phase 3 | Pending |
 | MD-03 | Phase 3 | Pending |

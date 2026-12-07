@@ -203,7 +203,7 @@ Plans:
 ### Phase 11: Housekeeping, Reports & Rechte
 **Goal**: Housekeeping-Betrieb, Reports, DSGVO-Funktionen und feingranulare Rechte je Rolle; danach ist der MVP fertig.
 **Depends on**: Phase 10
-**Requirements**: HK-01, HK-02, HK-03, REP-01, REP-02, REP-03, DSGVO-01, DSGVO-02, DSGVO-03, LEGAL-02, AUTH-05, AUTH-06
+**Requirements**: HK-01, HK-02, HK-03, REP-01, REP-02, REP-03, DSGVO-01, DSGVO-02, DSGVO-03, LEGAL-02
 **Success Criteria** (what must be TRUE):
   1. Zimmer-/Bettstatus wird gepflegt und bei Check-out automatisch auf „schmutzig“ gesetzt
   2. Die Reinigungstagesliste ist mobil nutzbar
