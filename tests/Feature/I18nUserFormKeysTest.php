@@ -2,7 +2,7 @@
 
 it('provides the user form strings in german and english', function () {
     $de = [
-        'pms.user.fields.name' => 'Name',
+        'pms.user.fields.name' => 'Nachname',
         'pms.user.fields.email' => 'E-Mail-Adresse',
         'pms.user.fields.password' => 'Passwort',
         'pms.user.fields.password_confirmation' => 'Passwort wiederholen',
@@ -26,7 +26,7 @@ it('provides the user form strings in german and english', function () {
         'pms.user.modal.deactivate.cancel' => 'Benutzer behalten',
     ];
     $en = [
-        'pms.user.fields.name' => 'Name',
+        'pms.user.fields.name' => 'Last name',
         'pms.user.fields.email' => 'Email address',
         'pms.user.fields.password' => 'Password',
         'pms.user.fields.password_confirmation' => 'Repeat password',

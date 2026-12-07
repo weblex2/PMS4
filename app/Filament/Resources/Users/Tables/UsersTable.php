@@ -23,6 +23,7 @@ class UsersTable
         return $table
             ->modifyQueryUsing(fn (Builder $query) => $query->with(['roles', 'houses']))
             ->columns([
+                TextColumn::make('first_name')->label(__('pms.user.columns.first_name'))->searchable()->sortable(),
                 TextColumn::make('name')->label(__('pms.user.columns.name'))->searchable()->sortable()->weight(FontWeight::SemiBold),
                 TextColumn::make('email')->label(__('pms.user.columns.email'))->searchable(),
                 TextColumn::make('role_labels')->label(__('pms.user.columns.roles'))->badge()->color('gray')
@@ -68,7 +69,7 @@ class UsersTable
                     ->visible(fn (User $record): bool => $record->is_active && ! $record->is(auth()->user()))
                     ->requiresConfirmation()
                     ->modalHeading(__('pms.user.modal.deactivate.heading'))
-                    ->modalDescription(fn (User $record): string => __('pms.user.modal.deactivate.body', ['name' => $record->name]))
+                    ->modalDescription(fn (User $record): string => __('pms.user.modal.deactivate.body', ['name' => $record->getFilamentName()]))
                     ->modalSubmitActionLabel(__('pms.user.modal.deactivate.confirm'))
                     ->modalCancelActionLabel(__('pms.user.modal.deactivate.cancel'))
                     ->action(fn (User $record) => app(SetUserActive::class)->handle(auth()->user(), $record, false)),

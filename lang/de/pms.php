@@ -50,7 +50,8 @@ return [
             'two_factor' => 'Zwei-Faktor-Authentifizierung',
         ],
         'fields' => [
-            'name' => 'Name',
+            'first_name' => 'Vorname',
+            'name' => 'Nachname',
             'email' => 'E-Mail-Adresse',
             'language' => 'Sprache',
             'password' => 'Passwort',
@@ -261,7 +262,8 @@ return [
             'activate' => 'Benutzer aktivieren',
         ],
         'columns' => [
-            'name' => 'Name',
+            'first_name' => 'Vorname',
+            'name' => 'Nachname',
             'email' => 'E-Mail-Adresse',
             'roles' => 'Rollen',
             'houses' => 'Häuser',
@@ -286,7 +288,8 @@ return [
             'preferences' => 'Einstellungen',
         ],
         'fields' => [
-            'name' => 'Name',
+            'first_name' => 'Vorname',
+            'name' => 'Nachname',
             'email' => 'E-Mail-Adresse',
             'password' => 'Passwort',
             'password_confirmation' => 'Passwort wiederholen',

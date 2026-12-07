@@ -37,6 +37,7 @@ final class UserRules
     private static function common(): array
     {
         return [
+            'first_name' => ['nullable', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'is_active' => ['boolean'],
             'locale' => ['required', 'in:de,en'],

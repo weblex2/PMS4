@@ -41,7 +41,7 @@ class Dashboard extends BaseDashboard
             'house' => $house,
             'available' => $current->available,
             'isAdmin' => $user->hasRole(Role::Admin->value),
-            'firstName' => Str::before(trim($user->name), ' '),
+            'firstName' => $user->first_name ?: Str::before(trim($user->name), ' '),
             'address' => $house
                 ? collect([$house->street, trim($house->zip.' '.$house->city)])->filter()->implode(', ')
                 : '',

@@ -32,7 +32,7 @@ final class UpdateUser
         }
 
         return DB::transaction(function () use ($user, $validated, $roles) {
-            $user->fill(collect($validated)->only(['name', 'email', 'password', 'is_active', 'locale'])->all())->save();
+            $user->fill(collect($validated)->only(['first_name', 'name', 'email', 'password', 'is_active', 'locale'])->all())->save();
 
             $oldRoles = $user->getRoleNames()->sort()->values()->all();
             if ($oldRoles !== $roles) {

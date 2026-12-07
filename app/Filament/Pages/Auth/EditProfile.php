@@ -5,6 +5,7 @@ namespace App\Filament\Pages\Auth;
 use Filament\Actions\Action;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Carbon;
@@ -14,6 +15,7 @@ class EditProfile extends BaseEditProfile
     public function form(Schema $schema): Schema
     {
         return $schema->components([
+            TextInput::make('first_name')->label(__('pms.profile.fields.first_name'))->maxLength(255),
             $this->getNameFormComponent()->label(__('pms.profile.fields.name')),
             $this->getEmailFormComponent()->label(__('pms.profile.fields.email')),
             Select::make('locale')

@@ -23,7 +23,7 @@ final class CreateUser
         $houses = collect($validated['houses'] ?? [])->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
 
         return DB::transaction(function () use ($validated, $roles, $houses) {
-            $user = User::create(collect($validated)->only(['name', 'email', 'password', 'is_active', 'locale'])->all());
+            $user = User::create(collect($validated)->only(['first_name', 'name', 'email', 'password', 'is_active', 'locale'])->all());
 
             $user->syncRoles($roles);
             $user->houses()->sync($houses);
