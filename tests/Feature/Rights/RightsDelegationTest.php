@@ -6,6 +6,7 @@ use App\Models\AccessRole;
 use App\Models\Audit;
 use App\Models\House;
 use App\Models\User;
+use App\Support\Rights\EffectivePermissions;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 
@@ -53,7 +54,7 @@ function expectRightRejected(User $actor, User $target, House $house, string $bl
 }
 
 it('sets deny, allow and back to role, also for a right the actor lacks', function () {
-    expect(app(App\Support\Rights\EffectivePermissions::class)->can($this->actor, $this->house->id, 'audit.view'))->toBeFalse();
+    expect(app(EffectivePermissions::class)->can($this->actor, $this->house->id, 'audit.view'))->toBeFalse();
 
     delegationSet($this->actor, $this->target, $this->house, 'deny');
     expect(delegationEffect($this->target, $this->house))->toBe('deny');
