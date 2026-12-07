@@ -15,7 +15,7 @@ beforeEach(fn () => $this->seed(RoleSeeder::class));
 function userData(array $data = []): array
 {
     return array_merge([
-        'name' => 'Erika Muster',
+        'first_name' => 'Erika', 'name' => 'Erika Muster',
         'email' => 'erika@example.test',
         'password' => 'geheim1234',
         'password_confirmation' => 'geheim1234',
@@ -117,7 +117,7 @@ it('updates name and keeps the password when empty', function () {
     $hash = $user->password;
 
     app(UpdateUser::class)->handle($admin, $user, [
-        'name' => 'Neu', 'email' => 'u@example.test', 'password' => '', 'password_confirmation' => '',
+        'first_name' => 'Erika', 'name' => 'Neu', 'email' => 'u@example.test', 'password' => '', 'password_confirmation' => '',
         'locale' => 'de', 'roles' => ['reception'], 'houses' => [],
     ]);
 
@@ -130,7 +130,7 @@ it('changes the password when given', function () {
     $user = User::factory()->withRole(App\Enums\Role::Reception)->create();
 
     app(UpdateUser::class)->handle($admin, $user, [
-        'name' => $user->name, 'email' => $user->email, 'password' => 'neuespass1', 'password_confirmation' => 'neuespass1',
+        'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'password' => 'neuespass1', 'password_confirmation' => 'neuespass1',
         'locale' => 'de', 'roles' => ['reception'], 'houses' => [],
     ]);
 
@@ -142,7 +142,7 @@ it('rejects a too short new password on update', function () {
     $user = User::factory()->withRole(App\Enums\Role::Reception)->create();
 
     $errors = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $user, [
-        'name' => $user->name, 'email' => $user->email, 'password' => '123', 'password_confirmation' => '123',
+        'first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'password' => '123', 'password_confirmation' => '123',
         'locale' => 'de', 'roles' => ['reception'],
     ]));
 
@@ -151,7 +151,7 @@ it('rejects a too short new password on update', function () {
 
 it('blocks self deactivation and removing own admin role', function () {
     $admin = User::factory()->admin()->create();
-    $base = ['name' => $admin->name, 'email' => $admin->email, 'locale' => 'de', 'roles' => ['admin'], 'houses' => []];
+    $base = ['first_name' => 'Erika', 'name' => $admin->name, 'email' => $admin->email, 'locale' => 'de', 'roles' => ['admin'], 'houses' => []];
 
     $e1 = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $admin, array_merge($base, ['is_active' => false])));
     $e2 = errorsOf(fn () => app(UpdateUser::class)->handle($admin, $admin, array_merge($base, ['roles' => ['reception']])));
@@ -169,7 +169,7 @@ it('lets another admin deactivate and demote an admin', function () {
     $other = User::factory()->admin()->create();
 
     app(UpdateUser::class)->handle($actor, $other, [
-        'name' => $other->name, 'email' => $other->email, 'locale' => 'de',
+        'first_name' => 'Erika', 'name' => $other->name, 'email' => $other->email, 'locale' => 'de',
         'is_active' => false, 'roles' => ['reception'], 'houses' => [],
     ]);
 
@@ -198,7 +198,7 @@ it('audits role and house changes only when something changes', function () {
     Audit::query()->where('auditable_id', $user->id)->whereIn('event', ['roles_synced', 'houses_synced'])->count();
     $before = Audit::query()->whereIn('event', ['roles_synced', 'houses_synced'])->count();
 
-    $same = ['name' => $user->name, 'email' => $user->email, 'locale' => 'de', 'roles' => ['reception'], 'houses' => [$a->id]];
+    $same = ['first_name' => 'Erika', 'name' => $user->name, 'email' => $user->email, 'locale' => 'de', 'roles' => ['reception'], 'houses' => [$a->id]];
     app(UpdateUser::class)->handle($admin, $user, $same);
     expect(Audit::query()->whereIn('event', ['roles_synced', 'houses_synced'])->count())->toBe($before);
 

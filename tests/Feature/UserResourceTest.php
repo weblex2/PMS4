@@ -18,7 +18,8 @@ beforeEach(function () {
 function userFormData(array $override = []): array
 {
     return array_merge([
-        'name' => 'Rita Rezeption',
+        'first_name' => 'Rita',
+        'name' => 'Rezeption',
         'email' => 'rita@example.com',
         'password' => 'geheim1234',
         'password_confirmation' => 'geheim1234',

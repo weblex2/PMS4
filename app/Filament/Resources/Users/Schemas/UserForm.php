@@ -23,7 +23,7 @@ class UserForm
     {
         return $schema->components([
             Section::make(__('pms.user.sections.access'))->columns(['md' => 2])->schema([
-                TextInput::make('first_name')->label(__('pms.user.fields.first_name'))->maxLength(255),
+                TextInput::make('first_name')->label(__('pms.user.fields.first_name'))->required()->maxLength(255),
                 TextInput::make('name')->label(__('pms.user.fields.name'))->required()->maxLength(255),
                 TextInput::make('email')->label(__('pms.user.fields.email'))->email()->required()->maxLength(255),
                 TextInput::make('password')->label(__('pms.user.fields.password'))

@@ -17,7 +17,7 @@ function dashHouse(array $attrs = []): House
 
 it('shows the current house card with address and times', function () {
     $house = dashHouse(['street' => 'Hauptstr. 1', 'zip' => '80331', 'city' => 'München']);
-    $user = User::factory()->create(['name' => 'Max Muster']);
+    $user = User::factory()->create(['first_name' => 'Max', 'name' => 'Muster']);
     $user->houses()->attach($house->id);
 
     $this->actingAs($user)->get('/admin')

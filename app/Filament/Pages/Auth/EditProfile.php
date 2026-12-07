@@ -15,7 +15,7 @@ class EditProfile extends BaseEditProfile
     public function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('first_name')->label(__('pms.profile.fields.first_name'))->maxLength(255),
+            TextInput::make('first_name')->label(__('pms.profile.fields.first_name'))->required()->maxLength(255),
             $this->getNameFormComponent()->label(__('pms.profile.fields.name')),
             $this->getEmailFormComponent()->label(__('pms.profile.fields.email')),
             Select::make('locale')

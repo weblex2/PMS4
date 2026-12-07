@@ -17,3 +17,9 @@ it('speichert den Vornamen im Profil', function () {
 
     expect($user->refresh()->first_name)->toBe('Erika');
 });
+
+it('verlangt den Vornamen im Profil', function () {
+    $this->actingAs(User::factory()->create(['first_name' => null]));
+
+    Livewire::test(EditProfile::class)->call('save')->assertHasFormErrors(['first_name' => 'required']);
+});
