@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01.1-01-PLAN.md
-last_updated: "2026-12-07T12:57:28.114Z"
+stopped_at: Completed 01.1-02-PLAN.md
+last_updated: "2026-12-07T13:01:38.623Z"
 last_activity: 2026-12-07
 progress:
   total_phases: 12
   completed_phases: 1
   total_plans: 34
-  completed_plans: 21
+  completed_plans: 22
   percent: 8
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 ## Current Position
 
 Phase: 01.1 (rollen-und-rechte) — EXECUTING
-Plan: 2 of 14
+Plan: 3 of 14
 Status: Ready to execute
 Last activity: 2026-12-07
 
-Progress: [██████░░░░] 62%
+Progress: [███████░░░] 65%
 
 ## Performance Metrics
 
@@ -48,6 +48,7 @@ Progress: [██████░░░░] 62%
 
 *Updated after each plan completion*
 | Phase 01.1 P01 | 8min | 3 tasks | 6 files |
+| Phase 01.1 P02 | 5min | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 
 - [Roadmap 05.12.]: D-R14 API + MCP: neue Phase 2 „API & MCP-Grundlage“ (API-01..06, MCP-01..03), alle Folgephasen +1 → 11 Phasen, 87 Requirements; ab Phase 3 Querschnitts-Criterion API+MCP je Phase; Phase 1 Success Criterion 7: Fachlogik in Actions
 - [Phase 01.1]: Neue Rechte-Tabellen heißen access_* (Spatie belegt roles)
+- [Phase 01.1]: EffectivePermissions ist der einzige Rechte-Resolver (je Haus, ohne Cache)
 
 ### Pending Todos
 
@@ -93,6 +95,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-12-07T12:57:28.052Z
-Stopped at: Completed 01.1-01-PLAN.md
+Last session: 2026-12-07T13:01:33.016Z
+Stopped at: Completed 01.1-02-PLAN.md
 Resume file: None
