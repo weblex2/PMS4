@@ -4,8 +4,8 @@ milestone: v1.0
 milestone_name: milestone
 status: executing
 stopped_at: Completed 01.1-12-PLAN.md
-last_updated: "2026-12-07T19:51:30.736Z"
-last_activity: 2026-12-07
+last_updated: "2026-12-07T19:53:07.008Z"
+last_activity: 2026-12-07 -- Phase 01.1 execution started
 progress:
   total_phases: 12
   completed_phases: 1
@@ -27,8 +27,8 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 
 Phase: 01.1 (rollen-und-rechte) — EXECUTING
 Plan: 13 of 14
-Status: Ready to execute
-Last activity: 2026-12-07
+Status: Executing Phase 01.1
+Last activity: 2026-12-07 -- Phase 01.1 execution started
 
 Progress: [█████████░] 94%
 
