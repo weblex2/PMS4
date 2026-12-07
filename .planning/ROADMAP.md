@@ -79,7 +79,7 @@ Plans:
 **Goal:** Rollen sind selbst anlegbare Rechte-Vorlagen; je Benutzer und Haus lassen sich einzelne Rechte zusätzlich erlauben oder entziehen; das Vergeben von Rechten ist selbst ein delegierbares Recht (D-R18). Ersetzt AUTH-05/06 aus Phase 11.
 **Requirements**: AUTH-05, AUTH-06 (neu gefasst in der Discuss-Phase)
 **Depends on:** Phase 1
-**Plans:** 13/14 plans executed
+**Plans:** 14/14 plans complete
 **Entscheidungen:** D-01 bis D-24 (`01.1-CONTEXT.md`)
 
 Plans:
@@ -97,7 +97,7 @@ Plans:
 - [x] 01.1-11-PLAN.md — Rollen-Oberfläche und Rechte-Matrix (Wave 11)
 - [x] 01.1-12-PLAN.md — Benutzerrechte-Oberfläche (Wave 12)
 - [x] 01.1-13-PLAN.md — Abnahme und Freigabe Spatie-Abbau (zwei Checkpoints) (Wave 13)
-- [ ] 01.1-14-PLAN.md — Spatie-Abbau und Doku (Wave 14)
+- [x] 01.1-14-PLAN.md — Spatie-Abbau und Doku (Wave 14)
 
 **Cross-cutting constraints:**
 
