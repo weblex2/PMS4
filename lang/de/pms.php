@@ -306,11 +306,16 @@ return [
             'locale' => 'Sprache der Oberfläche für diesen Benutzer.',
             'self_deactivate' => 'Sie können Ihr eigenes Konto nicht deaktivieren.',
             'self_admin' => 'Sie können sich die Admin-Rolle nicht selbst entziehen.',
+            'self_is_admin' => 'Sie können Ihren eigenen Administrator-Status nicht ändern.',
         ],
         'notifications' => [
             'created' => ['title' => 'Benutzer angelegt'],
             'saved' => ['title' => 'Benutzer gespeichert'],
             'activated' => ['title' => 'Benutzer aktiviert'],
+            'last_admin' => [
+                'title' => 'Letzter Administrator',
+                'body' => 'Mindestens ein aktiver Administrator muss bleiben.',
+            ],
         ],
         'modal' => [
             'deactivate' => [
