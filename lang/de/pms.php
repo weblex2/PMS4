@@ -285,5 +285,37 @@ return [
             'houses' => 'Häuser',
             'preferences' => 'Einstellungen',
         ],
+        'fields' => [
+            'name' => 'Name',
+            'email' => 'E-Mail-Adresse',
+            'password' => 'Passwort',
+            'password_confirmation' => 'Passwort wiederholen',
+            'is_active' => 'Aktiv',
+            'roles' => 'Rollen',
+            'houses' => 'Häuser',
+            'locale' => 'Sprache',
+        ],
+        'helpers' => [
+            'password_edit' => 'Leer lassen, um das Passwort nicht zu ändern.',
+            'is_active' => 'Deaktivierte Benutzer können sich nicht anmelden.',
+            'roles' => 'Bestimmt, welche Menüpunkte der Benutzer sieht.',
+            'houses' => 'Nicht-Admins sehen nur diese Häuser im Hausumschalter. Admins sehen immer alle aktiven Häuser.',
+            'locale' => 'Sprache der Oberfläche für diesen Benutzer.',
+            'self_deactivate' => 'Sie können Ihr eigenes Konto nicht deaktivieren.',
+            'self_admin' => 'Sie können sich die Admin-Rolle nicht selbst entziehen.',
+        ],
+        'notifications' => [
+            'created' => ['title' => 'Benutzer angelegt'],
+            'saved' => ['title' => 'Benutzer gespeichert'],
+            'activated' => ['title' => 'Benutzer aktiviert'],
+        ],
+        'modal' => [
+            'deactivate' => [
+                'heading' => 'Benutzer deaktivieren',
+                'body' => ':name kann sich danach nicht mehr anmelden. Der Benutzer bleibt gespeichert und kann wieder aktiviert werden.',
+                'confirm' => 'Benutzer deaktivieren',
+                'cancel' => 'Benutzer behalten',
+            ],
+        ],
     ],
 ];

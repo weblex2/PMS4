@@ -285,5 +285,37 @@ return [
             'houses' => 'Houses',
             'preferences' => 'Preferences',
         ],
+        'fields' => [
+            'name' => 'Name',
+            'email' => 'Email address',
+            'password' => 'Password',
+            'password_confirmation' => 'Repeat password',
+            'is_active' => 'Active',
+            'roles' => 'Roles',
+            'houses' => 'Houses',
+            'locale' => 'Language',
+        ],
+        'helpers' => [
+            'password_edit' => 'Leave empty to keep the current password.',
+            'is_active' => 'Deactivated users cannot sign in.',
+            'roles' => 'Determines which menu items the user sees.',
+            'houses' => 'Non-admins only see these houses in the house switcher. Admins always see all active houses.',
+            'locale' => 'Interface language for this user.',
+            'self_deactivate' => 'You cannot deactivate your own account.',
+            'self_admin' => 'You cannot remove your own Admin role.',
+        ],
+        'notifications' => [
+            'created' => ['title' => 'User created'],
+            'saved' => ['title' => 'User saved'],
+            'activated' => ['title' => 'User activated'],
+        ],
+        'modal' => [
+            'deactivate' => [
+                'heading' => 'Deactivate user',
+                'body' => ':name will no longer be able to sign in afterwards. The user is kept and can be activated again.',
+                'confirm' => 'Deactivate user',
+                'cancel' => 'Keep user',
+            ],
+        ],
     ],
 ];
