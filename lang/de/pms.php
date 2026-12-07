@@ -252,6 +252,15 @@ return [
         'EUR' => 'Euro (EUR)',
         'CHF' => 'Schweizer Franken (CHF)',
     ],
+    'role' => [
+        'notifications' => [
+            'in_use' => [
+                'title' => 'Rolle kann nicht gelöscht werden',
+                'body' => 'Die Rolle „:name“ ist noch zugewiesen: :users. Entfernen Sie die Zuweisungen zuerst.',
+                'more' => 'und :count weitere',
+            ],
+        ],
+    ],
     'user' => [
         'model' => 'Benutzer',
         'plural' => 'Benutzer',

@@ -252,6 +252,15 @@ return [
         'EUR' => 'Euro (EUR)',
         'CHF' => 'Swiss franc (CHF)',
     ],
+    'role' => [
+        'notifications' => [
+            'in_use' => [
+                'title' => 'Role cannot be deleted',
+                'body' => 'The role “:name” is still assigned: :users. Remove the assignments first.',
+                'more' => 'and :count more',
+            ],
+        ],
+    ],
     'user' => [
         'model' => 'User',
         'plural' => 'Users',

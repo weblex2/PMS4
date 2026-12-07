@@ -15,7 +15,14 @@ return [
     'date_format' => 'Bitte geben Sie eine Uhrzeit im Format HH:MM ein, z. B. 15:00.',
     'timezone' => 'Bitte wählen Sie eine gültige Zeitzone aus.',
     'in' => 'Bitte wählen Sie einen gültigen Wert für „:attribute“ aus.',
+    'exists' => 'Bitte wählen Sie einen gültigen Wert für „:attribute“ aus.',
     'custom' => [
+        'role' => [
+            'name' => [
+                'unique' => 'Eine Rolle mit diesem Namen gibt es bereits.',
+                'max' => 'Der Name der Rolle darf höchstens 50 Zeichen lang sein.',
+            ],
+        ],
         'password' => [
             'min' => 'Das Passwort muss mindestens 8 Zeichen lang sein.',
         ],
@@ -55,5 +62,8 @@ return [
         'houses' => 'Häuser',
         'locale' => 'Sprache',
         'is_admin' => 'Administrator',
+        'copy_from' => 'Kopie von',
+        'grants_rights' => 'Darf Rechte verwalten bei',
+        'grants_assign' => 'Darf Rollen zuweisen an',
     ],
 ];
