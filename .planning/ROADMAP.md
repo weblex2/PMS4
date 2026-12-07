@@ -74,10 +74,16 @@ Plans:
 **Goal:** Rollen sind selbst anlegbare Rechte-Vorlagen; je Benutzer und Haus lassen sich einzelne Rechte zusätzlich erlauben oder entziehen; das Vergeben von Rechten ist selbst ein delegierbares Recht (D-R18). Ersetzt AUTH-05/06 aus Phase 11.
 **Requirements**: AUTH-05, AUTH-06 (neu gefasst in der Discuss-Phase)
 **Depends on:** Phase 1
-**Plans:** 0 plans
+**Plans:** 7 plans
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 01.1 to break down)
+- [ ] 01.1-01-PLAN.md — Rechte-Tabellen, Katalog, Resolver (Wave 1)
+- [ ] 01.1-02-PLAN.md — Admin-Flag, Startrollen, Datenmigration (Live mit Backup) (Wave 2)
+- [ ] 01.1-03-PLAN.md — Globale Rollen entfernen, Hausentzug, Dashboard-Hinweis (Wave 3)
+- [ ] 01.1-04-PLAN.md — Actions für Rollen-Vorlagen und Delegation (Wave 4)
+- [ ] 01.1-05-PLAN.md — Rollen-Oberfläche und Rechte-Matrix (Wave 5)
+- [ ] 01.1-06-PLAN.md — Benutzerrechte-Oberfläche (Wave 6)
+- [ ] 01.1-07-PLAN.md — Abnahme, Spatie-Abbau, Live-Migration (Checkpoint) (Wave 7)
 
 ### Phase 2: API & MCP-Grundlage
 **Goal**: Das PMS lässt sich über eine versionierte REST-API und einen MCP-Server steuern; Zugriff nur mit Token, mit den Rechten der Rolle des Benutzers; alle Phase-1-Funktionen (Häuser, Benutzer, Hauswahl) sind darüber nutzbar.
