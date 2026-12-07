@@ -58,7 +58,7 @@ Plans:
 - [x] 01-10-PLAN.md — Übersetzungen dashboard/switcher/errors + validation.php (T11a, T10g, T10i, Gwen)
 - [x] 01-11-PLAN.md — Hausumschalter-UI, Dashboard, Fehlerseiten (T11b, T11c, T10h)
 - [x] 01-12-PLAN.md — audit:prune + Scheduler (T16, T16a, Gwen)
-- [ ] 01-13-PLAN.md — Haus-Actions + Häuser-Übersetzungen (T12, T12a, T12b)
+- [x] 01-13-PLAN.md — Haus-Actions + Häuser-Übersetzungen (T12, T12a, T12b)
 - [ ] 01-14-PLAN.md — Optionale 2FA (T14)
 - [ ] 01-15-PLAN.md — Häuser-Resource + Tabelle (T12c, T12d)
 - [ ] 01-16-PLAN.md — Benutzer-Actions + Benutzer-Übersetzungen (T13, T13a, T13b)
@@ -211,7 +211,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundament | 13/20 | In Progress|  |
+| 1. Fundament | 14/20 | In Progress|  |
 | 2. API & MCP-Grundlage | 0/TBD | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
