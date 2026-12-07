@@ -98,7 +98,7 @@ it('shows the 2FA section on the profile page', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)->get('/admin/profile')->assertOk()
-        ->assertSee('Deaktiviert')->assertSee('Authenticator');
+        ->assertSee('Ausgeschaltet')->assertSee('Authenticator');
 });
 
 it('can switch 2FA off again', function () {

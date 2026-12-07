@@ -455,10 +455,10 @@ T10 enters the verified Filament file/key names into the column "Filament key" b
 | Remember me | `Angemeldet bleiben` | `Remember me` | `filament-panels::auth/pages/login.form.remember.label` (Vendor) |
 | Failed login | `E-Mail-Adresse oder Passwort ist falsch. Wenden Sie sich bei Bedarf an einen Administrator.` | `The email address or password is incorrect. Contact an administrator if needed.` | `filament-panels::auth/pages/login.messages.failed` (Override) |
 | Throttled | `Zu viele Anmeldeversuche. Bitte versuchen Sie es in :seconds Sekunden erneut.` | `Too many sign-in attempts. Please try again in :seconds seconds.` | `filament-panels::auth/pages/login.notifications.throttled.title` + `.body` (Override, Titel+Body = SPEC-Text) |
-| MFA heading | `Anmeldung bestätigen` | `Confirm sign-in` | `filament-panels::auth/pages/login.multi_factor.heading` / `.form.actions.authenticate.label` (Plan 01-20) |
-| MFA help | `Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.` | `Enter the 6-digit code from your authenticator app.` | `filament-panels::auth/multi-factor/app/provider.login_form.code.label` (Plan 01-20) |
-| MFA code label | `Bestätigungscode` | `Confirmation code` | `filament-panels::auth/multi-factor/app/provider.login_form.code.validation_attribute` / `login_form.label` (Plan 01-20) |
-| MFA button | `Code bestätigen` | `Confirm code` | `filament-panels::auth/pages/login.multi_factor.form.actions.authenticate.label` (Plan 01-20) |
+| MFA heading | `Anmeldung bestätigen` | `Confirm sign-in` | `filament-panels::auth/pages/login.multi_factor.heading` (Override, Plan 01-20) |
+| MFA help | `Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.` | `Enter the 6-digit code from your authenticator app.` | `filament-panels::auth/pages/login.multi_factor.subheading` (Override, Plan 01-20) |
+| MFA code label | `Bestätigungscode` | `Confirmation code` | `filament-panels::auth/multi-factor/app/provider.login_form.code.label` / `.validation_attribute` (Override, Plan 01-20) |
+| MFA button | `Code bestätigen` | `Confirm code` | `filament-panels::auth/pages/login.multi_factor.form.actions.authenticate.label` (Override, Plan 01-20) |
 | MFA link | `Stattdessen Wiederherstellungscode verwenden` | `Use a recovery code instead` | `filament-panels::auth/multi-factor/app/provider.login_form.code.actions.use_recovery_code.label` (Plan 01-20) |
 | MFA recovery label | `Wiederherstellungscode` | `Recovery code` | `filament-panels::auth/multi-factor/app/provider.login_form.recovery_code.label` / `.validation_attribute` (Plan 01-20) |
 | MFA error | `Der Code ist ungültig oder abgelaufen. Prüfen Sie die Uhrzeit Ihres Geräts und versuchen Sie es erneut.` | `The code is invalid or has expired. Check the time on your device and try again.` | `filament-panels::auth/multi-factor/app/provider.login_form.code.messages.invalid` (Plan 01-20) |

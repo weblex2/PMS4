@@ -16,4 +16,14 @@ return [
         ],
     ],
 
+    'multi_factor' => [
+        'heading' => 'Anmeldung bestätigen',
+        'subheading' => 'Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.',
+        'form' => [
+            'actions' => [
+                'authenticate' => ['label' => 'Code bestätigen'],
+            ],
+        ],
+    ],
+
 ];

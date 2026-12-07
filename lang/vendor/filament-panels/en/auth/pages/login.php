@@ -16,4 +16,14 @@ return [
         ],
     ],
 
+    'multi_factor' => [
+        'heading' => 'Confirm sign-in',
+        'subheading' => 'Enter the 6-digit code from your authenticator app.',
+        'form' => [
+            'actions' => [
+                'authenticate' => ['label' => 'Confirm code'],
+            ],
+        ],
+    ],
+
 ];
