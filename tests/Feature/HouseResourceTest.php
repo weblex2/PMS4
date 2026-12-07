@@ -6,7 +6,6 @@ use App\Filament\Resources\Houses\Pages\EditHouse;
 use App\Filament\Resources\Houses\Pages\ListHouses;
 use App\Models\House;
 use App\Models\User;
-use App\Services\HouseDatabase;
 use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
 use Illuminate\Http\UploadedFile;
@@ -86,15 +85,15 @@ it('shows validation errors on the form', function () {
 
 it('keeps the house inactive and notifies when provisioning fails', function () {
     config(['pms.auto_provision' => true]);
-    $this->mock(HouseDatabase::class, function ($mock) {
-        $mock->shouldReceive('exists')->andReturn(false);
-        $mock->shouldReceive('create')->andThrow(new RuntimeException('boom'));
-    });
+    // HouseDatabase ist final und nicht mockbar: ungültiger Präfix lässt die Bereitstellung scheitern.
+    $prefix = config('pms.house_db_prefix');
+    config(['pms.house_db_prefix' => 'Bad-']);
     $this->actingAs(User::factory()->admin()->create());
 
     $component = Livewire::test(CreateHouse::class)
         ->fillForm(houseFormData())
         ->call('create');
+    config(['pms.house_db_prefix' => $prefix]);
 
     $house = House::query()->where('name', 'Hotel Alpen')->firstOrFail();
     expect($house->is_active)->toBeFalse();
