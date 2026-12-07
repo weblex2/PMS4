@@ -151,4 +151,42 @@ return [
             'button' => 'Zur Anmeldung',
         ],
     ],
+    'house' => [
+        'model' => 'Haus',
+        'plural' => 'Häuser',
+        'list' => [
+            'heading' => 'Häuser',
+        ],
+        'actions' => [
+            'create' => 'Haus anlegen',
+            'save' => 'Haus speichern',
+            'deactivate' => 'Haus deaktivieren',
+            'activate' => 'Haus aktivieren',
+        ],
+        'columns' => [
+            'name' => 'Name',
+            'city' => 'Ort',
+            'check_in' => 'Check-in ab',
+            'check_out' => 'Check-out bis',
+            'status' => 'Status',
+        ],
+        'filters' => [
+            'status' => 'Status',
+        ],
+        'empty' => [
+            'heading' => 'Noch kein Haus angelegt',
+            'body' => 'Legen Sie das erste Haus an, damit Benutzer zugeordnet werden können.',
+        ],
+        'empty_filtered' => [
+            'heading' => 'Keine Häuser gefunden',
+            'body' => 'Passen Sie die Suche oder den Filter an.',
+        ],
+        'sections' => [
+            'master' => 'Stammdaten',
+            'address' => 'Adresse',
+            'tax' => 'Steuer',
+            'operations' => 'Betrieb',
+            'logo' => 'Logo',
+        ],
+    ],
 ];

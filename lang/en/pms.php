@@ -151,4 +151,42 @@ return [
             'button' => 'Go to sign in',
         ],
     ],
+    'house' => [
+        'model' => 'House',
+        'plural' => 'Houses',
+        'list' => [
+            'heading' => 'Houses',
+        ],
+        'actions' => [
+            'create' => 'Create house',
+            'save' => 'Save house',
+            'deactivate' => 'Deactivate house',
+            'activate' => 'Activate house',
+        ],
+        'columns' => [
+            'name' => 'Name',
+            'city' => 'City',
+            'check_in' => 'Check-in from',
+            'check_out' => 'Check-out until',
+            'status' => 'Status',
+        ],
+        'filters' => [
+            'status' => 'Status',
+        ],
+        'empty' => [
+            'heading' => 'No house created yet',
+            'body' => 'Create the first house so that users can be assigned to it.',
+        ],
+        'empty_filtered' => [
+            'heading' => 'No houses found',
+            'body' => 'Adjust the search or the filter.',
+        ],
+        'sections' => [
+            'master' => 'Master data',
+            'address' => 'Address',
+            'tax' => 'Tax',
+            'operations' => 'Operations',
+            'logo' => 'Logo',
+        ],
+    ],
 ];
