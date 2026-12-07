@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Pages;
 
 use App\Actions\Users\UpdateUser;
 use App\Filament\Resources\Users\UserResource;
+use App\Models\House;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
@@ -16,6 +17,9 @@ use Illuminate\Validation\ValidationException;
 class EditUser extends EditRecord
 {
     protected static string $resource = UserResource::class;
+
+    /** Privat: gilt nur für den Request der Bestätigung und ist vom Client nicht setzbar. */
+    private bool $houseRemovalConfirmed = false;
 
     public function getTitle(): string|Htmlable
     {
@@ -36,6 +40,47 @@ class EditUser extends EditRecord
         $data['houses'] = $user->houses()->pluck('houses.id')->all();
 
         return $data;
+    }
+
+    /** Hausentzug löscht Rollen und Ausnahmen: erst nach Bestätigung speichern. */
+    protected function beforeSave(): void
+    {
+        if ($this->houseRemovalConfirmed || $this->removedHousesWithRights() === []) {
+            return;
+        }
+
+        $this->mountAction('confirmHouseRemoval');
+
+        throw (new Halt)->rollBackDatabaseTransaction();
+    }
+
+    public function confirmHouseRemovalAction(): Action
+    {
+        return Action::make('confirmHouseRemoval')
+            ->requiresConfirmation()
+            ->color('danger')
+            ->modalHeading(__('pms.user.modal.remove_house.heading'))
+            ->modalDescription(fn (): string => __('pms.user.modal.remove_house.body', [
+                'name' => $this->getRecord()->getFilamentName(),
+                'house' => House::query()->whereKey($this->removedHousesWithRights())->orderBy('name')->pluck('name')->implode(', '),
+            ]))
+            ->modalSubmitActionLabel(__('pms.user.modal.remove_house.confirm'))
+            ->modalCancelActionLabel(__('pms.user.modal.remove_house.cancel'))
+            ->action(function (): void {
+                $this->houseRemovalConfirmed = true;
+                $this->save();
+            });
+    }
+
+    /** @return list<int> */
+    private function removedHousesWithRights(): array
+    {
+        /** @var User $user */
+        $user = $this->getRecord();
+        $selected = array_map(intval(...), (array) ($this->data['houses'] ?? []));
+        $removed = array_diff($user->houses()->pluck('houses.id')->all(), $selected);
+
+        return array_column(UpdateUser::rightsInHouses($user, $removed), 'house_id');
     }
 
     /** @param array<string, mixed> $data */

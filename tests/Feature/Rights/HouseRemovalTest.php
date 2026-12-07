@@ -106,13 +106,16 @@ it('asks for confirmation before removing a house with data', function () {
         ->fillForm(['houses' => [$b->id]])
         ->call('save')
         ->assertActionMounted('confirmHouseRemoval')
-        ->assertSee('Zuordnung entfernen')
-        ->assertSee('Rollen und Ausnahmen von „Rita Muster“ in „Alpha“ werden gelöscht.')
-        ->assertSee('Haus entfernen')
-        ->assertSee('Zuordnung behalten')
         ->assertNotNotified('Benutzer gespeichert');
 
-    expect(rightsRows($user, $a))->toBe(2)->and($user->hasHouse($a))->toBeTrue();
+    // Modal-Inhalte rendert Filament als Partial: Texte an der Action prüfen.
+    $modal = $page->instance()->getMountedAction();
+    expect($modal->getModalHeading())->toBe('Zuordnung entfernen')
+        ->and($modal->getModalDescription())->toBe('Rollen und Ausnahmen von „Rita Muster“ in „Alpha“ werden gelöscht. Die Änderung wird im Audit-Log protokolliert.')
+        ->and($modal->getModalSubmitActionLabel())->toBe('Haus entfernen')
+        ->and($modal->getModalCancelActionLabel())->toBe('Zuordnung behalten')
+        ->and(rightsRows($user, $a))->toBe(2)
+        ->and($user->hasHouse($a))->toBeTrue();
 
     $page->callMountedAction()->assertNotified('Benutzer gespeichert');
 
@@ -125,10 +128,11 @@ it('names several affected houses comma separated', function () {
     [$user] = removalSetup();
     $this->actingAs(User::factory()->admin()->create());
 
-    Livewire::test(EditUser::class, ['record' => $user->getRouteKey()])
+    $page = Livewire::test(EditUser::class, ['record' => $user->getRouteKey()])
         ->fillForm(['houses' => []])
-        ->call('save')
-        ->assertSee('in „Alpha, Beta“');
+        ->call('save');
+
+    expect($page->instance()->getMountedAction()->getModalDescription())->toContain('in „Alpha, Beta“');
 });
 
 it('asks again after the confirmation was dismissed', function () {
