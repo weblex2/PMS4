@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\AccessRole;
+use Illuminate\Support\Facades\DB;
 
 function runStartRoleMigration(): void
 {
@@ -24,7 +25,7 @@ it('adds nothing twice when run again', function () {
 it('skips a renamed role without recreating it', function () {
     $role = startRole('Housekeeping');
     $role->update(['name' => 'Zimmerdienst']);
-    $role->permissions()->delete();
+    DB::table('access_role_permissions')->where('role_id', $role->id)->delete();
 
     runStartRoleMigration();
 

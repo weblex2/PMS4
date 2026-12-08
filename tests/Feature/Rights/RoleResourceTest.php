@@ -68,7 +68,7 @@ it('creates a copy with prefilled rights but without target roles', function () 
         ->call('create')
         ->assertHasNoFormErrors();
 
-    expect(startRole('Empfang')->permissionKeys())->toBe(['users.view'])
+    expect(startRole('Empfang')->permissionKeys())->toBe(['masterdata.view', 'units.block', 'users.view'])
         ->and(startRole('Empfang')->grantTargetIds('rights'))->toBe([]);
 });
 
@@ -96,7 +96,7 @@ it('saves target roles and loads them again', function () {
         ->assertNotified('Rolle gespeichert');
 
     expect($role->refresh()->name)->toBe('Empfang')
-        ->and($role->permissionKeys())->toBe(['audit.view', 'users.view'])
+        ->and($role->permissionKeys())->toBe(['audit.view', 'masterdata.view', 'units.block', 'users.view'])
         ->and($role->grantTargetIds('rights'))->toBe([$target->id]);
 
     Livewire::test(EditRole::class, ['record' => $role->id])
@@ -114,7 +114,7 @@ it('copies a role from the list', function () {
         ->assertHasNoFormErrors()
         ->assertNotified('Rolle angelegt');
 
-    expect(startRole('Nachtdienst')->permissionKeys())->toBe(['users.view']);
+    expect(startRole('Nachtdienst')->permissionKeys())->toBe(['masterdata.view', 'units.block', 'users.view']);
 });
 
 it('rejects a duplicate name in the copy modal', function () {

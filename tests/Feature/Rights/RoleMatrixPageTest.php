@@ -64,10 +64,10 @@ it('saves a toggled cell and keeps user exceptions', function () {
             ->title('Matrix gespeichert')
             ->body('„Audit-Log ansehen“ ist für „Rezeption“ jetzt erlaubt.'),
     );
-    expect($role->permissionKeys())->toBe(['audit.view', 'users.view']);
+    expect($role->permissionKeys())->toBe(['audit.view', 'masterdata.view', 'units.block', 'users.view']);
 
     toggleCell($role, 'users__view', false);
-    expect($role->permissionKeys())->toBe(['audit.view'])
+    expect($role->permissionKeys())->toBe(['audit.view', 'masterdata.view', 'units.block'])
         ->and(DB::table('user_house_permissions')->where('user_id', $user->id)->count())->toBe(1);
 });
 
@@ -79,7 +79,7 @@ it('changes nothing and reports it when the action refuses the actor', function 
     $component->call('updateTableColumnState', "role_{$role->id}", 'audit__view', true)
         ->assertNotified('Keine Berechtigung');
 
-    expect($role->permissionKeys())->toBe(['users.view']);
+    expect($role->permissionKeys())->toBe(['masterdata.view', 'units.block', 'users.view']);
 });
 
 it('rejects the update of an actor who lost the admin flag', function () {
@@ -90,7 +90,7 @@ it('rejects the update of an actor who lost the admin flag', function () {
     $component->call('updateTableColumnState', "role_{$role->id}", 'audit__view', true)
         ->assertForbidden();
 
-    expect($role->permissionKeys())->toBe(['users.view']);
+    expect($role->permissionKeys())->toBe(['masterdata.view', 'units.block', 'users.view']);
 });
 
 it('forbids non-admins', function () {

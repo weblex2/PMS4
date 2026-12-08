@@ -23,12 +23,12 @@ function rightsSnapshot(): array
 it('creates exactly the three start roles with their permissions and no grants', function () {
     $roles = DB::table('access_roles')->orderBy('name')->pluck('id', 'name');
     $keys = fn (string $name) => DB::table('access_role_permissions')
-        ->where('role_id', $roles[$name])->pluck('permission')->all();
+        ->where('role_id', $roles[$name])->orderBy('permission')->pluck('permission')->all();
 
     expect($roles->keys()->all())->toBe(['Buchhaltung', 'Housekeeping', 'Rezeption'])
-        ->and($keys('Rezeption'))->toBe(['users.view'])
-        ->and($keys('Buchhaltung'))->toBe(['audit.view'])
-        ->and($keys('Housekeeping'))->toBe([])
+        ->and($keys('Rezeption'))->toBe(['masterdata.view', 'units.block', 'users.view'])
+        ->and($keys('Buchhaltung'))->toBe(['audit.view', 'masterdata.manage', 'masterdata.view'])
+        ->and($keys('Housekeeping'))->toBe(['masterdata.view', 'units.block'])
         ->and(DB::table('access_role_grants')->count())->toBe(0);
 });
 
