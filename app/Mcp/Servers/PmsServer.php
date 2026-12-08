@@ -7,6 +7,11 @@ use App\Mcp\Tools\Houses\GetHouse;
 use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\Rights\GetUserRights;
+use App\Mcp\Tools\Rights\ListHouseUsers;
+use App\Mcp\Tools\Rights\ListRoles;
+use App\Mcp\Tools\Rights\SetUserRight;
+use App\Mcp\Tools\Rights\SetUserRoles;
 use App\Mcp\Tools\Users\CreateUser;
 use App\Mcp\Tools\Users\GetUser;
 use App\Mcp\Tools\Users\ListUsers;
@@ -38,5 +43,10 @@ class PmsServer extends Server
         CreateUser::class,
         UpdateUser::class,
         SetUserActive::class,
+        ListHouseUsers::class,
+        GetUserRights::class,
+        SetUserRoles::class,
+        SetUserRight::class,
+        ListRoles::class,
     ];
 }

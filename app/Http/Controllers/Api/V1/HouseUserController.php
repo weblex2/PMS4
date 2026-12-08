@@ -3,14 +3,13 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Rights\AssignUserHouseRoles;
-use App\Actions\Rights\DelegationRules;
+use App\Actions\Rights\DescribeUserRights;
 use App\Actions\Rights\HouseUsers;
 use App\Actions\Rights\SetUserHouseRight;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\ResolveApiHouse;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
-use App\Support\Rights\EffectivePermissions;
 use App\Support\Rights\PermissionCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,8 +22,7 @@ class HouseUserController extends Controller
 {
     public function __construct(
         private readonly HouseUsers $users,
-        private readonly DelegationRules $rules,
-        private readonly EffectivePermissions $permissions,
+        private readonly DescribeUserRights $describe,
     ) {}
 
     public function index(Request $request): AnonymousResourceCollection
@@ -72,13 +70,7 @@ class HouseUserController extends Controller
 
     private function rightsOf(User $actor, User $target, int $houseId): JsonResponse
     {
-        return new JsonResponse(['data' => [
-            'user_id' => $target->id,
-            'role_ids' => $this->permissions->roleIds($target, $houseId),
-            'permissions' => $this->permissions->explain($target, $houseId),
-            'assignable_role_ids' => $this->rules->assignableRoleIds($actor, $target, $houseId),
-            'rights_blocker' => $this->rules->rightsBlocker($actor, $target, $houseId),
-        ]]);
+        return new JsonResponse(['data' => $this->describe->handle($actor, $target, $houseId)]);
     }
 
     private function houseId(Request $request): int
