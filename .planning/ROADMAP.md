@@ -316,3 +316,17 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 11. Housekeeping, Reports & Rechte | 0/TBD | Not started | - |
 
 Später (Milestone v2+): Kontingente, Stornoregeln, MinLOS, E-Rechnung, DATEV-Export, Channel-Manager, Buchungsmaschine, Payment, TSE.
+
+### Phase 12: KI-Assistent im Frontend
+
+**Goal:** Angemeldete Benutzer bedienen das PMS im Frontend per Chat; der Assistent nutzt die MCP-Werkzeuge mit den Rechten des Benutzers.
+
+**Vorgaben (Vorschlag 08.12.2026, in der Discuss-Phase bestätigen):** Anbieter austauschbar (Start: Qwen3.5-9B auf der PS4); je Seite nur passende Werkzeuge; jede Änderung vor Ausführung bestätigen.
+
+**Vortest 08.12.2026:** 25 Werkzeuge (~3.000 Token), 10 deutsche Befehle, erster Werkzeugaufruf 10/10 richtig, 3–5 s (erster Aufruf 23 s). Wahrheitswerte kamen als Text ("True"). Nicht getestet: Mehrschritt-Abläufe, Ausführung, parallele Nutzer.
+**Requirements**: TBD
+**Depends on:** Phase 11
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 12 to break down)
