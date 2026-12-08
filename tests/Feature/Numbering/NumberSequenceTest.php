@@ -9,9 +9,16 @@ use App\Actions\Numbering\SeedHouseNumberSequences;
 use App\Filament\Resources\NumberSequences\NumberSequenceResource;
 use App\Filament\Resources\NumberSequences\Pages\CreateNumberSequence;
 use App\Filament\Resources\NumberSequences\Pages\EditNumberSequence;
+use App\Mcp\Servers\PmsServer;
+use App\Mcp\Tools\Numbering\DeleteNumberSequence as DeleteTool;
+use App\Mcp\Tools\Numbering\ListNumberSequences as ListTool;
+use App\Mcp\Tools\Numbering\SaveNumberSequence as SaveTool;
+use App\Models\AccessRole;
+use Illuminate\Support\Facades\Route;
 use App\Models\House;
 use App\Models\NumberSequence;
 use App\Models\User;
+use App\Support\Rights\PermissionCatalog;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -211,4 +218,85 @@ it('pflegt Kreise über die Oberfläche und kehrt zur Übersicht zurück', funct
         ->assertRedirect(NumberSequenceResource::getUrl('index'));
 
     expect($sequence->refresh()->prefix)->toBe('W-');
+});
+
+function adminToken(): string
+{
+    return test()->admin->createToken('t')->plainTextToken;
+}
+
+/** Nicht-Admin mit allen Hausrechten. */
+function allRights(): User
+{
+    $role = AccessRole::factory()->withPermissions(PermissionCatalog::keys())->create();
+
+    return User::factory()->withRoleIn(test()->house, $role)->create();
+}
+
+it('pflegt Nummernkreise per REST', function () {
+    $token = adminToken();
+    $id = apiSend('POST', $token, 'number-sequences', ['key' => 'voucher', 'house_id' => 0, 'prefix' => 'V-', 'digits' => 6])
+        ->assertCreated()->json('data.id');
+
+    apiSend('PATCH', $token, "number-sequences/{$id}", ['prefix' => 'W-'])->assertOk()
+        ->assertJsonPath('data.prefix', 'W-')->assertJsonPath('data.digits', 6)
+        ->assertJsonPath('data.house_id', 0)->assertJsonPath('data.has_numbers', false);
+    apiGet($token, 'number-sequences')->assertOk()->assertSee('voucher');
+    apiSend('DELETE', $token, "number-sequences/{$id}")->assertNoContent();
+});
+
+it('verbietet REST ohne Admin-Kennzeichen', function () {
+    $sequence = newSequence();
+    $token = allRights()->createToken('t')->plainTextToken;
+
+    apiGet($token, 'number-sequences')->assertForbidden();
+    apiSend('POST', $token, 'number-sequences', ['key' => 'coupon', 'house_id' => 0])->assertForbidden();
+    apiSend('PATCH', $token, "number-sequences/{$sequence->id}", ['prefix' => 'x'])->assertForbidden();
+    apiSend('DELETE', $token, "number-sequences/{$sequence->id}")->assertForbidden();
+});
+
+it('lehnt den Geltungsbereich-Wechsel auch per REST und MCP ab', function () {
+    issue(newSequence());
+    $other = newSequence(['key' => 'coupon']);
+
+    apiSend('PATCH', adminToken(), "number-sequences/{$other->id}", ['key' => 'voucher', 'house_id' => $this->house->id])
+        ->assertUnprocessable()->assertJsonValidationErrors('house_id');
+    PmsServer::actingAs($this->admin)
+        ->tool(SaveTool::class, ['id' => $other->id, 'key' => 'voucher', 'house_id' => $this->house->id])
+        ->assertHasErrors();
+
+    expect($other->refresh()->key)->toBe('coupon');
+});
+
+it('pflegt Nummernkreise per MCP', function () {
+    $server = fn () => PmsServer::actingAs($this->admin);
+
+    $server()->tool(SaveTool::class, ['key' => 'voucher', 'house_id' => 0, 'prefix' => 'V-', 'digits' => 6])->assertOk();
+    $sequence = NumberSequence::where('key', 'voucher')->firstOrFail();
+    $server()->tool(SaveTool::class, ['id' => $sequence->id, 'prefix' => 'W-'])->assertOk();
+    expect($sequence->refresh()->digits)->toBe(6)->and($sequence->prefix)->toBe('W-');
+    $server()->tool(ListTool::class)->assertOk()->assertSee('voucher');
+    $server()->tool(DeleteTool::class, ['id' => $sequence->id])->assertOk();
+    expect(NumberSequence::find($sequence->id))->toBeNull();
+});
+
+it('verbietet MCP ohne Admin-Kennzeichen', function () {
+    $sequence = newSequence();
+    $user = allRights();
+
+    foreach ([[ListTool::class, []], [SaveTool::class, ['id' => $sequence->id, 'prefix' => 'x']], [DeleteTool::class, ['id' => $sequence->id]]] as [$tool, $arguments]) {
+        PmsServer::actingAs($user)->tool($tool, $arguments)->assertHasErrors();
+    }
+
+    expect($sequence->refresh()->prefix)->toBe('V-');
+});
+
+it('bietet keinen Weg, eine Nummer zu ziehen', function () {
+    $routes = collect(Route::getRoutes()->getRoutes())->filter(fn ($route) => str_contains($route->uri(), 'number'))
+        ->flatMap(fn ($route) => collect($route->methods())->reject(fn ($m) => $m === 'HEAD')->map(fn ($m) => $m.' '.$route->uri()))
+        ->filter(fn (string $route) => str_contains($route, 'api/'))->values()->all();
+    $tools = collect((new ReflectionClass(PmsServer::class))->getDefaultProperties()['tools'])
+        ->filter(fn (string $tool) => str_contains($tool, 'Numbering'))->values()->all();
+
+    expect($routes)->toHaveCount(4)->and($tools)->toBe([ListTool::class, SaveTool::class, DeleteTool::class]);
 });
