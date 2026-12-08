@@ -8,6 +8,12 @@ use App\Filament\Resources\ArticleGroups\Pages\ListArticleGroups;
 use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\EditArticle;
 use App\Filament\Resources\Articles\Pages\ListArticles;
+use App\Mcp\Servers\PmsServer;
+use App\Mcp\Tools\MasterData\ListArticleGroups as ListGroupsTool;
+use App\Mcp\Tools\MasterData\ListArticles as ListArticlesTool;
+use App\Mcp\Tools\MasterData\SaveArticle as SaveArticleTool;
+use App\Mcp\Tools\MasterData\SaveArticleGroup as SaveGroupTool;
+use App\Models\AccessRole;
 use App\Models\House\Article;
 use App\Models\House\ArticleGroup;
 use App\Models\House\TaxRate;
@@ -104,3 +110,54 @@ it('refuses saving without the manage right', function () {
 
     ($this->save)($this->data);
 })->throws(AuthorizationException::class);
+
+function articleApi(User $user, string $method, string $path, array $data = [])
+{
+    app('auth')->forgetGuards();
+
+    return test()->flushHeaders()->withToken($user->createToken('t')->plainTextToken)
+        ->json($method, apiUrl($path), $data, ['X-House-Id' => (string) test()->house->id]);
+}
+
+it('keeps fields that a PATCH does not send', function () {
+    $article = ($this->save)([...$this->data, 'revenue_account' => '8400', 'is_active' => false]);
+    $expected = [
+        'id' => $article->id, 'name_de' => 'Handtuch', 'name_en' => 'Cloth', 'article_group_id' => $this->group->id,
+        'unit' => 'piece', 'tax_rate_id' => $this->tax->id, 'revenue_account' => '8400', 'is_active' => false,
+    ];
+
+    articleApi($this->actor, 'PATCH', "articles/{$article->id}", ['name_en' => 'Cloth'])
+        ->assertOk()->assertJsonPath('data', $expected);
+    articleApi($this->actor, 'PATCH', "article-groups/{$this->group->id}", ['name_en' => 'Stay'])
+        ->assertOk()->assertJsonPath('data', ['id' => $this->group->id, 'name_de' => 'Logis', 'name_en' => 'Stay', 'is_active' => true]);
+});
+
+it('guards every REST route', function () {
+    $nobody = User::factory()->withRoleIn($this->house, AccessRole::factory()->create())->create();
+
+    foreach (['articles' => $this->data, 'article-groups' => ['name_de' => 'Shop', 'name_en' => 'Shop']] as $path => $data) {
+        articleApi($this->viewer, 'POST', $path, $data)->assertForbidden();
+        $id = articleApi($this->actor, 'POST', $path, $data)->assertCreated()->json('data.id');
+        articleApi($this->viewer, 'GET', $path)->assertOk();
+        articleApi($nobody, 'GET', $path)->assertForbidden();
+        articleApi($this->viewer, 'PATCH', "{$path}/{$id}", ['name_en' => 'x'])->assertForbidden();
+    }
+});
+
+it('guards every MCP tool', function () {
+    $as = fn (User $user, string $tool, array $args = []) => PmsServer::actingAs($user)
+        ->tool($tool, ['house_id' => $this->house->id, ...$args]);
+    $sets = [
+        [ListArticlesTool::class, SaveArticleTool::class, $this->data, Article::class],
+        [ListGroupsTool::class, SaveGroupTool::class, ['name_de' => 'Shop', 'name_en' => 'Shop'], ArticleGroup::class],
+    ];
+
+    foreach ($sets as [$list, $save, $data, $model]) {
+        $as($this->viewer, $save, $data)->assertHasErrors();
+        $as($this->actor, $save, $data)->assertOk();
+        $id = $model::where('name_de', $data['name_de'])->value('id');
+        $as($this->actor, $save, ['id' => $id, 'name_en' => 'Changed'])->assertOk();
+        $as($this->viewer, $list)->assertOk()->assertSee('Changed');
+        $as(User::factory()->create(), $list)->assertHasErrors();
+    }
+});
