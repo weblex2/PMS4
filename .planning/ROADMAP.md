@@ -151,7 +151,7 @@ Plans:
 - [x] 03-01-PLAN.md — Rechte und Startrollen (live)
 - [x] 03-02-PLAN.md — Haus-Schema mit Vorbelegungen, house:migrate (live)
 - [x] 03-03-PLAN.md — Haus-Muster (Hausbindung) und Ausstattung in der Oberfläche
-- [ ] 03-04-PLAN.md — Ausstattung per REST und MCP, Admin-Prüfung
+- [x] 03-04-PLAN.md — Ausstattung per REST und MCP, Admin-Prüfung
 - [ ] 03-05-PLAN.md — Zimmertypen, Zimmer, Units
 - [ ] 03-06-PLAN.md — Inventar per REST und MCP
 - [ ] 03-07-PLAN.md — Sperren
@@ -305,7 +305,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 |-------|----------------|--------|-----------|
 | 1. Fundament | 20/20 | Complete    | 2026-12-07 |
 | 2. API & MCP-Grundlage | 9/9 | Complete | 2026-12-08 |
-| 3. Stammdaten & Inventar | 3/13 | In Progress|  |
+| 3. Stammdaten & Inventar | 4/13 | In Progress|  |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
 | 5. Reservierungen & Gäste | 0/TBD | Not started | - |
 | 6. Gruppen-Zimmerbelegung | 0/TBD | Not started | - |
