@@ -71,10 +71,10 @@ it('weist den Token nach dem Widerruf mit 401 ab', function () {
     Route::middleware(['web', 'auth:sanctum'])->get('/api/_token-probe', fn () => ['ok' => true]);
     $new = app(CreateToken::class)->handle($this->user, $this->user, 'Laptop');
 
-    $this->withToken($new->plainTextToken)->getJson('/api/_token-probe')->assertOk();
+    $this->withToken($new->plainTextToken)->getJson('https://localhost/api/_token-probe')->assertOk();
 
     app(RevokeToken::class)->handle($this->user, $new->accessToken);
     app('auth')->forgetGuards();
 
-    $this->withToken($new->plainTextToken)->getJson('/api/_token-probe')->assertUnauthorized();
+    $this->withToken($new->plainTextToken)->getJson('https://localhost/api/_token-probe')->assertUnauthorized();
 });

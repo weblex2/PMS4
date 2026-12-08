@@ -18,7 +18,7 @@ function probe(?string $plain = null)
 
     $test = test()->flushHeaders();
 
-    return ($plain ? $test->withToken($plain) : $test)->getJson('/api/_token-probe');
+    return ($plain ? $test->withToken($plain) : $test)->getJson('https://localhost/api/_token-probe');
 }
 
 it('ignoriert Sessions und lässt Tokens nicht ablaufen (D-02)', function () {
@@ -51,7 +51,7 @@ it('weist Tokens inaktiver Benutzer ab', function () {
 });
 
 it('lässt eine Web-Session ohne Token nicht gelten', function () {
-    $this->actingAs($this->user, 'web')->getJson('/api/_token-probe')->assertUnauthorized();
+    $this->actingAs($this->user, 'web')->getJson('https://localhost/api/_token-probe')->assertUnauthorized();
 });
 
 it('akzeptiert einen ein Jahr alten Token', function () {
