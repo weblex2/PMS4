@@ -7,7 +7,10 @@ use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
 use App\Mcp\Tools\Inventory\AddBed;
+use App\Mcp\Tools\Inventory\DeleteUnitBlock;
 use App\Mcp\Tools\Inventory\ListRooms;
+use App\Mcp\Tools\Inventory\ListUnitBlocks;
+use App\Mcp\Tools\Inventory\SaveUnitBlock;
 use App\Mcp\Tools\Inventory\ListRoomTypes;
 use App\Mcp\Tools\Inventory\ListUnits;
 use App\Mcp\Tools\Inventory\SaveRoom;
@@ -60,6 +63,10 @@ const PARITY = [
     'POST rooms/{id}/beds' => AddBed::class,
     'GET units' => ListUnits::class,
     'PATCH units/{id}' => UpdateUnit::class,
+    'GET unit-blocks' => ListUnitBlocks::class,
+    'POST unit-blocks' => SaveUnitBlock::class,
+    'PATCH unit-blocks/{id}' => SaveUnitBlock::class,
+    'DELETE unit-blocks/{id}' => DeleteUnitBlock::class,
 ];
 
 function registeredTools(): array

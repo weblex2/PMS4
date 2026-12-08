@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\RoomTypeController;
+use App\Http\Controllers\Api\V1\UnitBlockController;
 use App\Http\Controllers\Api\V1\UnitController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Middleware\LogTokenAccess;
@@ -52,6 +53,10 @@ Route::prefix('v1')
             Route::post('rooms/{id}/beds', [RoomController::class, 'addBed'])->where('id', $number);
             Route::get('units', [UnitController::class, 'index']);
             Route::patch('units/{id}', [UnitController::class, 'update'])->where('id', $number);
+            Route::get('unit-blocks', [UnitBlockController::class, 'index']);
+            Route::post('unit-blocks', [UnitBlockController::class, 'store']);
+            Route::patch('unit-blocks/{id}', [UnitBlockController::class, 'update'])->where('id', $number);
+            Route::delete('unit-blocks/{id}', [UnitBlockController::class, 'destroy'])->where('id', $number);
         });
 
         Route::get('houses', [HouseController::class, 'index']);

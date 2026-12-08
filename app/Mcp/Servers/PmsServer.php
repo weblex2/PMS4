@@ -14,6 +14,9 @@ use App\Mcp\Tools\Inventory\ListUnits;
 use App\Mcp\Tools\Inventory\SaveRoom;
 use App\Mcp\Tools\Inventory\SaveRoomType;
 use App\Mcp\Tools\Inventory\UpdateUnit;
+use App\Mcp\Tools\Inventory\DeleteUnitBlock;
+use App\Mcp\Tools\Inventory\ListUnitBlocks;
+use App\Mcp\Tools\Inventory\SaveUnitBlock;
 use App\Mcp\Tools\MasterData\ListAmenities;
 use App\Mcp\Tools\MasterData\SaveAmenity;
 use App\Mcp\Tools\Rights\GetUserRights;
@@ -60,6 +63,9 @@ class PmsServer extends Server
         SetUserRoles::class,
         SetUserRight::class,
         ListRoles::class,
+        ListUnitBlocks::class,
+        SaveUnitBlock::class,
+        DeleteUnitBlock::class,
         ListAmenities::class,
         SaveAmenity::class,
         ListRoomTypes::class,
