@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\HouseUserController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\RoleController;
+use App\Http\Controllers\Api\V1\RoomController;
+use App\Http\Controllers\Api\V1\RoomTypeController;
+use App\Http\Controllers\Api\V1\UnitController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Middleware\LogTokenAccess;
 use App\Http\Middleware\ResolveApiHouse;
@@ -38,6 +41,17 @@ Route::prefix('v1')
             Route::get('amenities', [AmenityController::class, 'index']);
             Route::post('amenities', [AmenityController::class, 'store']);
             Route::patch('amenities/{id}', [AmenityController::class, 'update'])->where('id', $number);
+
+            // Inventar.
+            Route::get('room-types', [RoomTypeController::class, 'index']);
+            Route::post('room-types', [RoomTypeController::class, 'store']);
+            Route::patch('room-types/{id}', [RoomTypeController::class, 'update'])->where('id', $number);
+            Route::get('rooms', [RoomController::class, 'index']);
+            Route::post('rooms', [RoomController::class, 'store']);
+            Route::patch('rooms/{id}', [RoomController::class, 'update'])->where('id', $number);
+            Route::post('rooms/{id}/beds', [RoomController::class, 'addBed'])->where('id', $number);
+            Route::get('units', [UnitController::class, 'index']);
+            Route::patch('units/{id}', [UnitController::class, 'update'])->where('id', $number);
         });
 
         Route::get('houses', [HouseController::class, 'index']);

@@ -82,7 +82,8 @@ it('refuses activating a bed outside a dorm', function () {
     $this->room->update(['room_type_id' => $this->double->id]);
 
     inventoryApi($this->manager, 'PATCH', 'units/'.$this->bed->id, ['is_active' => true])
-        ->assertUnprocessable()->assertJsonStructure(['message', 'errors' => ['is_active']]);
+        ->assertUnprocessable()->assertJsonPath('error.code', 'validation_failed')
+        ->assertJsonStructure(['error' => ['details' => ['is_active']]]);
 });
 
 it('refuses a foreign or missing house and keeps houses apart', function () {
