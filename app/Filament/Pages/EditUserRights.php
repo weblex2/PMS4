@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Actions\Rights\DelegationRules;
+use App\Actions\Rights\HouseUsers;
 use App\Actions\Rights\SetUserHouseRight;
 use App\Actions\Rights\SyncUserHouseRoles;
 use App\Models\AccessRole;
@@ -299,11 +300,10 @@ class EditUserRights extends Page
     {
         $actor = auth()->user();
 
-        abort_unless($actor && UserRights::viewableHouses($actor)->contains('id', $this->houseId), 403);
+        abort_unless($actor !== null, 403);
 
-        $target = User::query()->find($this->userId);
-
-        abort_unless($target && $target->hasHouse($this->houseId) && ($actor->is_admin || ! $target->is_admin), 403);
+        // AuthorizationException ergibt 403.
+        app(HouseUsers::class)->find($actor, $this->houseId, $this->userId);
     }
 
     private function target(): User

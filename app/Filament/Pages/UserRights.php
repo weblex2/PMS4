@@ -2,7 +2,7 @@
 
 namespace App\Filament\Pages;
 
-use App\Actions\Rights\DelegationRules;
+use App\Actions\Rights\HouseUsers;
 use App\Models\House;
 use App\Models\User;
 use App\Support\CurrentHouse;
@@ -58,11 +58,7 @@ class UserRights extends Page implements HasTable
     /** @return Collection<int, House> Häuser, deren Benutzer der Akteur ansehen darf (D-19, D-07). */
     public static function viewableHouses(User $actor): Collection
     {
-        $permissions = app(EffectivePermissions::class);
-
-        return app(DelegationRules::class)->housesFor($actor)->toBase()
-            ->filter(fn (House $house): bool => $permissions->can($actor, $house->id, 'users.view'))
-            ->values();
+        return app(HouseUsers::class)->viewableHouses($actor);
     }
 
     public static function getNavigationGroup(): ?string
@@ -136,11 +132,7 @@ class UserRights extends Page implements HasTable
 
     private function usersQuery(): Builder
     {
-        $houseId = $this->houseId();
-
-        return User::query()
-            ->whereHas('houses', fn (Builder $query) => $query->whereKey($houseId))
-            ->when(! auth()->user()->is_admin, fn (Builder $query) => $query->where('is_admin', false));
+        return app(HouseUsers::class)->query(auth()->user(), $this->houseId());
     }
 
     /** Die gewählte Haus-ID ist untrusted und wird bei jedem Abfrageaufbau geprüft. */
