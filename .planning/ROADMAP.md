@@ -14,7 +14,7 @@ Milestone v1 (MVP) liefert in elf Phasen ein mehrhausfähiges, mehrsprachiges (D
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Fundament** - Auth, Rollen, Filament-Panel, Mehrsprachigkeit DE/EN, Audit-Log, Häuser mit eigener DB, Pest-Basis (completed 2026-12-07)
-- [ ] **Phase 2: API & MCP-Grundlage** - Sanctum-Token, REST-API `/api/v1`, OpenAPI-Doku, MCP-Server, Audit und Rate-Limit für API/MCP
+- [x] **Phase 2: API & MCP-Grundlage** - Sanctum-Token, REST-API `/api/v1`, OpenAPI-Doku, MCP-Server, Audit und Rate-Limit für API/MCP
 - [ ] **Phase 3: Stammdaten & Inventar** - Zimmertypen, Zimmer, Betten/Units, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikelstamm, Nummernkreise
 - [ ] **Phase 4: Preise & Artikel** - Artikelmodell (Preis/Steuersatz/Konto), Ratenpläne, Saisons, Extras, City-Tax-Regel, automatische Preisberechnung
 - [ ] **Phase 5: Reservierungen & Gäste** - Gästestamm (per Haus oder firmenweit) mit Blacklist, Reservierung, Verfügbarkeit ohne Überbuchung, Bettzuweisung, Gruppen + Rooming-List
@@ -117,7 +117,7 @@ Plans:
   4. Der MCP-Server (`laravel/mcp`) bietet Tools für Häuser, Benutzer und Hauswahl, die dieselben Actions aufrufen wie Filament und REST-API, mit denselben Rechten
   5. API- und MCP-Zugriffe (Benutzer, Token, Aktion) stehen im Audit-Log; ein Rate-Limit begrenzt Aufrufe pro Token (Test: Überschreitung ergibt 429)
 
-**Plans:** 8/9 plans executed
+**Plans:** 9/9 plans executed
 
 Plans:
 
@@ -129,7 +129,7 @@ Plans:
 - [x] 02-06-PLAN.md — Rollen- und Rechte-Endpunkte (Wave 6)
 - [x] 02-07-PLAN.md — MCP-Server, Basis-Tool, Haus- und Benutzer-Tools (Wave 7)
 - [x] 02-08-PLAN.md — Rechte-Tools, Paritätstest, Konvention (Wave 8)
-- [ ] 02-09-PLAN.md — OpenAPI-Doku und Abnahme (Wave 9)
+- [x] 02-09-PLAN.md — OpenAPI-Doku und Abnahme (Wave 9)
 
 ### Phase 3: Stammdaten & Inventar
 
@@ -289,7 +289,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fundament | 20/20 | Complete    | 2026-12-07 |
-| 2. API & MCP-Grundlage | 8/9 | In Progress|  |
+| 2. API & MCP-Grundlage | 9/9 | Complete | 2026-12-08 |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
 | 5. Reservierungen & Gäste | 0/TBD | Not started | - |
