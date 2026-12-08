@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Middleware\LogTokenAccess;
 use App\Http\Middleware\ResolveApiHouse;
 use App\Http\Middleware\SetLocale;
@@ -29,4 +30,10 @@ Route::prefix('v1')
         Route::get('houses/{id}', [HouseController::class, 'show'])->where('id', $number);
         Route::patch('houses/{id}', [HouseController::class, 'update'])->where('id', $number);
         Route::put('houses/{id}/active', [HouseController::class, 'setActive'])->where('id', $number);
+
+        Route::get('users', [UserController::class, 'index']);
+        Route::post('users', [UserController::class, 'store']);
+        Route::get('users/{id}', [UserController::class, 'show'])->where('id', $number);
+        Route::patch('users/{id}', [UserController::class, 'update'])->where('id', $number);
+        Route::put('users/{id}/active', [UserController::class, 'setActive'])->where('id', $number);
     });

@@ -19,6 +19,8 @@ class UserResource extends JsonResource
             'locale' => $this->locale,
             'is_admin' => $this->is_admin,
             'is_active' => $this->is_active,
+            // Nur in den Benutzer-Endpunkten geladen; /me bleibt ohne Hausliste.
+            'house_ids' => $this->whenLoaded('houses', fn () => $this->houses->pluck('id')->sort()->values()->all()),
         ];
     }
 }

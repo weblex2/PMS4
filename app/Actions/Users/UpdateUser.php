@@ -20,6 +20,11 @@ final class UpdateUser
 
         $validated = Validator::make($data, UserRules::forUpdate($user))->validate();
 
+        // `boolean` lässt auch 0 und "0" durch: casten, sonst greift der Selbstschutz nicht.
+        if (array_key_exists('is_active', $validated)) {
+            $validated['is_active'] = (bool) $validated['is_active'];
+        }
+
         // null = nicht übergeben, dann bleibt der Wert unverändert.
         $admin = array_key_exists('is_admin', $validated) ? (bool) $validated['is_admin'] : null;
         $validated = Arr::except($validated, 'is_admin');
