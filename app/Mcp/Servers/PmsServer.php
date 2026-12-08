@@ -2,6 +2,16 @@
 
 namespace App\Mcp\Servers;
 
+use App\Mcp\Tools\Houses\CreateHouse;
+use App\Mcp\Tools\Houses\GetHouse;
+use App\Mcp\Tools\Houses\ListHouses;
+use App\Mcp\Tools\Houses\SetHouseActive;
+use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\Users\CreateUser;
+use App\Mcp\Tools\Users\GetUser;
+use App\Mcp\Tools\Users\ListUsers;
+use App\Mcp\Tools\Users\SetUserActive;
+use App\Mcp\Tools\Users\UpdateUser;
 use App\Mcp\Tools\Users\Whoami;
 use Laravel\Mcp\Server;
 
@@ -18,5 +28,15 @@ class PmsServer extends Server
 
     protected array $tools = [
         Whoami::class,
+        ListHouses::class,
+        GetHouse::class,
+        CreateHouse::class,
+        UpdateHouse::class,
+        SetHouseActive::class,
+        ListUsers::class,
+        GetUser::class,
+        CreateUser::class,
+        UpdateUser::class,
+        SetUserActive::class,
     ];
 }
