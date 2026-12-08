@@ -2,6 +2,8 @@
 
 use App\Actions\MasterData\ListAmenities;
 use App\Actions\MasterData\SaveAmenity;
+use App\Models\AccessRole;
+use App\Models\House\Amenity;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -64,3 +66,48 @@ it('refuses saving without the manage right', function () {
 
     ($this->save)(['name_de' => 'Balkon', 'name_en' => 'Balcony']);
 })->throws(AuthorizationException::class);
+
+/** REST-Aufruf mit Token des Benutzers im Testhaus. */
+function amenityApi(User $user, string $method, string $path, array $data = [], ?int $houseId = null)
+{
+    app('auth')->forgetGuards();
+
+    return test()->flushHeaders()->withToken($user->createToken('t')->plainTextToken)
+        ->json($method, apiUrl($path), $data, ['X-House-Id' => (string) ($houseId ?? test()->house->id)]);
+}
+
+/** Benutzer im Testhaus ohne jedes Stammdaten-Recht. */
+function userWithoutMasterData(): User
+{
+    return User::factory()->withRoleIn(test()->house, AccessRole::factory()->create())->create();
+}
+
+it('lists amenities via REST with the view right only', function () {
+    ($this->save)(['name_de' => 'Balkon', 'name_en' => 'Balcony']);
+    $viewer = User::factory()->withRoleIn($this->house, startRole('Rezeption'))->create();
+
+    amenityApi($viewer, 'GET', 'amenities')->assertOk()
+        ->assertJsonPath('data.0.name_de', 'Balkon')->assertJsonPath('meta.total', 1);
+    amenityApi(userWithoutMasterData(), 'GET', 'amenities')->assertForbidden();
+});
+
+it('creates and patches via REST with the manage right only', function () {
+    $viewer = User::factory()->withRoleIn($this->house, startRole('Rezeption'))->create();
+    $data = ['name_de' => 'Balkon', 'name_en' => 'Balcony', 'is_active' => false];
+
+    amenityApi($viewer, 'POST', 'amenities', $data)->assertForbidden();
+    $id = amenityApi($this->actor, 'POST', 'amenities', $data)->assertCreated()->json('data.id');
+
+    amenityApi($viewer, 'PATCH', "amenities/{$id}", ['name_en' => 'Nope'])->assertForbidden();
+    amenityApi($this->actor, 'PATCH', "amenities/{$id}", ['name_en' => 'Terrace'])->assertOk()
+        ->assertJsonPath('data', ['id' => $id, 'name_de' => 'Balkon', 'name_en' => 'Terrace', 'is_active' => false]);
+});
+
+it('refuses a foreign house and resolves ids only after the right check', function () {
+    $foreign = readyHouse('B');
+    $viewer = User::factory()->withRoleIn($this->house, startRole('Rezeption'))->create();
+
+    amenityApi($this->actor, 'GET', 'amenities', houseId: $foreign->id)->assertForbidden();
+    amenityApi($viewer, 'PATCH', 'amenities/999999', ['name_en' => 'x'])->assertForbidden();
+    amenityApi($this->actor, 'PATCH', 'amenities/999999', ['name_en' => 'x'])->assertNotFound();
+});
