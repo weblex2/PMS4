@@ -60,3 +60,14 @@ function apiSend(string $method, ?string $token, string $path, array $data = [])
 
     return ($token ? $test->withToken($token) : $test)->json($method, apiUrl($path), $data);
 }
+
+/** Ein JSON-RPC-Aufruf an /mcp mit eigenem Token-Header. */
+function mcpCall(?string $token, string $method, array $params = [])
+{
+    app('auth')->forgetGuards();
+
+    $test = test()->flushHeaders();
+
+    return ($token ? $test->withToken($token) : $test)
+        ->postJson('https://localhost/mcp', ['jsonrpc' => '2.0', 'id' => 1, 'method' => $method, 'params' => (object) $params]);
+}
