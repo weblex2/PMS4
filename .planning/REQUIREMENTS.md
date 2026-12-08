@@ -69,7 +69,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [x] **INV-01**: Zimmertypen (EZ, DZ, Schlafsaal usw.) mit maximaler Belegung und Ausstattung pflegbar
 - [x] **INV-02**: Zimmer mit Nummer, Etage, Typ und Status pflegbar
 - [x] **INV-03**: Buchbare `units` (room oder bed), Betten in Schlafsälen als eigene Einheit
-- [ ] **INV-04**: Units sperrbar (Out of Order/Service) mit Zeitraum und Grund
+- [x] **INV-04**: Units sperrbar (Out of Order/Service) mit Zeitraum und Grund
 - [x] **INV-05**: Schlafsäle können geschlechtsbeschränkt sein (female only / mixed)
 
 ### Preise
@@ -220,7 +220,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | INV-01 | Phase 3 | Complete |
 | INV-02 | Phase 3 | Complete |
 | INV-03 | Phase 3 | Complete |
-| INV-04 | Phase 3 | Pending |
+| INV-04 | Phase 3 | Complete |
 | INV-05 | Phase 3 | Complete |
 | PRICE-01 | Phase 4 | Pending |
 | PRICE-02 | Phase 4 | Pending |
