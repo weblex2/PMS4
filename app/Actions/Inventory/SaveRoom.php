@@ -18,9 +18,9 @@ final class SaveRoom
 
     /**
      * Ohne id anlegen. Mit id ändern sich nur die Schlüssel, die in $data stehen (PATCH-Regel).
+     * Neue Zimmer bekommen genau eine Unit kind=room; ihr label folgt der Nummer.
      *
      * @param  array<string, mixed>  $data
-     *                                      Neue Zimmer bekommen genau eine Unit kind=room; ihr label folgt der Nummer.
      */
     public function handle(User $actor, int $houseId, array $data, ?int $id = null): Room
     {
