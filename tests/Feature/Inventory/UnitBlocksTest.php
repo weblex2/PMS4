@@ -6,6 +6,10 @@ use App\Actions\Inventory\SaveUnitBlock;
 use App\Filament\Resources\UnitBlocks\Pages\CreateUnitBlock;
 use App\Filament\Resources\UnitBlocks\Pages\ListUnitBlocks as ListUnitBlocksPage;
 use App\Filament\Resources\UnitBlocks\UnitBlockResource;
+use App\Mcp\Servers\PmsServer;
+use App\Mcp\Tools\Inventory\DeleteUnitBlock as DeleteUnitBlockTool;
+use App\Mcp\Tools\Inventory\ListUnitBlocks as ListUnitBlocksTool;
+use App\Mcp\Tools\Inventory\SaveUnitBlock as SaveUnitBlockTool;
 use App\Models\AccessRole;
 use App\Models\House\Room;
 use App\Models\House\RoomType;
@@ -142,3 +146,55 @@ it('shows the interface read-only without the block right', function () {
     $this->actingAs($this->nobody);
     expect($can())->toBe([false, false, false, false]);
 });
+
+function blockApi(User $user, string $method, string $path, array $data = [])
+{
+    app('auth')->forgetGuards();
+
+    return test()->flushHeaders()->withToken($user->createToken('t')->plainTextToken)
+        ->json($method, apiUrl($path), $data, ['X-House-Id' => (string) test()->house->id]);
+}
+
+function blockTool(User $user, string $tool, array $arguments = [])
+{
+    return PmsServer::actingAs($user)->tool($tool, ['house_id' => test()->house->id] + $arguments);
+}
+
+it('serves blocks over REST with the same rights', function () {
+    blockApi($this->manager, 'POST', 'unit-blocks', ($this->data)())->assertForbidden();
+    $id = blockApi($this->actor, 'POST', 'unit-blocks', ($this->data)())->assertCreated()
+        ->assertJsonPath('data.ends_on', '2027-03-12')->json('data.id');
+    blockApi($this->actor, 'POST', 'unit-blocks', ($this->data)())->assertUnprocessable();
+
+    blockApi($this->manager, 'GET', 'unit-blocks')->assertOk()->assertJsonPath('data.0.id', $id);
+    blockApi($this->nobody, 'GET', 'unit-blocks')->assertForbidden();
+
+    blockApi($this->manager, 'PATCH', "unit-blocks/$id", ['reason' => 'x'])->assertForbidden();
+    blockApi($this->actor, 'PATCH', "unit-blocks/$id", ['reason' => 'x'])->assertOk()
+        ->assertJsonPath('data.unit_id', $this->unit->id)->assertJsonPath('data.kind', 'defective')
+        ->assertJsonPath('data.starts_on', '2027-03-10')->assertJsonPath('data.ends_on', '2027-03-12');
+    blockApi($this->actor, 'PATCH', "unit-blocks/$id", ['ends_on' => '2027-03-10'])->assertUnprocessable();
+
+    blockApi($this->manager, 'DELETE', "unit-blocks/$id")->assertForbidden();
+    blockApi($this->actor, 'DELETE', "unit-blocks/$id")->assertNoContent();
+    blockApi($this->actor, 'DELETE', "unit-blocks/$id")->assertNotFound();
+});
+
+it('serves blocks over MCP with the same rights', function () {
+    blockTool($this->manager, SaveUnitBlockTool::class, ($this->data)())->assertHasErrors();
+    blockTool($this->actor, SaveUnitBlockTool::class, ($this->data)())->assertOk();
+    $id = UnitBlock::query()->sole()->id;
+
+    blockTool($this->manager, ListUnitBlocksTool::class)->assertOk()->assertSee('Wasserschaden');
+    blockTool($this->nobody, ListUnitBlocksTool::class)->assertHasErrors();
+
+    blockTool($this->actor, SaveUnitBlockTool::class, ['id' => $id, 'reason' => 'Neu'])->assertOk()->assertSee('2027-03-12');
+
+    blockTool($this->manager, DeleteUnitBlockTool::class, ['id' => $id])->assertHasErrors();
+    blockTool($this->actor, DeleteUnitBlockTool::class, ['id' => $id])->assertOk();
+    expect(UnitBlock::query()->count())->toBe(0);
+});
+
+it('tells MCP clients that the end date is exclusive', function (string $tool) {
+    expect((new $tool)->description())->toContain('ends_on is exclusive');
+})->with([ListUnitBlocksTool::class, SaveUnitBlockTool::class]);
