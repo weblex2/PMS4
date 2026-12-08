@@ -2,8 +2,10 @@
 
 return [
     'nav' => [
+        'amenities' => 'Amenities',
         'dashboard' => 'Dashboard',
         'group' => [
+            'master_data' => 'Master data',
             'administration' => 'Administration',
         ],
         'houses' => 'Houses',
@@ -36,6 +38,9 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'amenities' => 'Amenities',
+            'amenity_create' => 'Create amenity',
+            'amenity_edit' => 'Edit amenity',
             'dashboard' => 'Dashboard',
             'houses' => 'Houses',
             'house_create' => 'Create house',
@@ -146,6 +151,11 @@ return [
         ],
     ],
     'errors' => [
+        '409' => [
+            'heading' => 'House was switched',
+            'body' => 'The house was switched in another window. Nothing was saved. Open the overview again.',
+            'button' => 'To the overview',
+        ],
         '403' => [
             'heading' => 'No access',
             'body' => 'Your account is deactivated or you do not have permission for this page. Contact an administrator.',
@@ -596,5 +606,13 @@ return [
         'network_forbidden' => 'Access only from the local network or Tailscale.',
         'house_required' => 'The X-House-Id header is missing.',
         'house_unavailable' => 'The data of this house is currently unavailable.',
+    ],
+    'amenity' => [
+        'model' => 'Amenity',
+        'plural' => 'Amenities',
+        'columns' => ['status' => 'Status'],
+        'actions' => ['create' => 'Create amenity', 'submit' => 'Create', 'save' => 'Save amenity'],
+        'notifications' => ['created' => 'Amenity created', 'saved' => 'Amenity saved'],
+        'empty' => ['heading' => 'No amenities yet', 'body' => 'Add features that room types can have.'],
     ],
 ];

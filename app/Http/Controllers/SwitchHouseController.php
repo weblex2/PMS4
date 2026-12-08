@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Houses\SwitchHouse;
+use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
@@ -33,6 +34,28 @@ class SwitchHouseController extends Controller
                 ->send();
         }
 
-        return redirect()->back(fallback: '/admin');
+        $overview = $this->houseResourceOverview(url()->previous('/admin'));
+
+        return $overview ? redirect($overview) : redirect()->back(fallback: '/admin');
+    }
+
+    /** Datensatz- und Anlege-URLs einer Haus-Resource gehören zum alten Haus: dann zur Übersicht. */
+    private function houseResourceOverview(string $previous): ?string
+    {
+        $path = (string) parse_url($previous, PHP_URL_PATH);
+
+        foreach (Filament::getPanel('admin')->getResources() as $resource) {
+            if (! str_starts_with($resource::getModel(), 'App\\Models\\House\\')) {
+                continue;
+            }
+
+            $index = $resource::getUrl('index', panel: 'admin');
+
+            if (str_starts_with($path, parse_url($index, PHP_URL_PATH).'/')) {
+                return $index;
+            }
+        }
+
+        return null;
     }
 }

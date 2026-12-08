@@ -1,5 +1,6 @@
 <?php
 
+use App\Filament\Concerns\HouseMasterDataAccess;
 use App\Filament\Resources\Roles\Pages\RolesMatrix;
 use Illuminate\Support\Facades\File;
 
@@ -29,6 +30,11 @@ it('declares the access methods in every resource', function () {
 
     expect(count($resources))->toBeGreaterThanOrEqual(3);
     foreach ($resources as $resource) {
+        // Haus-Resources deklarieren den Zugriff ausdrücklich über den Trait (Verhalten: MasterData/AccessTest).
+        if (in_array(HouseMasterDataAccess::class, class_uses_recursive($resource), true)) {
+            continue;
+        }
+
         expect(undeclaredMethods($resource, ['canViewAny', 'canCreate', 'canEdit', 'canDelete']))->toBe([], $resource);
     }
 });

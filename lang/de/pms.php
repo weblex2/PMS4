@@ -2,8 +2,10 @@
 
 return [
     'nav' => [
+        'amenities' => 'Ausstattung',
         'dashboard' => 'Dashboard',
         'group' => [
+            'master_data' => 'Stammdaten',
             'administration' => 'Verwaltung',
         ],
         'houses' => 'Häuser',
@@ -36,6 +38,9 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'amenities' => 'Ausstattung',
+            'amenity_create' => 'Ausstattung anlegen',
+            'amenity_edit' => 'Ausstattung bearbeiten',
             'dashboard' => 'Dashboard',
             'houses' => 'Häuser',
             'house_create' => 'Haus anlegen',
@@ -146,6 +151,11 @@ return [
         ],
     ],
     'errors' => [
+        '409' => [
+            'heading' => 'Haus wurde gewechselt',
+            'body' => 'In einem anderen Fenster wurde das Haus gewechselt. Es wurde nichts gespeichert. Öffnen Sie die Übersicht neu.',
+            'button' => 'Zur Übersicht',
+        ],
         '403' => [
             'heading' => 'Kein Zugriff',
             'body' => 'Ihr Konto ist deaktiviert oder Sie haben keine Berechtigung für diese Seite. Wenden Sie sich an einen Administrator.',
@@ -596,5 +606,13 @@ return [
         'network_forbidden' => 'Zugriff nur aus dem lokalen Netz oder über Tailscale.',
         'house_required' => 'Die Kopfzeile X-House-Id fehlt.',
         'house_unavailable' => 'Die Daten dieses Hauses sind gerade nicht verfügbar.',
+    ],
+    'amenity' => [
+        'model' => 'Ausstattung',
+        'plural' => 'Ausstattung',
+        'columns' => ['status' => 'Status'],
+        'actions' => ['create' => 'Ausstattung anlegen', 'submit' => 'Anlegen', 'save' => 'Ausstattung speichern'],
+        'notifications' => ['created' => 'Ausstattung angelegt', 'saved' => 'Ausstattung gespeichert'],
+        'empty' => ['heading' => 'Noch keine Ausstattung', 'body' => 'Legen Sie Merkmale an, die Zimmertypen haben können.'],
     ],
 ];
