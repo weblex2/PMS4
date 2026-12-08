@@ -74,13 +74,14 @@ trait HouseMasterDataAccess
         return Response::deny();
     }
 
-    private static function houseRight(string $permission): Response
+    /** Eines der genannten Rechte genügt. */
+    private static function houseRight(string ...$anyOf): Response
     {
         $user = auth()->user();
         $current = app(CurrentHouse::class);
 
         return $user && $current->house && $current->available
-            && app(EffectivePermissions::class)->can($user, $current->house->id, $permission)
+            && app(EffectivePermissions::class)->canAny($user, $current->house->id, array_values($anyOf))
                 ? Response::allow()
                 : Response::deny();
     }

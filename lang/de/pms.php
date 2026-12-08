@@ -4,6 +4,7 @@ return [
     'nav' => [
         'room_types' => 'Zimmertypen',
         'rooms' => 'Zimmer',
+        'unit_blocks' => 'Sperren',
         'amenities' => 'Ausstattung',
         'dashboard' => 'Dashboard',
         'group' => [
@@ -44,6 +45,9 @@ return [
             'room_types' => 'Zimmertypen',
             'room_type_create' => 'Zimmertyp anlegen',
             'room_type_edit' => 'Zimmertyp bearbeiten',
+            'unit_blocks' => 'Sperren',
+            'unit_block_create' => 'Sperre anlegen',
+            'unit_block_edit' => 'Sperre bearbeiten',
             'rooms' => 'Zimmer',
             'room_create' => 'Zimmer anlegen',
             'room_edit' => 'Zimmer bearbeiten',
@@ -649,5 +653,18 @@ return [
         'errors' => ['room_unit' => 'Die Zimmer-Einheit wird über das Zimmer geändert.'],
         'actions' => ['create' => 'Bett anlegen'],
         'empty' => ['heading' => 'Noch keine Betten', 'body' => 'Legen Sie jedes Bett einzeln an.'],
+    ],
+    'unit_block' => [
+        'model' => 'Sperre',
+        'plural' => 'Sperren',
+        'fields' => ['unit' => 'Zimmer oder Bett', 'kind' => 'Sperrart', 'starts_on' => 'Gesperrt ab', 'ends_on' => 'Gesperrt bis', 'reason' => 'Grund'],
+        'kinds' => ['defective' => 'Defekt', 'out_of_service' => 'Außer Betrieb'],
+        'unit' => ['room' => 'Zimmer :room', 'bed' => 'Zimmer :room, Bett :bed'],
+        'helper' => ['ends_on' => 'Am Enddatum wieder frei'],
+        'errors' => ['end_before_start' => 'Das Enddatum muss nach dem Beginn liegen.', 'overlap' => 'In diesem Zeitraum gibt es bereits eine Sperre.'],
+        'actions' => ['create' => 'Sperre anlegen', 'submit' => 'Anlegen', 'save' => 'Sperre speichern', 'lift' => 'Aufheben'],
+        'modal' => ['heading' => 'Sperre aufheben?', 'body' => 'Das Zimmer oder Bett ist danach in diesem Zeitraum wieder frei.', 'cancel' => 'Sperre behalten'],
+        'notifications' => ['created' => 'Sperre angelegt', 'saved' => 'Sperre gespeichert', 'lifted' => 'Sperre aufgehoben'],
+        'empty' => ['heading' => 'Keine Sperren', 'body' => 'Sperren Sie Zimmer oder Betten, die nicht belegt werden können.'],
     ],
 ];

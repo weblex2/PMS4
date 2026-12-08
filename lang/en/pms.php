@@ -4,6 +4,7 @@ return [
     'nav' => [
         'room_types' => 'Room types',
         'rooms' => 'Rooms',
+        'unit_blocks' => 'Blocks',
         'amenities' => 'Amenities',
         'dashboard' => 'Dashboard',
         'group' => [
@@ -44,6 +45,9 @@ return [
             'room_types' => 'Room types',
             'room_type_create' => 'Create room type',
             'room_type_edit' => 'Edit room type',
+            'unit_blocks' => 'Blocks',
+            'unit_block_create' => 'Create block',
+            'unit_block_edit' => 'Edit block',
             'rooms' => 'Rooms',
             'room_create' => 'Create room',
             'room_edit' => 'Edit room',
@@ -649,5 +653,18 @@ return [
         'errors' => ['room_unit' => 'The room unit is changed through the room.'],
         'actions' => ['create' => 'Add bed'],
         'empty' => ['heading' => 'No beds yet', 'body' => 'Add each bed individually.'],
+    ],
+    'unit_block' => [
+        'model' => 'Block',
+        'plural' => 'Blocks',
+        'fields' => ['unit' => 'Room or bed', 'kind' => 'Block type', 'starts_on' => 'Blocked from', 'ends_on' => 'Blocked until', 'reason' => 'Reason'],
+        'kinds' => ['defective' => 'Defective', 'out_of_service' => 'Out of service'],
+        'unit' => ['room' => 'Room :room', 'bed' => 'Room :room, bed :bed'],
+        'helper' => ['ends_on' => 'Free again on the end date'],
+        'errors' => ['end_before_start' => 'The end date must be after the start date.', 'overlap' => 'There is already a block in this period.'],
+        'actions' => ['create' => 'Create block', 'submit' => 'Create', 'save' => 'Save block', 'lift' => 'Lift'],
+        'modal' => ['heading' => 'Lift block?', 'body' => 'The room or bed is then free again in this period.', 'cancel' => 'Keep block'],
+        'notifications' => ['created' => 'Block created', 'saved' => 'Block saved', 'lifted' => 'Block lifted'],
+        'empty' => ['heading' => 'No blocks', 'body' => 'Block rooms or beds that cannot be occupied.'],
     ],
 ];
