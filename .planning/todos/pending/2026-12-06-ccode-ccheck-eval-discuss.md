@@ -17,3 +17,6 @@ In GSD **sehr granular** diskutieren — nicht pauschal übernehmen:
 ## Vorbereitung
 Inventar (Haiku-Agent, nur lesen): `.planning/legacy/11-ccode-ccheck-eval-inventar.md`.
 Konfigurationswerte nur gezielt bei Alex anfragen, wenn im Quellcode nicht ersichtlich.
+
+## Stand 08.12.2026
+Für Phase 3 geklärt (D-10, D-13..D-17). Auftrag gilt weiter für spätere Phasen (D-17).
