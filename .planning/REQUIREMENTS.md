@@ -66,11 +66,11 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 
 ### Inventar
 
-- [ ] **INV-01**: Zimmertypen (EZ, DZ, Schlafsaal usw.) mit maximaler Belegung und Ausstattung pflegbar
-- [ ] **INV-02**: Zimmer mit Nummer, Etage, Typ und Status pflegbar
-- [ ] **INV-03**: Buchbare `units` (room oder bed), Betten in Schlafsälen als eigene Einheit
+- [x] **INV-01**: Zimmertypen (EZ, DZ, Schlafsaal usw.) mit maximaler Belegung und Ausstattung pflegbar
+- [x] **INV-02**: Zimmer mit Nummer, Etage, Typ und Status pflegbar
+- [x] **INV-03**: Buchbare `units` (room oder bed), Betten in Schlafsälen als eigene Einheit
 - [ ] **INV-04**: Units sperrbar (Out of Order/Service) mit Zeitraum und Grund
-- [ ] **INV-05**: Schlafsäle können geschlechtsbeschränkt sein (female only / mixed)
+- [x] **INV-05**: Schlafsäle können geschlechtsbeschränkt sein (female only / mixed)
 
 ### Preise
 
@@ -217,11 +217,11 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | MCP-01 | Phase 2 | Complete |
 | MCP-02 | Phase 2 | Complete |
 | MCP-03 | Phase 2 | Complete |
-| INV-01 | Phase 3 | Pending |
-| INV-02 | Phase 3 | Pending |
-| INV-03 | Phase 3 | Pending |
+| INV-01 | Phase 3 | Complete |
+| INV-02 | Phase 3 | Complete |
+| INV-03 | Phase 3 | Complete |
 | INV-04 | Phase 3 | Pending |
-| INV-05 | Phase 3 | Pending |
+| INV-05 | Phase 3 | Complete |
 | PRICE-01 | Phase 4 | Pending |
 | PRICE-02 | Phase 4 | Pending |
 | PRICE-03 | Phase 4 | Pending |
