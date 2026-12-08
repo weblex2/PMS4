@@ -1,6 +1,9 @@
 <?php
 
 use App\Models\AccessRole;
+use App\Models\House;
+use App\Services\HouseDatabase;
+use App\Support\CurrentHouse;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -14,6 +17,30 @@ pest()->extend(TestCase::class)
 function startRole(string $name): AccessRole
 {
     return AccessRole::query()->where('name', $name)->firstOrFail();
+}
+
+/** Aktives Haus mit angelegter und migrierter Haus-DB. */
+function readyHouse(string $name): House
+{
+    $house = House::factory()->create(['name' => $name, 'is_active' => true]);
+    $db = app(HouseDatabase::class);
+    $db->create($house);
+    $db->migrate($house);
+
+    return $house;
+}
+
+/** Name der DB, mit der die house-Verbindung gerade spricht. */
+function connectedDb(): string
+{
+    return DB::connection('house')->selectOne('SELECT DATABASE() AS d')->d;
+}
+
+/** Haus verbinden und als aktuelles Haus setzen, ohne HTTP-Aufruf. */
+function enterTestHouse(House $house): void
+{
+    app(HouseDatabase::class)->connect($house);
+    app()->instance(CurrentHouse::class, new CurrentHouse($house));
 }
 
 /**

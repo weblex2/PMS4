@@ -10,4 +10,11 @@ return [
     'audit' => [
         'audit.view',
     ],
+    'masterdata' => [
+        'masterdata.view',
+        'masterdata.manage',
+    ],
+    'units' => [
+        'units.block',
+    ],
 ];

@@ -10,21 +10,6 @@ use Filament\Facades\Filament;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
-function readyHouse(string $name): House
-{
-    $house = House::factory()->create(['name' => $name, 'is_active' => true]);
-    $db = app(HouseDatabase::class);
-    $db->create($house);
-    $db->migrate($house);
-
-    return $house;
-}
-
-function connectedDb(): string
-{
-    return DB::connection('house')->selectOne('SELECT DATABASE() AS d')->d;
-}
-
 it('defaults to the first house by name and connects it', function () {
     $d = readyHouse('Delta');
     $a = readyHouse('Alpha');

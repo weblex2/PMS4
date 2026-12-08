@@ -426,6 +426,8 @@ return [
         'groups' => [
             'users' => 'Benutzer',
             'audit' => 'Protokoll',
+            'masterdata' => 'Stammdaten',
+            'units' => 'Zimmer',
         ],
         'users' => [
             'view' => [
@@ -449,6 +451,22 @@ return [
             'view' => [
                 'label' => 'Audit-Log ansehen',
                 'helper' => 'Wirkt, sobald eine Audit-Ansicht existiert.',
+            ],
+        ],
+        'masterdata' => [
+            'view' => [
+                'label' => 'Stammdaten ansehen',
+                'helper' => 'Sieht Zimmertypen, Zimmer, Artikel, Steuersätze und weitere Stammdaten des Hauses.',
+            ],
+            'manage' => [
+                'label' => 'Stammdaten ändern',
+                'helper' => 'Legt Stammdaten des Hauses an und ändert sie.',
+            ],
+        ],
+        'units' => [
+            'block' => [
+                'label' => 'Zimmer sperren',
+                'helper' => 'Sperrt Zimmer und Betten für einen Zeitraum und hebt Sperren auf.',
             ],
         ],
     ],

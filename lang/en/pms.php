@@ -426,6 +426,8 @@ return [
         'groups' => [
             'users' => 'Users',
             'audit' => 'Audit log',
+            'masterdata' => 'Master data',
+            'units' => 'Rooms',
         ],
         'users' => [
             'view' => [
@@ -449,6 +451,22 @@ return [
             'view' => [
                 'label' => 'View audit log',
                 'helper' => 'Takes effect once an audit log view exists.',
+            ],
+        ],
+        'masterdata' => [
+            'view' => [
+                'label' => 'View master data',
+                'helper' => 'Sees room types, rooms, articles, tax rates and other master data of the house.',
+            ],
+            'manage' => [
+                'label' => 'Change master data',
+                'helper' => 'Creates and changes master data of the house.',
+            ],
+        ],
+        'units' => [
+            'block' => [
+                'label' => 'Block rooms',
+                'helper' => 'Blocks rooms and beds for a period and lifts blocks.',
             ],
         ],
     ],

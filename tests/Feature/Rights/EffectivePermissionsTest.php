@@ -162,5 +162,8 @@ it('explains every catalog key', function () {
         'users.rights.manage' => ['effect' => null, 'roles' => [], 'allowed' => false],
         'users.roles.assign' => ['effect' => 'allow', 'roles' => [], 'allowed' => true],
         'audit.view' => ['effect' => null, 'roles' => ['Beta'], 'allowed' => true],
+        'masterdata.view' => ['effect' => null, 'roles' => [], 'allowed' => false],
+        'masterdata.manage' => ['effect' => null, 'roles' => [], 'allowed' => false],
+        'units.block' => ['effect' => null, 'roles' => [], 'allowed' => false],
     ]);
 });
