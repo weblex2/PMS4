@@ -199,7 +199,7 @@ it('saves only the changed rights', function () {
         ->assertSee('Ungespeicherte Änderungen')
         ->call('saveRights')
         ->assertNotified('Rechte gespeichert')
-        ->assertDontSee('Ungespeicherte Änderungen');
+        ->assertRedirect();
 
     expect(DB::table('user_house_permissions')->orderBy('permission')->pluck('effect', 'permission')->all())
         ->toBe(['audit.view' => 'deny', 'users.view' => 'allow'])
@@ -246,13 +246,17 @@ it('shows the result of the selection live and the origin of the stored state', 
     expect($result())->toBe('Nicht erlaubt');
     $component->assertSee('Rolle: Empfang')->assertDontSee('Ausnahme: entzogen');
 
-    $component->call('saveRights')->assertSee('Ausnahme: entzogen, überschreibt Rolle: Empfang');
+    // Speichern führt zur Übersicht; der gespeicherte Stand zeigt sich beim erneuten Öffnen.
+    $component->call('saveRights')->assertRedirect();
+    $component = editAs($this->admin, $this->target)->assertSee('Ausnahme: entzogen, überschreibt Rolle: Empfang');
+    $result = fn (): string => $component->instance()->resultLabel('audit.view');
     $component->set('rightsData.audit__view', 'role');
     expect($result())->toBe('Erlaubt');
 
     $component->set('rightsData.users__view', 'allow');
     expect($component->instance()->resultLabel('users.view'))->toBe('Erlaubt');
-    $component->call('saveRights')->assertSee('Ausnahme: erlaubt');
+    $component->call('saveRights')->assertRedirect();
+    editAs($this->admin, $this->target)->assertSee('Ausnahme: erlaubt');
 });
 
 it('escapes role names', function () {

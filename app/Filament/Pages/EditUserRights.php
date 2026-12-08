@@ -214,6 +214,10 @@ class EditUserRights extends Page
         $this->explained = null;
         $this->fillRoles();
         $this->notifySaved('roles_saved');
+
+        if ($this->rightsData == $this->loadedRights) {
+            $this->backToList();
+        }
     }
 
     public function saveRights(): void
@@ -252,6 +256,16 @@ class EditUserRights extends Page
         $this->explained = null;
         $this->fillRights();
         $this->notifySaved('rights_saved');
+
+        if ($this->sorted($this->rolesData['roles'] ?? []) === $this->sorted($this->loadedRoles)) {
+            $this->backToList();
+        }
+    }
+
+    /** Ungespeicherte Änderungen im anderen Abschnitt sollen nicht verloren gehen. */
+    private function backToList(): void
+    {
+        $this->redirect(UserRights::getUrl(['house' => $this->houseId]));
     }
 
     protected function getViewData(): array

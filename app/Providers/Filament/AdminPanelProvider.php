@@ -52,6 +52,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): View => view('filament.house-switcher'))
             ->sidebarCollapsibleOnDesktop()
+            // Nach dem Speichern zurück zur Übersicht.
+            ->resourceCreatePageRedirect('index')
+            ->resourceEditPageRedirect('index')
             ->globalSearch(false)
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
