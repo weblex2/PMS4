@@ -5,6 +5,8 @@ use App\Models\House;
 use App\Services\HouseDatabase;
 use App\Support\CurrentHouse;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -12,6 +14,20 @@ pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->afterEach(fn () => dropTestHouseDatabases())
     ->in('Feature');
+
+// Echte Commits für Zwei-Prozess-Tests, daher ohne RefreshDatabase (seriell, nur pms_test).
+pest()->extend(TestCase::class)
+    ->beforeEach(function () {
+        if (DB::connection()->getDatabaseName() !== 'pms_test') {
+            throw new RuntimeException('Refusing to migrate:fresh outside pms_test');
+        }
+        Artisan::call('migrate:fresh');
+    })
+    ->afterEach(function () {
+        RefreshDatabaseState::$migrated = false;
+        dropTestHouseDatabases();
+    })
+    ->in('Concurrency');
 
 /** Startrolle aus Migration 100004. */
 function startRole(string $name): AccessRole
