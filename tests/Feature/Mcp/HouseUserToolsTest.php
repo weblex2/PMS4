@@ -43,7 +43,7 @@ function toolNames(User $user): array
 
 it('bietet Admins alle Tools an, anderen ohne Admin-Tools, und kein Profil- oder Token-Tool', function () {
     // Rechte-Tools sehen alle: was erlaubt ist, hängt am Haus.
-    $read = ['whoami', 'list-houses', 'get-house', 'list-house-users', 'get-user-rights', 'set-user-roles', 'set-user-right', 'list-roles'];
+    $read = ['whoami', 'list-houses', 'get-house', 'list-house-users', 'get-user-rights', 'set-user-roles', 'set-user-right', 'list-roles', 'list-amenities', 'save-amenity'];
     $admin = ['create-house', 'update-house', 'set-house-active', 'list-users', 'get-user', 'create-user', 'update-user', 'set-user-active'];
 
     expect(toolNames($this->admin))->toEqualCanonicalizing([...$read, ...$admin])

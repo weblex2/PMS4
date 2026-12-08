@@ -7,6 +7,8 @@ use App\Mcp\Tools\Houses\GetHouse;
 use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\MasterData\ListAmenities;
+use App\Mcp\Tools\MasterData\SaveAmenity;
 use App\Mcp\Tools\Rights\GetUserRights;
 use App\Mcp\Tools\Rights\ListHouseUsers;
 use App\Mcp\Tools\Rights\ListRoles;
@@ -29,7 +31,10 @@ class PmsServer extends Server
 
     protected string $instructions = 'Property management system for hotels and hostels. All tools act with the rights of the token user.';
 
-    public int $defaultPaginationLength = 50;
+    // Alle Tools auf der ersten Seite; der Vendor deckelt sonst bei 50.
+    public int $maxPaginationLength = 100;
+
+    public int $defaultPaginationLength = 100;
 
     protected array $tools = [
         Whoami::class,
@@ -48,5 +53,7 @@ class PmsServer extends Server
         SetUserRoles::class,
         SetUserRight::class,
         ListRoles::class,
+        ListAmenities::class,
+        SaveAmenity::class,
     ];
 }
