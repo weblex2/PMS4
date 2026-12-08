@@ -140,3 +140,13 @@ it('maintains rooms and beds in the panel', function () {
 
     $beds->callAction(TestAction::make('addBed')->table(), ['label' => 'A'])->assertHasFormErrors(['label']);
 });
+
+it('refuses assigning an inactive room type but keeps an already assigned one', function () {
+    $room = ($this->save)(['number' => '101', 'room_type_id' => $this->double->id]);
+    $this->double->update(['is_active' => false]);
+    $this->dorm->update(['is_active' => false]);
+
+    expect(roomErrors(fn () => ($this->save)(['number' => '102', 'room_type_id' => $this->double->id])))->toBe(['room_type_id'])
+        ->and(roomErrors(fn () => ($this->save)(['room_type_id' => $this->dorm->id], $room->id)))->toBe(['room_type_id'])
+        ->and(roomErrors(fn () => ($this->save)(['room_type_id' => $this->double->id, 'floor' => 2], $room->id)))->toBe([]);
+});
