@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-12-08T11:23:12.793Z"
+stopped_at: Completed 02-04-PLAN.md
+last_updated: "2026-12-08T11:28:58.151Z"
 last_activity: 2026-12-08
 progress:
   total_phases: 12
   completed_phases: 2
   total_plans: 43
-  completed_plans: 37
+  completed_plans: 38
   percent: 17
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 ## Current Position
 
 Phase: 2 (api-und-mcp) — EXECUTING
-Plan: 4 of 9
+Plan: 5 of 9
 Status: Ready to execute
 Last activity: 2026-12-08
 
-Progress: [█████████░] 86%
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -62,6 +62,7 @@ Progress: [█████████░] 86%
 | Phase 02 P01 | 12min | 2 tasks | 15 files |
 | Phase 02 P02 | 8min | 3 tasks | 8 files |
 | Phase 02 P03 | 10min | 2 tasks | 10 files |
+| Phase 02 PP04 | 10min | 2 tasks | 19 files |
 
 ## Accumulated Context
 
@@ -93,6 +94,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 - [Phase 02]: Haus- und Benutzer-Actions prüfen den Akteur selbst; Lesen über VisibleHouses, UserDirectory, HouseUsers
 - [Phase 02]: Token-Auth nur per Bearer (sanctum.guard leer); Doku unter /docs/api nur angemeldet
 - [Phase 02]: Token-Klartext nur in privater Livewire-Eigenschaft; Tokens erstellen nur in der Oberfläche
+- [Phase 02]: API/MCP/Doku nur HTTPS aus privaten Netzen; Hauszugang für REST und MCP nur über EnterHouse
 
 ### Pending Todos
 
@@ -121,6 +123,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-12-08T11:23:12.743Z
-Stopped at: Completed 02-03-PLAN.md
+Last session: 2026-12-08T11:28:52.285Z
+Stopped at: Completed 02-04-PLAN.md
 Resume file: None
