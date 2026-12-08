@@ -45,11 +45,11 @@ class HousesTable
                     ->modalDescription(fn (House $record): string => __('pms.house.modal.deactivate.body', ['name' => $record->name]))
                     ->modalSubmitActionLabel(__('pms.house.modal.deactivate.confirm'))
                     ->modalCancelActionLabel(__('pms.house.modal.deactivate.cancel'))
-                    ->action(fn (House $record) => app(SetHouseActive::class)->handle($record, false)),
+                    ->action(fn (House $record) => app(SetHouseActive::class)->handle(auth()->user(), $record, false)),
                 Action::make('activate')->label(__('pms.common.activate'))
                     ->visible(fn (House $record): bool => ! $record->is_active)
                     ->action(function (House $record): void {
-                        app(SetHouseActive::class)->handle($record, true);
+                        app(SetHouseActive::class)->handle(auth()->user(), $record, true);
                         Notification::make()->title(__('pms.house.notifications.activated.title'))->success()->send();
                     }),
             ])

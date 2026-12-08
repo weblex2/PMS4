@@ -29,7 +29,7 @@ class CreateHouse extends CreateRecord
     protected function handleRecordCreation(array $data): Model
     {
         try {
-            return app(\App\Actions\Houses\CreateHouse::class)->handle($data);
+            return app(\App\Actions\Houses\CreateHouse::class)->handle(auth()->user(), $data);
         } catch (HouseProvisioningFailed $e) {
             $this->provisioningFailed = true;
 

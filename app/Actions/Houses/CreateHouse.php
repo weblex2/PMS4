@@ -4,14 +4,20 @@ namespace App\Actions\Houses;
 
 use App\Exceptions\HouseProvisioningFailed;
 use App\Models\House;
+use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Validator;
 use Throwable;
 
 final class CreateHouse
 {
     /** @param array<string, mixed> $data */
-    public function handle(array $data): House
+    public function handle(User $actor, array $data): House
     {
+        if (! $actor->is_active || ! $actor->is_admin) {
+            throw new AuthorizationException;
+        }
+
         $data = HouseRules::normalize(array_merge([
             'country' => 'DE',
             'currency' => 'EUR',

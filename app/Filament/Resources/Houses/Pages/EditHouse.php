@@ -30,7 +30,7 @@ class EditHouse extends EditRecord
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
         try {
-            return app(UpdateHouse::class)->handle($record, $data);
+            return app(UpdateHouse::class)->handle(auth()->user(), $record, $data);
         } catch (ValidationException $e) {
             throw ValidationException::withMessages(
                 collect($e->errors())->mapWithKeys(fn ($m, $k) => ['data.'.$k => $m])->all()
