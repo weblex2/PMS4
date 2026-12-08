@@ -5,12 +5,18 @@ use App\Actions\Houses\SetHouseActive;
 use App\Actions\Houses\UpdateHouse;
 use App\Exceptions\HouseProvisioningFailed;
 use App\Models\House;
+use App\Models\User;
 use App\Services\HouseDatabase;
 use Illuminate\Validation\ValidationException;
 
+function houseActor(): User
+{
+    return User::factory()->admin()->create();
+}
+
 function createHouse(array $data = []): House
 {
-    return app(CreateHouse::class)->handle(array_merge(['name' => 'Alpha'], $data));
+    return app(CreateHouse::class)->handle(houseActor(), array_merge(['name' => 'Alpha'], $data));
 }
 
 it('creates a house with defaults', function () {
@@ -84,11 +90,11 @@ it('accepts times with and without seconds', function (string $time) {
 it('updates a house with validation', function () {
     $house = createHouse(['vat_id' => 'DE123456789']);
 
-    $updated = app(UpdateHouse::class)->handle($house, ['city' => 'Berlin']);
+    $updated = app(UpdateHouse::class)->handle(houseActor(), $house, ['city' => 'Berlin']);
     expect($updated->fresh()->city)->toBe('Berlin')
         ->and($updated->fresh()->vat_id)->toBe('DE123456789');
 
-    expect(fn () => app(UpdateHouse::class)->handle($house, ['vat_id' => 'bad']))
+    expect(fn () => app(UpdateHouse::class)->handle(houseActor(), $house, ['vat_id' => 'bad']))
         ->toThrow(ValidationException::class);
     expect($house->fresh()->vat_id)->toBe('DE123456789');
 });
@@ -97,11 +103,11 @@ it('deactivates without touching the database and reactivates', function () {
     config(['pms.auto_provision' => true]);
     $house = createHouse();
 
-    app(SetHouseActive::class)->handle($house, false);
+    app(SetHouseActive::class)->handle(houseActor(), $house, false);
     expect($house->fresh()->is_active)->toBeFalse()
         ->and(app(HouseDatabase::class)->exists($house))->toBeTrue();
 
-    app(SetHouseActive::class)->handle($house, true);
+    app(SetHouseActive::class)->handle(houseActor(), $house, true);
     expect($house->fresh()->is_active)->toBeTrue();
 });
 
@@ -110,7 +116,7 @@ it('provisions a missing database on activation', function () {
     expect(app(HouseDatabase::class)->exists($house))->toBeFalse();
 
     config(['pms.auto_provision' => true]);
-    app(SetHouseActive::class)->handle($house, true);
+    app(SetHouseActive::class)->handle(houseActor(), $house, true);
 
     expect(app(HouseDatabase::class)->exists($house))->toBeTrue()
         ->and($house->fresh()->is_active)->toBeTrue();
@@ -119,7 +125,7 @@ it('provisions a missing database on activation', function () {
 it('only flips the flag on activation when auto_provision is off', function () {
     $house = createHouse(['is_active' => false]);
 
-    app(SetHouseActive::class)->handle($house, true);
+    app(SetHouseActive::class)->handle(houseActor(), $house, true);
 
     expect($house->fresh()->is_active)->toBeTrue()
         ->and(app(HouseDatabase::class)->exists($house))->toBeFalse();
