@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\V1\HouseController;
+use App\Http\Controllers\Api\V1\HouseUserController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Middleware\LogTokenAccess;
 use App\Http\Middleware\ResolveApiHouse;
@@ -17,13 +19,18 @@ Route::prefix('v1')
     ->group(function () {
         Route::get('me', MeController::class);
 
-        // Hausgebundene Routen.
-        Route::middleware(ResolveApiHouse::class)->group(function () {
-            Route::get('houses/current', fn () => new HouseResource(app(CurrentHouse::class)->house));
-        });
-
         // IDs sind reine Zahlen ohne Modellbindung: die Actions prüfen das Recht vor der Auflösung.
         $number = '[0-9]{1,18}';
+
+        // Hausgebundene Routen.
+        Route::middleware(ResolveApiHouse::class)->group(function () use ($number) {
+            Route::get('houses/current', fn () => new HouseResource(app(CurrentHouse::class)->house));
+
+            Route::get('house-users', [HouseUserController::class, 'index']);
+            Route::get('house-users/{id}/rights', [HouseUserController::class, 'rights'])->where('id', $number);
+            // Rollenvorlagen sind nur lesbar.
+            Route::get('roles', [RoleController::class, 'index']);
+        });
 
         Route::get('houses', [HouseController::class, 'index']);
         Route::post('houses', [HouseController::class, 'store']);

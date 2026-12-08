@@ -3,6 +3,7 @@
 use App\Models\AccessRole;
 use App\Models\House;
 use App\Models\User;
+use App\Services\HouseDatabase;
 use App\Support\Rights\PermissionCatalog;
 use Illuminate\Support\Facades\DB;
 
@@ -11,6 +12,8 @@ beforeEach(function () {
 
     $this->house = House::factory()->create();
     $this->other = House::factory()->create();
+    // Hausgebundene Routen verbinden die Haus-Datenbank.
+    app(HouseDatabase::class)->create($this->house);
     $this->clerk = AccessRole::factory()->withPermissions(['audit.view'])->create();
     $this->foreign = AccessRole::factory()->create();
     $this->viewer = AccessRole::factory()->withPermissions(['users.view'])->create();
