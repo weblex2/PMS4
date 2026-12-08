@@ -1,0 +1,61 @@
+<?php
+
+use App\Mcp\Servers\PmsServer;
+use App\Mcp\Tools\Houses\CreateHouse;
+use App\Mcp\Tools\Houses\GetHouse;
+use App\Mcp\Tools\Houses\ListHouses;
+use App\Mcp\Tools\Houses\SetHouseActive;
+use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\Rights\GetUserRights;
+use App\Mcp\Tools\Rights\ListHouseUsers;
+use App\Mcp\Tools\Rights\ListRoles;
+use App\Mcp\Tools\Rights\SetUserRight;
+use App\Mcp\Tools\Rights\SetUserRoles;
+use App\Mcp\Tools\Users\CreateUser;
+use App\Mcp\Tools\Users\GetUser;
+use App\Mcp\Tools\Users\ListUsers;
+use App\Mcp\Tools\Users\SetUserActive;
+use App\Mcp\Tools\Users\UpdateUser;
+use App\Mcp\Tools\Users\Whoami;
+use Illuminate\Support\Facades\Route;
+
+/** Jede neue api/v1-Route braucht hier eine Zeile (siehe .planning/API-MCP-KONVENTION.md). */
+const PARITY = [
+    'GET me' => Whoami::class,
+    // Hauswahl: REST per X-House-Id, MCP per Argument; die Stammdaten liefert get-house.
+    'GET houses/current' => GetHouse::class,
+    'GET houses' => ListHouses::class,
+    'POST houses' => CreateHouse::class,
+    'GET houses/{id}' => GetHouse::class,
+    'PATCH houses/{id}' => UpdateHouse::class,
+    'PUT houses/{id}/active' => SetHouseActive::class,
+    'GET users' => ListUsers::class,
+    'POST users' => CreateUser::class,
+    'GET users/{id}' => GetUser::class,
+    'PATCH users/{id}' => UpdateUser::class,
+    'PUT users/{id}/active' => SetUserActive::class,
+    'GET house-users' => ListHouseUsers::class,
+    'GET house-users/{id}/rights' => GetUserRights::class,
+    'PUT house-users/{id}/roles' => SetUserRoles::class,
+    'PUT house-users/{id}/rights/{permission}' => SetUserRight::class,
+    'GET roles' => ListRoles::class,
+];
+
+function registeredTools(): array
+{
+    return (new ReflectionClass(PmsServer::class))->getDefaultProperties()['tools'];
+}
+
+it('ordnet jeder api/v1-Route ein Tool zu', function () {
+    $routes = collect(Route::getRoutes()->getRoutes())
+        ->filter(fn ($route) => str_starts_with($route->uri(), 'api/v1/'))
+        ->flatMap(fn ($route) => collect($route->methods())->reject(fn ($method) => $method === 'HEAD')
+            ->map(fn ($method) => $method.' '.substr($route->uri(), strlen('api/v1/'))));
+
+    expect($routes->sort()->values()->all())->toBe(collect(PARITY)->keys()->sort()->values()->all());
+});
+
+it('registriert genau die zugeordneten Tools', function () {
+    expect(collect(registeredTools())->sort()->values()->all())
+        ->toBe(collect(PARITY)->unique()->sort()->values()->all());
+});

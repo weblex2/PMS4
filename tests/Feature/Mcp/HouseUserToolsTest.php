@@ -41,8 +41,9 @@ function toolNames(User $user): array
     return array_column(mcpCall($token, 'tools/list')->assertOk()->json('result.tools'), 'name');
 }
 
-it('bietet Admins alle Tools an, anderen nur die lesenden, und kein Profil- oder Token-Tool', function () {
-    $read = ['whoami', 'list-houses', 'get-house'];
+it('bietet Admins alle Tools an, anderen ohne Admin-Tools, und kein Profil- oder Token-Tool', function () {
+    // Rechte-Tools sehen alle: was erlaubt ist, hängt am Haus.
+    $read = ['whoami', 'list-houses', 'get-house', 'list-house-users', 'get-user-rights', 'set-user-roles', 'set-user-right', 'list-roles'];
     $admin = ['create-house', 'update-house', 'set-house-active', 'list-users', 'get-user', 'create-user', 'update-user', 'set-user-active'];
 
     expect(toolNames($this->admin))->toEqualCanonicalizing([...$read, ...$admin])
