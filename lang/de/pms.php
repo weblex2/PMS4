@@ -2,6 +2,7 @@
 
 return [
     'nav' => [
+        'number_sequences' => 'Nummernkreise',
         'room_types' => 'Zimmertypen',
         'rooms' => 'Zimmer',
         'unit_blocks' => 'Sperren',
@@ -47,6 +48,9 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'number_sequences' => 'Nummernkreise',
+            'number_sequence_create' => 'Nummernkreis anlegen',
+            'number_sequence_edit' => 'Nummernkreis bearbeiten',
             'room_types' => 'Zimmertypen',
             'room_type_create' => 'Zimmertyp anlegen',
             'room_type_edit' => 'Zimmertyp bearbeiten',
@@ -740,5 +744,26 @@ return [
         'modal' => ['heading' => 'Sperre aufheben?', 'body' => 'Das Zimmer oder Bett ist danach in diesem Zeitraum wieder frei.', 'cancel' => 'Sperre behalten'],
         'notifications' => ['created' => 'Sperre angelegt', 'saved' => 'Sperre gespeichert', 'lifted' => 'Sperre aufgehoben'],
         'empty' => ['heading' => 'Keine Sperren', 'body' => 'Sperren Sie Zimmer oder Betten, die nicht belegt werden können.'],
+    ],
+    'number_sequence' => [
+        'model' => 'Nummernkreis',
+        'plural' => 'Nummernkreise',
+        'company_wide' => 'Firmenweit',
+        'example' => 'Beispielnummer',
+        'fields' => ['key' => 'Schlüssel', 'house_id' => 'Geltungsbereich', 'prefix' => 'Präfix', 'digits' => 'Stellen', 'start_value' => 'Startwert', 'reset' => 'Zählweise', 'gapless' => 'Lückenlos', 'is_active' => 'Aktiv'],
+        'resets' => ['never' => 'Fortlaufend', 'yearly' => 'Jährlich neu'],
+        'helper' => ['prefix' => 'Platzhalter {YEAR} und {YY}. Häuser mit gleichem Präfix erzeugen gleich aussehende Nummern.'],
+        'errors' => [
+            'unknown_house' => 'Dieses Haus gibt es nicht.',
+            'year_required' => 'Bei jährlichem Neubeginn muss das Präfix {YEAR} oder {YY} enthalten.',
+            'gapless_required' => 'Rechnung und Storno sind immer lückenlos.',
+            'issued_locked' => 'Es wurden bereits Nummern vergeben; dieses Feld ist gesperrt.',
+            'issued_delete' => 'Es wurden bereits Nummern vergeben; der Kreis kann nicht gelöscht werden.',
+            'company_issued' => 'Der firmenweite Kreis hat bereits Nummern vergeben; ein Haus-Kreis ist nicht möglich.',
+            'house_issued' => 'Ein Haus-Kreis hat bereits Nummern vergeben; ein firmenweiter Kreis ist nicht möglich.',
+            'fallback_to_company' => 'Solange ein firmenweiter Kreis aktiv ist, kann dieser Haus-Kreis nicht deaktiviert werden.',
+        ],
+        'actions' => ['create' => 'Nummernkreis anlegen', 'submit' => 'Anlegen', 'save' => 'Nummernkreis speichern', 'delete' => 'Löschen'],
+        'notifications' => ['created' => 'Nummernkreis angelegt', 'saved' => 'Nummernkreis gespeichert', 'deleted' => 'Nummernkreis gelöscht'],
     ],
 ];

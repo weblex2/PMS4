@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 /** Definition eines Nummernkreises (zentral). Die Zählerstände stehen in number_counters. */
 class NumberSequence extends Model
@@ -19,6 +20,15 @@ class NumberSequence extends Model
         'gapless' => 'boolean',
         'is_active' => 'boolean',
     ];
+
+    /** Rechnung und Storno sind immer lückenlos (D-08). */
+    public const GAPLESS_KEYS = ['invoice', 'storno'];
+
+    /** "Vergeben" heißt: es gibt einen Zählerstand. */
+    public function hasIssuedNumbers(): bool
+    {
+        return DB::table('number_counters')->where('number_sequence_id', $this->id)->exists();
+    }
 
     /** Aktive Definition des Hauses, sonst die aktive firmenweite (house_id 0). */
     public static function resolve(string $key, int $houseId): self

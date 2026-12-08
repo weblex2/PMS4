@@ -2,6 +2,7 @@
 
 return [
     'nav' => [
+        'number_sequences' => 'Number ranges',
         'room_types' => 'Room types',
         'rooms' => 'Rooms',
         'unit_blocks' => 'Blocks',
@@ -47,6 +48,9 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'number_sequences' => 'Number ranges',
+            'number_sequence_create' => 'Create number range',
+            'number_sequence_edit' => 'Edit number range',
             'room_types' => 'Room types',
             'room_type_create' => 'Create room type',
             'room_type_edit' => 'Edit room type',
@@ -740,5 +744,26 @@ return [
         'modal' => ['heading' => 'Lift block?', 'body' => 'The room or bed is then free again in this period.', 'cancel' => 'Keep block'],
         'notifications' => ['created' => 'Block created', 'saved' => 'Block saved', 'lifted' => 'Block lifted'],
         'empty' => ['heading' => 'No blocks', 'body' => 'Block rooms or beds that cannot be occupied.'],
+    ],
+    'number_sequence' => [
+        'model' => 'Number range',
+        'plural' => 'Number ranges',
+        'company_wide' => 'Company-wide',
+        'example' => 'Example number',
+        'fields' => ['key' => 'Key', 'house_id' => 'Scope', 'prefix' => 'Prefix', 'digits' => 'Digits', 'start_value' => 'Start value', 'reset' => 'Counting', 'gapless' => 'Gapless', 'is_active' => 'Active'],
+        'resets' => ['never' => 'Continuous', 'yearly' => 'Restarts yearly'],
+        'helper' => ['prefix' => 'Placeholders {YEAR} and {YY}. Houses with the same prefix produce identical looking numbers.'],
+        'errors' => [
+            'unknown_house' => 'This house does not exist.',
+            'year_required' => 'A yearly range needs {YEAR} or {YY} in the prefix.',
+            'gapless_required' => 'Invoice and cancellation numbers are always gapless.',
+            'issued_locked' => 'Numbers have already been issued; this field is locked.',
+            'issued_delete' => 'Numbers have already been issued; the range cannot be deleted.',
+            'company_issued' => 'The company-wide range has already issued numbers; a house range is not possible.',
+            'house_issued' => 'A house range has already issued numbers; a company-wide range is not possible.',
+            'fallback_to_company' => 'This house range cannot be deactivated while a company-wide range is active.',
+        ],
+        'actions' => ['create' => 'Create number range', 'submit' => 'Create', 'save' => 'Save number range', 'delete' => 'Delete'],
+        'notifications' => ['created' => 'Number range created', 'saved' => 'Number range saved', 'deleted' => 'Number range deleted'],
     ],
 ];

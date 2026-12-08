@@ -2,11 +2,12 @@
 
 namespace App\Actions\Houses;
 
+use App\Actions\Numbering\SeedHouseNumberSequences;
 use App\Models\House;
 use App\Services\HouseDatabase;
 
 /**
- * Legt die Haus-DB an (falls nötig) und migriert sie. Idempotent, löscht nie etwas (D-10).
+ * Legt die Haus-DB an (falls nötig), migriert sie und belegt die Nummernkreise vor. Idempotent, löscht nie etwas (D-10).
  *
  * Gemeinsame Fachlogik für Observer, Filament, API und MCP (D-R14).
  *
@@ -15,7 +16,10 @@ use App\Services\HouseDatabase;
  */
 final class ProvisionHouseDatabase
 {
-    public function __construct(private readonly HouseDatabase $houseDatabase) {}
+    public function __construct(
+        private readonly HouseDatabase $houseDatabase,
+        private readonly SeedHouseNumberSequences $seedNumberSequences,
+    ) {}
 
     public function handle(House $house): void
     {
@@ -24,5 +28,6 @@ final class ProvisionHouseDatabase
         }
 
         $this->houseDatabase->migrate($house);
+        $this->seedNumberSequences->handle($house);
     }
 }
