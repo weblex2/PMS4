@@ -117,7 +117,18 @@ Plans:
   4. Der MCP-Server (`laravel/mcp`) bietet Tools für Häuser, Benutzer und Hauswahl, die dieselben Actions aufrufen wie Filament und REST-API, mit denselben Rechten
   5. API- und MCP-Zugriffe (Benutzer, Token, Aktion) stehen im Audit-Log; ein Rate-Limit begrenzt Aufrufe pro Token (Test: Überschreitung ergibt 429)
 
-**Plans**: TBD
+**Plans:** 8 plans
+
+Plans:
+
+- [ ] 02-01-PLAN.md — Admin-Prüfungen in Actions, Leselogik aus Filament (Wave 1)
+- [ ] 02-02-PLAN.md — Pakete, geschützte Doku, Sanctum, Live-Migration (Wave 2)
+- [ ] 02-03-PLAN.md — Token-Actions und Token-Seite (Wave 3)
+- [ ] 02-04-PLAN.md — API-Gerüst: HTTPS-Schranke, Fehlerformat, Hauswahl, Audit, Limit (Wave 4)
+- [ ] 02-05-PLAN.md — Häuser- und Benutzer-Endpunkte (Wave 5)
+- [ ] 02-06-PLAN.md — Rollen- und Rechte-Endpunkte (Wave 6)
+- [ ] 02-07-PLAN.md — MCP-Server, Tools, Parität (Wave 7)
+- [ ] 02-08-PLAN.md — OpenAPI-Doku und Abnahme (Wave 8)
 
 ### Phase 3: Stammdaten & Inventar
 
@@ -277,7 +288,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fundament | 20/20 | Complete    | 2026-12-07 |
-| 2. API & MCP-Grundlage | 0/TBD | Not started | - |
+| 2. API & MCP-Grundlage | 0/8 | Not started | - |
 | 3. Stammdaten & Inventar | 0/TBD | Not started | - |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
 | 5. Reservierungen & Gäste | 0/TBD | Not started | - |
