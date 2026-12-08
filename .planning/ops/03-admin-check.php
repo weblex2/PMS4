@@ -16,14 +16,20 @@ $kernel = $app->make(Kernel::class);
 $kernel->bootstrap();
 config(['session.driver' => 'array', 'cache.default' => 'array']);
 
-$get = function (string $path, ?User $user = null) use ($kernel): int {
+$body = '';
+$get = function (string $path, ?User $user = null, ?int $houseId = null) use ($kernel, &$body): int {
     auth()->forgetGuards();
     app('session')->driver()->flush();
     if ($user) {
         auth()->guard('web')->setUser($user);
     }
+    if ($houseId) {
+        app('session')->driver()->put('house_id', $houseId);
+    }
+    $response = $kernel->handle(Request::create('http://localhost'.$path));
+    $body = (string) $response->getContent();
 
-    return $kernel->handle(Request::create('http://localhost'.$path))->getStatusCode();
+    return $response->getStatusCode();
 };
 
 $failed = false;
@@ -49,11 +55,10 @@ try {
         $paths[] = '/admin/roles';
     }
     $uris = collect(Route::getRoutes())->map(fn ($route) => $route->uri());
-    foreach (['amenities', 'room-types', 'rooms', 'unit-blocks', 'tax-rates', 'meal-types', 'guest-categories',
-        'article-groups', 'articles', 'number-sequences'] as $page) {
-        if ($uris->contains("admin/{$page}")) {
-            $paths[] = "/admin/{$page}";
-        }
+    $masterData = array_values(array_filter(['amenities', 'room-types', 'rooms', 'unit-blocks', 'tax-rates', 'meal-types',
+        'guest-categories', 'article-groups', 'articles', 'number-sequences'], fn ($page) => $uris->contains("admin/{$page}")));
+    foreach ($masterData as $page) {
+        $paths[] = "/admin/{$page}";
     }
 
     foreach ($admins as $admin) {
@@ -67,6 +72,31 @@ try {
         }
         echo "Benutzer {$admin->id}: Häuser {$houses}, ".implode(', ', $results).', '.($ok ? 'OK' : 'FEHLER')."\n";
         $failed = $failed || ! $ok;
+
+        // Anlegen- und Bearbeiten-Seiten je Haus; Bearbeiten nur, wenn die Liste einen Eintrag verlinkt.
+        foreach (app(AccessibleHouses::class)->forUser($admin) as $house) {
+            $count = ['create' => 0, 'edit' => 0];
+            $empty = $bad = [];
+            foreach ($masterData as $page) {
+                $list = $get("/admin/{$page}", $admin, $house->id);
+                $edit = preg_match("#/admin/{$page}/(\d+)/edit#", $body, $m) ? "/admin/{$page}/{$m[1]}/edit" : null;
+                if ($list !== 200) {
+                    $bad[] = "/admin/{$page} {$list}";
+                }
+                if (! $edit) {
+                    $empty[] = $page;
+                }
+                foreach (array_filter(['create' => "/admin/{$page}/create", 'edit' => $edit]) as $kind => $path) {
+                    $status = $get($path, $admin, $house->id);
+                    $count[$kind]++;
+                    if ($status !== 200) {
+                        $bad[] = "{$path} {$status}";
+                    }
+                }
+            }
+            echo "  Haus {$house->id}: anlegen {$count['create']}, bearbeiten {$count['edit']}, ohne Eintrag: ".(implode(' ', $empty) ?: '-').', '.($bad ? 'FEHLER '.implode(', ', $bad) : 'OK')."\n";
+            $failed = $failed || $bad !== [];
+        }
     }
 } catch (Throwable $e) {
     echo 'FEHLER: '.$e::class."\n";
