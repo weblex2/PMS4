@@ -6,6 +6,8 @@ use App\Mcp\Tools\Houses\GetHouse;
 use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\MasterData\ListAmenities;
+use App\Mcp\Tools\MasterData\SaveAmenity;
 use App\Mcp\Tools\Rights\GetUserRights;
 use App\Mcp\Tools\Rights\ListHouseUsers;
 use App\Mcp\Tools\Rights\ListRoles;
@@ -39,6 +41,9 @@ const PARITY = [
     'PUT house-users/{id}/roles' => SetUserRoles::class,
     'PUT house-users/{id}/rights/{permission}' => SetUserRight::class,
     'GET roles' => ListRoles::class,
+    'GET amenities' => ListAmenities::class,
+    'POST amenities' => SaveAmenity::class,
+    'PATCH amenities/{id}' => SaveAmenity::class,
 ];
 
 function registeredTools(): array

@@ -2,6 +2,9 @@
 
 use App\Actions\MasterData\ListAmenities;
 use App\Actions\MasterData\SaveAmenity;
+use App\Mcp\Servers\PmsServer;
+use App\Mcp\Tools\MasterData\ListAmenities as ListAmenitiesTool;
+use App\Mcp\Tools\MasterData\SaveAmenity as SaveAmenityTool;
 use App\Models\AccessRole;
 use App\Models\House\Amenity;
 use App\Models\User;
@@ -110,4 +113,34 @@ it('refuses a foreign house and resolves ids only after the right check', functi
     amenityApi($this->actor, 'GET', 'amenities', houseId: $foreign->id)->assertForbidden();
     amenityApi($viewer, 'PATCH', 'amenities/999999', ['name_en' => 'x'])->assertForbidden();
     amenityApi($this->actor, 'PATCH', 'amenities/999999', ['name_en' => 'x'])->assertNotFound();
+});
+
+function amenityTool(User $user, string $tool, array $arguments = [])
+{
+    return PmsServer::actingAs($user)->tool($tool, ['house_id' => test()->house->id] + $arguments);
+}
+
+it('lists amenities via MCP with the view right only', function () {
+    ($this->save)(['name_de' => 'Balkon', 'name_en' => 'Balcony']);
+    $viewer = User::factory()->withRoleIn($this->house, startRole('Rezeption'))->create();
+
+    amenityTool($viewer, ListAmenitiesTool::class)->assertOk()->assertSee('Balkon');
+    amenityTool(userWithoutMasterData(), ListAmenitiesTool::class)->assertHasErrors();
+});
+
+it('saves via MCP with the manage right only and changes only sent fields', function () {
+    $viewer = User::factory()->withRoleIn($this->house, startRole('Rezeption'))->create();
+    $data = ['name_de' => 'Balkon', 'name_en' => 'Balcony', 'is_active' => false];
+
+    amenityTool($viewer, SaveAmenityTool::class, $data)->assertHasErrors();
+    expect(Amenity::query()->count())->toBe(0);
+
+    amenityTool($this->actor, SaveAmenityTool::class, $data)->assertOk();
+    $id = Amenity::query()->sole()->id;
+
+    amenityTool($viewer, SaveAmenityTool::class, ['id' => $id, 'name_en' => 'Nope'])->assertHasErrors();
+    amenityTool($this->actor, SaveAmenityTool::class, ['id' => $id, 'name_en' => 'Terrace'])->assertOk();
+
+    expect(Amenity::query()->sole()->only(['name_de', 'name_en', 'is_active']))
+        ->toBe(['name_de' => 'Balkon', 'name_en' => 'Terrace', 'is_active' => false]);
 });
