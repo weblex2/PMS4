@@ -25,8 +25,8 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [x] **API-05**: API- und MCP-Zugriffe werden mit Benutzer/Token im Audit-Log protokolliert
 - [x] **API-06**: Rate-Limit pro Token
 - [x] **MCP-01**: MCP-Server mit offiziellem `laravel/mcp` (Version bei Einführung prüfen), Auth über dieselben Tokens
-- [ ] **MCP-02**: MCP-Tools für Phase-1-Funktionen (Häuser, Benutzer, Hauswahl); Tools rufen dieselben Actions wie Filament und REST-API
-- [ ] **MCP-03**: Querschnitt ab Phase 3: Jede Phase liefert ihre Funktionen auch als REST-Endpunkt und MCP-Tool mit gleichen Rechten (Abnahme je Phase; Fachlogik in Actions, keine Logik in Filament-Resources)
+- [x] **MCP-02**: MCP-Tools für Phase-1-Funktionen (Häuser, Benutzer, Hauswahl); Tools rufen dieselben Actions wie Filament und REST-API
+- [x] **MCP-03**: Querschnitt ab Phase 3: Jede Phase liefert ihre Funktionen auch als REST-Endpunkt und MCP-Tool mit gleichen Rechten (Abnahme je Phase; Fachlogik in Actions, keine Logik in Filament-Resources)
 
 ### Mehrsprachigkeit
 
@@ -215,8 +215,8 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | API-05 | Phase 2 | Complete |
 | API-06 | Phase 2 | Complete |
 | MCP-01 | Phase 2 | Complete |
-| MCP-02 | Phase 2 | Pending |
-| MCP-03 | Phase 2 | Pending |
+| MCP-02 | Phase 2 | Complete |
+| MCP-03 | Phase 2 | Complete |
 | INV-01 | Phase 3 | Pending |
 | INV-02 | Phase 3 | Pending |
 | INV-03 | Phase 3 | Pending |
