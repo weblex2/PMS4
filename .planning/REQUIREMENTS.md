@@ -59,7 +59,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 ### Stammdaten
 
 - [x] **MD-01**: Steuersätze je Haus pflegbar (Bezeichnung, Satz; Vorbelegung 7 %/19 %, fachlich ungeprüft)
-- [ ] **MD-02**: Verpflegungsarten pflegbar (Frühstück, Lunchpaket, Mittag, Abend, Halbpension, Vollpension)
+- [x] **MD-02**: Verpflegungsarten pflegbar (Frühstück, Lunchpaket, Mittag, Abend, Halbpension, Vollpension)
 - [x] **MD-03**: Gästekategorien pflegbar (Schüler, Lehrer, Begleiter, Erwachsene, Familie) mit Kennzeichen für Begleitpersonen (Grundlage für Preis und Gruppen-Zimmerbelegung)
 - [ ] **MD-04**: Artikelstamm pflegbar (Name, Artikelgruppe, Einheit, Steuersatz); Detailumfang hängt an ACC-01 (**Detailklärung mit Alex vor Phase-Planung nötig**). Haus-Stammdaten selbst: HOUSE-01 (Phase 1)
 - [ ] **NUM-01**: Nummernkreise konfigurierbar (Präfix, Startwert, Stellen, Geltungsbereich `house` | `shared` firmenweit); Definition und Zähler zentral, atomare Vergabe per Row-Lock (D-R13)
@@ -262,7 +262,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | AUTH-05 | Phase 01.1 | Complete |
 | AUTH-06 | Phase 01.1 | Complete |
 | MD-01 | Phase 3 | Complete |
-| MD-02 | Phase 3 | Pending |
+| MD-02 | Phase 3 | Complete |
 | MD-03 | Phase 3 | Complete |
 | MD-04 | Phase 3 | Pending |
 | NUM-01 | Phase 3 | Pending |
