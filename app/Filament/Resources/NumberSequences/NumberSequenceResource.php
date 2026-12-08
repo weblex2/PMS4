@@ -151,6 +151,10 @@ class NumberSequenceResource extends Resource
                     ->label(__('pms.number_sequence.actions.delete'))
                     ->color('danger')
                     ->requiresConfirmation()
+                    ->modalHeading(__('pms.number_sequence.modal.heading'))
+                    ->modalDescription(__('pms.number_sequence.modal.body'))
+                    ->modalSubmitActionLabel(__('pms.number_sequence.actions.delete'))
+                    ->modalCancelActionLabel(__('pms.number_sequence.modal.cancel'))
                     ->visible(fn (NumberSequence $record): bool => ! $record->hasIssuedNumbers())
                     ->authorize(fn (NumberSequence $record): bool => self::canDelete($record))
                     ->action(function (NumberSequence $record) {

@@ -30,6 +30,9 @@ use App\Mcp\Tools\MasterData\SaveGuestCategory;
 use App\Mcp\Tools\MasterData\SaveMealType;
 use App\Mcp\Tools\MasterData\SaveTaxRate;
 use App\Mcp\Tools\MasterData\SetTaxRateValue;
+use App\Mcp\Tools\Numbering\DeleteNumberSequence;
+use App\Mcp\Tools\Numbering\ListNumberSequences;
+use App\Mcp\Tools\Numbering\SaveNumberSequence;
 use App\Mcp\Tools\Rights\GetUserRights;
 use App\Mcp\Tools\Rights\ListHouseUsers;
 use App\Mcp\Tools\Rights\ListRoles;
@@ -96,6 +99,10 @@ const PARITY = [
     'POST unit-blocks' => SaveUnitBlock::class,
     'PATCH unit-blocks/{id}' => SaveUnitBlock::class,
     'DELETE unit-blocks/{id}' => DeleteUnitBlock::class,
+    'GET number-sequences' => ListNumberSequences::class,
+    'POST number-sequences' => SaveNumberSequence::class,
+    'PATCH number-sequences/{id}' => SaveNumberSequence::class,
+    'DELETE number-sequences/{id}' => DeleteNumberSequence::class,
 ];
 
 function registeredTools(): array

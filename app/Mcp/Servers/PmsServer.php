@@ -31,6 +31,9 @@ use App\Mcp\Tools\MasterData\SaveGuestCategory;
 use App\Mcp\Tools\MasterData\SaveMealType;
 use App\Mcp\Tools\MasterData\SaveTaxRate;
 use App\Mcp\Tools\MasterData\SetTaxRateValue;
+use App\Mcp\Tools\Numbering\DeleteNumberSequence;
+use App\Mcp\Tools\Numbering\ListNumberSequences;
+use App\Mcp\Tools\Numbering\SaveNumberSequence;
 use App\Mcp\Tools\Rights\GetUserRights;
 use App\Mcp\Tools\Rights\ListHouseUsers;
 use App\Mcp\Tools\Rights\ListRoles;
@@ -99,5 +102,8 @@ class PmsServer extends Server
         AddBed::class,
         ListUnits::class,
         UpdateUnit::class,
+        ListNumberSequences::class,
+        SaveNumberSequence::class,
+        DeleteNumberSequence::class,
     ];
 }

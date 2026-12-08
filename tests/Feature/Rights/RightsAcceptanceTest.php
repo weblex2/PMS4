@@ -38,7 +38,7 @@ function memberWith(array $permissions): User
 }
 
 it('shows admins the whole administration menu', function () {
-    expect(rightsMenu($this->admin))->toEqualCanonicalizing(['Dashboard', 'Häuser', 'Benutzer', 'Rollen', 'Benutzerrechte']);
+    expect(rightsMenu($this->admin))->toEqualCanonicalizing(['Dashboard', 'Häuser', 'Benutzer', 'Rollen', 'Benutzerrechte', 'Nummernkreise']);
 });
 
 it('shows a user without rights only the dashboard', function () {

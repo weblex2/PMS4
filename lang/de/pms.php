@@ -763,6 +763,7 @@ return [
             'house_issued' => 'Ein Haus-Kreis hat bereits Nummern vergeben; ein firmenweiter Kreis ist nicht möglich.',
             'fallback_to_company' => 'Solange ein firmenweiter Kreis aktiv ist, kann dieser Haus-Kreis nicht deaktiviert werden.',
         ],
+        'modal' => ['heading' => 'Nummernkreis löschen?', 'body' => 'Der Kreis hat noch keine Nummer vergeben und wird entfernt.', 'cancel' => 'Nummernkreis behalten'],
         'actions' => ['create' => 'Nummernkreis anlegen', 'submit' => 'Anlegen', 'save' => 'Nummernkreis speichern', 'delete' => 'Löschen'],
         'notifications' => ['created' => 'Nummernkreis angelegt', 'saved' => 'Nummernkreis gespeichert', 'deleted' => 'Nummernkreis gelöscht'],
     ],

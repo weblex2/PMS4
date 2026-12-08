@@ -260,7 +260,7 @@ it('lehnt den Geltungsbereich-Wechsel auch per REST und MCP ab', function () {
     $other = newSequence(['key' => 'coupon']);
 
     apiSend('PATCH', adminToken(), "number-sequences/{$other->id}", ['key' => 'voucher', 'house_id' => $this->house->id])
-        ->assertUnprocessable()->assertJsonValidationErrors('house_id');
+        ->assertUnprocessable()->assertJsonStructure(['error' => ['details' => ['house_id']]]);
     PmsServer::actingAs($this->admin)
         ->tool(SaveTool::class, ['id' => $other->id, 'key' => 'voucher', 'house_id' => $this->house->id])
         ->assertHasErrors();

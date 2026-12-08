@@ -763,6 +763,7 @@ return [
             'house_issued' => 'A house range has already issued numbers; a company-wide range is not possible.',
             'fallback_to_company' => 'This house range cannot be deactivated while a company-wide range is active.',
         ],
+        'modal' => ['heading' => 'Delete number range?', 'body' => 'The range has not issued a number yet and will be removed.', 'cancel' => 'Keep number range'],
         'actions' => ['create' => 'Create number range', 'submit' => 'Create', 'save' => 'Save number range', 'delete' => 'Delete'],
         'notifications' => ['created' => 'Number range created', 'saved' => 'Number range saved', 'deleted' => 'Number range deleted'],
     ],

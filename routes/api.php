@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\HouseUserController;
 use App\Http\Controllers\Api\V1\MealTypeController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\NumberSequenceController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\RoomTypeController;
@@ -86,6 +87,12 @@ Route::prefix('v1')
         Route::get('houses/{id}', [HouseController::class, 'show'])->where('id', $number);
         Route::patch('houses/{id}', [HouseController::class, 'update'])->where('id', $number);
         Route::put('houses/{id}/active', [HouseController::class, 'setActive'])->where('id', $number);
+
+        // Zentrale Nummernkreise (nur Admin).
+        Route::get('number-sequences', [NumberSequenceController::class, 'index']);
+        Route::post('number-sequences', [NumberSequenceController::class, 'store']);
+        Route::patch('number-sequences/{id}', [NumberSequenceController::class, 'update'])->where('id', $number);
+        Route::delete('number-sequences/{id}', [NumberSequenceController::class, 'destroy'])->where('id', $number);
 
         Route::get('users', [UserController::class, 'index']);
         Route::post('users', [UserController::class, 'store']);
