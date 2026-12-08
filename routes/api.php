@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AmenityController;
 use App\Http\Controllers\Api\V1\GuestCategoryController;
 use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\HouseUserController;
+use App\Http\Controllers\Api\V1\MealTypeController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\RoomController;
@@ -49,6 +50,9 @@ Route::prefix('v1')
             Route::get('guest-categories', [GuestCategoryController::class, 'index']);
             Route::post('guest-categories', [GuestCategoryController::class, 'store']);
             Route::patch('guest-categories/{id}', [GuestCategoryController::class, 'update'])->where('id', $number);
+            Route::get('meal-types', [MealTypeController::class, 'index']);
+            Route::post('meal-types', [MealTypeController::class, 'store']);
+            Route::patch('meal-types/{id}', [MealTypeController::class, 'update'])->where('id', $number);
             Route::get('amenities', [AmenityController::class, 'index']);
             Route::post('amenities', [AmenityController::class, 'store']);
             Route::patch('amenities/{id}', [AmenityController::class, 'update'])->where('id', $number);
