@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\Auditable;
+use Illuminate\Database\Eloquent\Model;
+
+/** Definition eines Nummernkreises (zentral). Die Zählerstände stehen in number_counters. */
+class NumberSequence extends Model
+{
+    use Auditable;
+
+    protected $fillable = ['key', 'house_id', 'prefix', 'start_value', 'digits', 'reset', 'gapless', 'is_active'];
+
+    protected $casts = [
+        'house_id' => 'integer',
+        'start_value' => 'integer',
+        'digits' => 'integer',
+        'gapless' => 'boolean',
+        'is_active' => 'boolean',
+    ];
+
+    /** Aktive Definition des Hauses, sonst die aktive firmenweite (house_id 0). */
+    public static function resolve(string $key, int $houseId): self
+    {
+        return self::query()
+            ->where('key', $key)
+            ->whereIn('house_id', [$houseId, 0])
+            ->where('is_active', true)
+            ->orderByDesc('house_id')
+            ->firstOrFail();
+    }
+}
