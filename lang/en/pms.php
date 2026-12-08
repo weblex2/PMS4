@@ -15,6 +15,8 @@ return [
         'label' => 'Administrator',
     ],
     'common' => [
+        'name_de' => 'Name (German)',
+        'name_en' => 'Name (English)',
         'back_to_list' => 'Back to list',
         'active' => 'Active',
         'inactive' => 'Inactive',
