@@ -2,9 +2,16 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\ResolveApiHouse;
 use App\Models\House;
 use App\Observers\HouseObserver;
 use App\Support\CurrentHouse;
+use Dedoc\Scramble\Scramble;
+use Dedoc\Scramble\Support\Generator\Operation;
+use Dedoc\Scramble\Support\Generator\Parameter;
+use Dedoc\Scramble\Support\Generator\Schema;
+use Dedoc\Scramble\Support\Generator\Types\IntegerType;
+use Dedoc\Scramble\Support\RouteInfo;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -27,6 +34,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         House::observe(HouseObserver::class);
+
+        // Doku: hausgebundene Operationen verlangen die Kopfzeile X-House-Id.
+        Scramble::configure()->withOperationTransformers(function (Operation $operation, RouteInfo $routeInfo): void {
+            if (in_array(ResolveApiHouse::class, $routeInfo->route->gatherMiddleware(), true)) {
+                $operation->addParameters([
+                    Parameter::make('X-House-Id', 'header')
+                        ->setSchema(Schema::fromType(new IntegerType))
+                        ->required(true),
+                ]);
+            }
+        });
 
         RateLimiter::for('pms-token', fn (Request $request) => Limit::perMinute((int) config('pms.api_rate_limit'))
             ->by($request->user()?->currentAccessToken()?->getKey() ?? $request->ip()));

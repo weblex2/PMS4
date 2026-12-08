@@ -11,6 +11,7 @@ use App\Http\Middleware\ResolveApiHouse;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 use App\Support\Rights\PermissionCatalog;
+use Dedoc\Scramble\Attributes\BodyParameter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -54,6 +55,7 @@ class HouseUserController extends Controller
         return $this->rightsOf($request->user(), $target, $houseId);
     }
 
+    #[BodyParameter('effect', type: 'string|null', required: true)]
     public function setRight(Request $request, SetUserHouseRight $set, int $id, string $permission): JsonResponse
     {
         $houseId = $this->houseId($request);

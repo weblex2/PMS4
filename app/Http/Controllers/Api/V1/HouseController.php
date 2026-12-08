@@ -9,6 +9,7 @@ use App\Actions\Houses\UpdateHouse;
 use App\Actions\Houses\VisibleHouses;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\HouseResource;
+use Dedoc\Scramble\Attributes\BodyParameter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
@@ -26,6 +27,18 @@ class HouseController extends Controller
         return new HouseResource($this->houses->find($request->user(), $id));
     }
 
+    #[BodyParameter('name', type: 'string', required: true)]
+    #[BodyParameter('street', type: 'string', required: false)]
+    #[BodyParameter('zip', type: 'string', required: false)]
+    #[BodyParameter('city', type: 'string', required: false)]
+    #[BodyParameter('country', type: 'string', required: false)]
+    #[BodyParameter('tax_number', type: 'string', required: false)]
+    #[BodyParameter('vat_id', type: 'string', required: false)]
+    #[BodyParameter('currency', type: 'string', required: false)]
+    #[BodyParameter('timezone', type: 'string', required: false)]
+    #[BodyParameter('check_in_time', type: 'string', required: false)]
+    #[BodyParameter('check_out_time', type: 'string', required: false)]
+    #[BodyParameter('is_active', type: 'boolean', required: false)]
     public function store(Request $request, CreateHouse $create): HouseResource
     {
         RemoteHouseInput::assertAllowed($request->all());
@@ -33,6 +46,18 @@ class HouseController extends Controller
         return new HouseResource($create->handle($request->user(), $request->all())->refresh());
     }
 
+    #[BodyParameter('name', type: 'string', required: false)]
+    #[BodyParameter('street', type: 'string', required: false)]
+    #[BodyParameter('zip', type: 'string', required: false)]
+    #[BodyParameter('city', type: 'string', required: false)]
+    #[BodyParameter('country', type: 'string', required: false)]
+    #[BodyParameter('tax_number', type: 'string', required: false)]
+    #[BodyParameter('vat_id', type: 'string', required: false)]
+    #[BodyParameter('currency', type: 'string', required: false)]
+    #[BodyParameter('timezone', type: 'string', required: false)]
+    #[BodyParameter('check_in_time', type: 'string', required: false)]
+    #[BodyParameter('check_out_time', type: 'string', required: false)]
+    #[BodyParameter('is_active', type: 'boolean', required: false)]
     public function update(Request $request, UpdateHouse $update, int $id): HouseResource
     {
         $house = $this->houses->find($request->user(), $id);
