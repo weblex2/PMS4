@@ -34,3 +34,19 @@ function dropTestHouseDatabases(): void
     config(['database.connections.house.database' => null]);
     DB::purge('house');
 }
+
+/** API-Adresse; die Transport-Schranke lässt nur HTTPS durch (D-05). */
+function apiUrl(string $path = 'me'): string
+{
+    return 'https://localhost/api/v1/'.$path;
+}
+
+/** Ein API-Aufruf mit eigenem Token-Header; Guards vergessen, sonst bleibt der vorige Benutzer angemeldet. */
+function apiGet(?string $token, string $path = 'me', array $headers = [])
+{
+    app('auth')->forgetGuards();
+
+    $test = test()->flushHeaders();
+
+    return ($token ? $test->withToken($token) : $test)->getJson(apiUrl($path), $headers);
+}
