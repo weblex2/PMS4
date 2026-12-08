@@ -255,11 +255,11 @@ PHP 8.4.28, pcntl, MariaDB 10.11.19, Grants für `pms`, `pms_test`, `*_house_%` 
 | A4 | Deaktivieren statt Löschen | UX-Erwartung |
 | A5 | InnoDB-Lockverhalten, Trait-Hook-Reihenfolge, MCP-Paginierung wie beschrieben | durch Tests absichern |
 
-## Open Questions
-1. Sollen Startrollen (z. B. Rezeption: `masterdata.view`, `units.block`) vorbelegt werden? Empfehlung: nein, Alex vergibt selbst, oder kurz nachfragen.
-2. Debitor/Gast firmenweit oder je Haus vorbelegen (A3)?
-3. D-08: Steuerberater-Bestätigung steht aus; Lückenprotokoll (NUM-03) erst Phase 10.
-4. REQUIREMENTS MD-04 verlangt "Detailklärung vor Phase-Planung"; CONTEXT D-09/D-12/D-14 deckt das für den Stamm ab, "Artikelgruppe" und "Einheit" sind nicht entschieden. Empfehlung: Freitext bzw. kleine pflegbare Liste.
+## Open Questions (RESOLVED)
+1. Startrollen vorbelegen? RESOLVED: D-19.
+2. Debitor/Gast firmenweit oder je Haus (A3)? RESOLVED: D-20.
+3. D-08 Steuerberater-Bestätigung: RESOLVED für Phase 3 (D-08 gilt wie entschieden); die Bestätigung ist in die Abrechnungsphase (Phase 10, mit NUM-03) verschoben.
+4. Artikelgruppe und Einheit (MD-04): RESOLVED: D-22.
 
 ## Sources
 Primär: Codebasis (`HouseDatabase`, `HouseMigrate`, `EnterHouse`, Middleware, Rechte, Tests), `vendor` (PersistentMiddleware, ModelSynth, DatabaseRule), Live-Container lesend (DB-Liste, Tabellen, Grants, Versionen), Planungsdokumente. Keine Web-Recherche.

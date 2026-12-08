@@ -16,7 +16,7 @@ Der Satz "Haus-DBs nicht anfassen" ist für Phase 3 ersetzt: Haus-DBs werden aus
 ## C. Migrieren
 - Zentral: `php artisan migrate:status` zeigt genau die im Plan genannten Migrationen, dann `php artisan migrate --force`.
 - Haus: zuerst `house:migrate 1`, prüfen, dann `house:migrate` (alle). Exit 1 oder Abweichung: anhalten, Restore, Alex informieren. MariaDB-DDL ist nicht transaktional: bei Teilfehler die in diesem Schritt neu angelegten Tabellen gezielt entfernen und den Haus-Dump einspielen.
-- Danach Smoke-Test und Admin-Prüfung (`.planning/ops/01.1-admin-check.php`, ab Plan 03-03 `.planning/ops/03-admin-check.php`).
+- Danach Smoke-Test und Admin-Prüfung (`.planning/ops/01.1-admin-check.php`, ab Plan 03-04 `.planning/ops/03-admin-check.php`).
 
 ## D. Am Ende jedes Plans
 Volle Suite (01.1 Abschnitt 2), `chown -R www-data:www-data app config database lang resources routes tests storage bootstrap/cache`, Smoke, Admin-Prüfung. Bei neuen Blade-Klassen `npm run build`. Nicht pushen, nie `config:cache`, nie `migrate:fresh|rollback|db:wipe` gegen `pms` oder `pms_house_*`. SUMMARY mit Live-Schritt nennt: voller Restore ungetestet.
