@@ -6,6 +6,7 @@ return [
         'rooms' => 'Zimmer',
         'unit_blocks' => 'Sperren',
         'tax_rates' => 'Steuersätze',
+        'guest_categories' => 'Gästekategorien',
         'amenities' => 'Ausstattung',
         'dashboard' => 'Dashboard',
         'group' => [
@@ -55,6 +56,9 @@ return [
             'tax_rates' => 'Steuersätze',
             'tax_rate_create' => 'Steuersatz anlegen',
             'tax_rate_edit' => 'Steuersatz bearbeiten',
+            'guest_categories' => 'Gästekategorien',
+            'guest_category_create' => 'Gästekategorie anlegen',
+            'guest_category_edit' => 'Gästekategorie bearbeiten',
             'amenities' => 'Ausstattung',
             'amenity_create' => 'Ausstattung anlegen',
             'amenity_edit' => 'Ausstattung bearbeiten',
@@ -638,6 +642,15 @@ return [
         'modal' => ['heading' => 'Wert löschen?', 'body' => 'Der künftige Satz entfällt.', 'cancel' => 'Behalten'],
         'notifications' => ['created' => 'Steuersatz angelegt', 'saved' => 'Steuersatz gespeichert', 'value_set' => 'Wert gespeichert', 'value_deleted' => 'Wert gelöscht'],
         'empty' => ['heading' => 'Noch keine Steuersätze', 'body' => 'Legen Sie die Sätze an, die Artikel verwenden.'],
+    ],
+    'guest_category' => [
+        'model' => 'Gästekategorie',
+        'plural' => 'Gästekategorien',
+        'fields' => ['name' => 'Name', 'age_from' => 'Alter von', 'age_to' => 'Alter bis', 'is_companion' => 'Begleiter'],
+        'errors' => ['age_range' => '„Alter bis“ darf nicht kleiner als „Alter von“ sein.'],
+        'actions' => ['create' => 'Gästekategorie anlegen', 'submit' => 'Anlegen', 'save' => 'Gästekategorie speichern'],
+        'notifications' => ['created' => 'Gästekategorie angelegt', 'saved' => 'Gästekategorie gespeichert'],
+        'empty' => ['heading' => 'Noch keine Gästekategorien', 'body' => 'Legen Sie die Arten von Gästen an, die Sie unterscheiden.'],
     ],
     'amenity' => [
         'model' => 'Ausstattung',

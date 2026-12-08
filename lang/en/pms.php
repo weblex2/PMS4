@@ -6,6 +6,7 @@ return [
         'rooms' => 'Rooms',
         'unit_blocks' => 'Blocks',
         'tax_rates' => 'Tax rates',
+        'guest_categories' => 'Guest categories',
         'amenities' => 'Amenities',
         'dashboard' => 'Dashboard',
         'group' => [
@@ -55,6 +56,9 @@ return [
             'tax_rates' => 'Tax rates',
             'tax_rate_create' => 'Create tax rate',
             'tax_rate_edit' => 'Edit tax rate',
+            'guest_categories' => 'Guest categories',
+            'guest_category_create' => 'Create guest category',
+            'guest_category_edit' => 'Edit guest category',
             'amenities' => 'Amenities',
             'amenity_create' => 'Create amenity',
             'amenity_edit' => 'Edit amenity',
@@ -638,6 +642,15 @@ return [
         'modal' => ['heading' => 'Delete value?', 'body' => 'The future rate is removed.', 'cancel' => 'Keep'],
         'notifications' => ['created' => 'Tax rate created', 'saved' => 'Tax rate saved', 'value_set' => 'Value saved', 'value_deleted' => 'Value deleted'],
         'empty' => ['heading' => 'No tax rates yet', 'body' => 'Add the rates your articles use.'],
+    ],
+    'guest_category' => [
+        'model' => 'Guest category',
+        'plural' => 'Guest categories',
+        'fields' => ['name' => 'Name', 'age_from' => 'Age from', 'age_to' => 'Age to', 'is_companion' => 'Companion'],
+        'errors' => ['age_range' => '“Age to” must not be lower than “age from”.'],
+        'actions' => ['create' => 'Create guest category', 'submit' => 'Create', 'save' => 'Save guest category'],
+        'notifications' => ['created' => 'Guest category created', 'saved' => 'Guest category saved'],
+        'empty' => ['heading' => 'No guest categories yet', 'body' => 'Add the kinds of guests you distinguish.'],
     ],
     'amenity' => [
         'model' => 'Amenity',

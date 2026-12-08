@@ -1,13 +1,14 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AmenityController;
-use App\Http\Controllers\Api\V1\TaxRateController;
+use App\Http\Controllers\Api\V1\GuestCategoryController;
 use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\HouseUserController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\RoomTypeController;
+use App\Http\Controllers\Api\V1\TaxRateController;
 use App\Http\Controllers\Api\V1\UnitBlockController;
 use App\Http\Controllers\Api\V1\UnitController;
 use App\Http\Controllers\Api\V1\UserController;
@@ -45,6 +46,9 @@ Route::prefix('v1')
             Route::patch('tax-rates/{id}', [TaxRateController::class, 'update'])->where('id', $number);
             Route::put('tax-rates/{id}/values', [TaxRateController::class, 'setValue'])->where('id', $number);
             Route::delete('tax-rates/{id}/values/{valueId}', [TaxRateController::class, 'destroyValue'])->where(['id' => $number, 'valueId' => $number]);
+            Route::get('guest-categories', [GuestCategoryController::class, 'index']);
+            Route::post('guest-categories', [GuestCategoryController::class, 'store']);
+            Route::patch('guest-categories/{id}', [GuestCategoryController::class, 'update'])->where('id', $number);
             Route::get('amenities', [AmenityController::class, 'index']);
             Route::post('amenities', [AmenityController::class, 'store']);
             Route::patch('amenities/{id}', [AmenityController::class, 'update'])->where('id', $number);
