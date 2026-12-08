@@ -2,6 +2,8 @@
 
 return [
     'nav' => [
+        'room_types' => 'Zimmertypen',
+        'rooms' => 'Zimmer',
         'amenities' => 'Ausstattung',
         'dashboard' => 'Dashboard',
         'group' => [
@@ -17,6 +19,7 @@ return [
         'label' => 'Administrator',
     ],
     'common' => [
+        'status' => 'Status',
         'name_de' => 'Name (Deutsch)',
         'name_en' => 'Name (Englisch)',
         'back_to_list' => 'Zurück zur Liste',
@@ -38,6 +41,12 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'room_types' => 'Zimmertypen',
+            'room_type_create' => 'Zimmertyp anlegen',
+            'room_type_edit' => 'Zimmertyp bearbeiten',
+            'rooms' => 'Zimmer',
+            'room_create' => 'Zimmer anlegen',
+            'room_edit' => 'Zimmer bearbeiten',
             'amenities' => 'Ausstattung',
             'amenity_create' => 'Ausstattung anlegen',
             'amenity_edit' => 'Ausstattung bearbeiten',
@@ -614,5 +623,31 @@ return [
         'actions' => ['create' => 'Ausstattung anlegen', 'submit' => 'Anlegen', 'save' => 'Ausstattung speichern'],
         'notifications' => ['created' => 'Ausstattung angelegt', 'saved' => 'Ausstattung gespeichert'],
         'empty' => ['heading' => 'Noch keine Ausstattung', 'body' => 'Legen Sie Merkmale an, die Zimmertypen haben können.'],
+    ],
+    'room_type' => [
+        'model' => 'Zimmertyp',
+        'plural' => 'Zimmertypen',
+        'fields' => ['code' => 'Kürzel', 'max_occupancy' => 'Maximale Belegung', 'is_dorm' => 'Schlafsaal', 'amenities' => 'Ausstattung'],
+        'errors' => ['has_beds' => 'Zimmer dieses Typs haben noch aktive Betten.'],
+        'actions' => ['create' => 'Zimmertyp anlegen', 'submit' => 'Anlegen', 'save' => 'Zimmertyp speichern'],
+        'notifications' => ['created' => 'Zimmertyp angelegt', 'saved' => 'Zimmertyp gespeichert'],
+        'empty' => ['heading' => 'Noch keine Zimmertypen', 'body' => 'Legen Sie zuerst Zimmertypen an, dann die Zimmer.'],
+    ],
+    'room' => [
+        'model' => 'Zimmer',
+        'plural' => 'Zimmer',
+        'fields' => ['number' => 'Zimmernummer', 'floor' => 'Etage', 'type' => 'Zimmertyp', 'gender' => 'Geschlecht'],
+        'genders' => ['mixed' => 'Gemischt', 'female' => 'Nur Frauen', 'male' => 'Nur Männer'],
+        'errors' => ['has_beds' => 'Das Zimmer hat noch aktive Betten.', 'not_dorm' => 'Betten gibt es nur in Schlafsälen.'],
+        'actions' => ['create' => 'Zimmer anlegen', 'submit' => 'Anlegen', 'save' => 'Zimmer speichern'],
+        'notifications' => ['created' => 'Zimmer angelegt', 'saved' => 'Zimmer gespeichert'],
+        'empty' => ['heading' => 'Noch keine Zimmer', 'body' => 'Legen Sie die Zimmer des Hauses einzeln an.'],
+    ],
+    'bed' => [
+        'plural' => 'Betten',
+        'fields' => ['label' => 'Bezeichnung'],
+        'errors' => ['room_unit' => 'Die Zimmer-Einheit wird über das Zimmer geändert.'],
+        'actions' => ['create' => 'Bett anlegen'],
+        'empty' => ['heading' => 'Noch keine Betten', 'body' => 'Legen Sie jedes Bett einzeln an.'],
     ],
 ];

@@ -2,6 +2,8 @@
 
 return [
     'nav' => [
+        'room_types' => 'Room types',
+        'rooms' => 'Rooms',
         'amenities' => 'Amenities',
         'dashboard' => 'Dashboard',
         'group' => [
@@ -17,6 +19,7 @@ return [
         'label' => 'Administrator',
     ],
     'common' => [
+        'status' => 'Status',
         'name_de' => 'Name (German)',
         'name_en' => 'Name (English)',
         'back_to_list' => 'Back to list',
@@ -38,6 +41,12 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'room_types' => 'Room types',
+            'room_type_create' => 'Create room type',
+            'room_type_edit' => 'Edit room type',
+            'rooms' => 'Rooms',
+            'room_create' => 'Create room',
+            'room_edit' => 'Edit room',
             'amenities' => 'Amenities',
             'amenity_create' => 'Create amenity',
             'amenity_edit' => 'Edit amenity',
@@ -614,5 +623,31 @@ return [
         'actions' => ['create' => 'Create amenity', 'submit' => 'Create', 'save' => 'Save amenity'],
         'notifications' => ['created' => 'Amenity created', 'saved' => 'Amenity saved'],
         'empty' => ['heading' => 'No amenities yet', 'body' => 'Add features that room types can have.'],
+    ],
+    'room_type' => [
+        'model' => 'Room type',
+        'plural' => 'Room types',
+        'fields' => ['code' => 'Code', 'max_occupancy' => 'Maximum occupancy', 'is_dorm' => 'Dormitory', 'amenities' => 'Amenities'],
+        'errors' => ['has_beds' => 'Rooms of this type still have active beds.'],
+        'actions' => ['create' => 'Create room type', 'submit' => 'Create', 'save' => 'Save room type'],
+        'notifications' => ['created' => 'Room type created', 'saved' => 'Room type saved'],
+        'empty' => ['heading' => 'No room types yet', 'body' => 'Create room types first, then the rooms.'],
+    ],
+    'room' => [
+        'model' => 'Room',
+        'plural' => 'Rooms',
+        'fields' => ['number' => 'Room number', 'floor' => 'Floor', 'type' => 'Room type', 'gender' => 'Gender'],
+        'genders' => ['mixed' => 'Mixed', 'female' => 'Women only', 'male' => 'Men only'],
+        'errors' => ['has_beds' => 'The room still has active beds.', 'not_dorm' => 'Only dormitories have beds.'],
+        'actions' => ['create' => 'Create room', 'submit' => 'Create', 'save' => 'Save room'],
+        'notifications' => ['created' => 'Room created', 'saved' => 'Room saved'],
+        'empty' => ['heading' => 'No rooms yet', 'body' => 'Add the rooms of this house one by one.'],
+    ],
+    'bed' => [
+        'plural' => 'Beds',
+        'fields' => ['label' => 'Label'],
+        'errors' => ['room_unit' => 'The room unit is changed through the room.'],
+        'actions' => ['create' => 'Add bed'],
+        'empty' => ['heading' => 'No beds yet', 'body' => 'Add each bed individually.'],
     ],
 ];
