@@ -3,12 +3,12 @@
 use App\Support\Rights\PermissionCatalog;
 use Illuminate\Support\Facades\File;
 
-/** @return list<string> Rechteschlüssel, die als Literal an can()/canAny() übergeben werden. */
+/** @return list<string> Rechteschlüssel, die als Literal an can()/canAny()/authorize() übergeben werden. */
 function permissionLiteralsInCanCalls(string $source): array
 {
-    preg_match_all('/\bcan(?:Any)?\s*(\((?:[^()]++|(?1))*\))/', $source, $calls);
+    preg_match_all('/\b(?:can|canAny|authorize)\s*(\((?:[^()]++|(?1))*\))/', $source, $calls);
     preg_match_all(
-        '/[\'"](users\.view|users\.rights\.[\w.]*|users\.roles\.[\w.]*|audit\.[\w.]*)[\'"]/',
+        '/[\'"](users\.view|users\.rights\.[\w.]*|users\.roles\.[\w.]*|audit\.[\w.]*|masterdata\.[\w.]*|units\.[\w.]*)[\'"]/',
         implode("\n", $calls[1]),
         $literals,
     );
@@ -16,11 +16,13 @@ function permissionLiteralsInCanCalls(string $source): array
     return $literals[1];
 }
 
-it('contains exactly the four permissions grouped by area', function () {
-    expect(PermissionCatalog::keys())->toBe(['users.view', 'users.rights.manage', 'users.roles.assign', 'audit.view'])
+it('contains exactly the seven permissions grouped by area', function () {
+    expect(PermissionCatalog::keys())->toBe(['users.view', 'users.rights.manage', 'users.roles.assign', 'audit.view', 'masterdata.view', 'masterdata.manage', 'units.block'])
         ->and(PermissionCatalog::grouped())->toBe([
             'users' => ['users.view', 'users.rights.manage', 'users.roles.assign'],
             'audit' => ['audit.view'],
+            'masterdata' => ['masterdata.view', 'masterdata.manage'],
+            'units' => ['units.block'],
         ]);
 });
 
@@ -35,9 +37,11 @@ it('finds permission literals in can calls', function () {
         $rights->can($user, CurrentHouse::id(), 'users.veiw' === $x ? 'audit.view' : 'users.rights.x');
         $rights->canAny($user, $house, ['users.roles.assign']);
         view('users.view');
+        $gate->authorize($user, 'masterdata.manage');
+        $rights->can($user, $house, 'units.block');
         CODE;
 
-    expect(permissionLiteralsInCanCalls($source))->toBe(['audit.view', 'users.rights.x', 'users.roles.assign']);
+    expect(permissionLiteralsInCanCalls($source))->toBe(['audit.view', 'users.rights.x', 'users.roles.assign', 'masterdata.manage', 'units.block']);
 });
 
 it('uses only catalog keys in app and views', function () {
