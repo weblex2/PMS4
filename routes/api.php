@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Middleware\LogTokenAccess;
 use App\Http\Middleware\ResolveApiHouse;
@@ -19,4 +20,13 @@ Route::prefix('v1')
         Route::middleware(ResolveApiHouse::class)->group(function () {
             Route::get('houses/current', fn () => new HouseResource(app(CurrentHouse::class)->house));
         });
+
+        // IDs sind reine Zahlen ohne Modellbindung: die Actions prüfen das Recht vor der Auflösung.
+        $number = '[0-9]{1,18}';
+
+        Route::get('houses', [HouseController::class, 'index']);
+        Route::post('houses', [HouseController::class, 'store']);
+        Route::get('houses/{id}', [HouseController::class, 'show'])->where('id', $number);
+        Route::patch('houses/{id}', [HouseController::class, 'update'])->where('id', $number);
+        Route::put('houses/{id}/active', [HouseController::class, 'setActive'])->where('id', $number);
     });
