@@ -43,7 +43,7 @@ function toolNames(User $user): array
 
 it('bietet Admins alle Tools an, anderen ohne Admin-Tools, und kein Profil- oder Token-Tool', function () {
     // Rechte-Tools sehen alle: was erlaubt ist, hängt am Haus.
-    $read = ['whoami', 'list-houses', 'get-house', 'list-house-users', 'get-user-rights', 'set-user-roles', 'set-user-right', 'list-roles', 'list-amenities', 'save-amenity', 'list-room-types', 'save-room-type', 'list-rooms', 'save-room', 'add-bed', 'list-units', 'update-unit', 'list-unit-blocks', 'save-unit-block', 'delete-unit-block', 'list-tax-rates', 'save-tax-rate', 'set-tax-rate-value', 'delete-tax-rate-value', 'list-guest-categories', 'save-guest-category', 'list-meal-types', 'save-meal-type'];
+    $read = ['whoami', 'list-houses', 'get-house', 'list-house-users', 'get-user-rights', 'set-user-roles', 'set-user-right', 'list-roles', 'list-amenities', 'save-amenity', 'list-room-types', 'save-room-type', 'list-rooms', 'save-room', 'add-bed', 'list-units', 'update-unit', 'list-unit-blocks', 'save-unit-block', 'delete-unit-block', 'list-tax-rates', 'save-tax-rate', 'set-tax-rate-value', 'delete-tax-rate-value', 'list-guest-categories', 'save-guest-category', 'list-meal-types', 'list-article-groups', 'list-articles', 'save-meal-type', 'save-article-group', 'save-article'];
     $admin = ['create-house', 'update-house', 'set-house-active', 'list-users', 'get-user', 'create-user', 'update-user', 'set-user-active'];
 
     expect(toolNames($this->admin))->toEqualCanonicalizing([...$read, ...$admin])

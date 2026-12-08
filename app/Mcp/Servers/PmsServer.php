@@ -19,10 +19,14 @@ use App\Mcp\Tools\Inventory\SaveUnitBlock;
 use App\Mcp\Tools\Inventory\UpdateUnit;
 use App\Mcp\Tools\MasterData\DeleteTaxRateValue;
 use App\Mcp\Tools\MasterData\ListAmenities;
+use App\Mcp\Tools\MasterData\ListArticleGroups;
+use App\Mcp\Tools\MasterData\ListArticles;
 use App\Mcp\Tools\MasterData\ListGuestCategories;
 use App\Mcp\Tools\MasterData\ListMealTypes;
 use App\Mcp\Tools\MasterData\ListTaxRates;
 use App\Mcp\Tools\MasterData\SaveAmenity;
+use App\Mcp\Tools\MasterData\SaveArticle;
+use App\Mcp\Tools\MasterData\SaveArticleGroup;
 use App\Mcp\Tools\MasterData\SaveGuestCategory;
 use App\Mcp\Tools\MasterData\SaveMealType;
 use App\Mcp\Tools\MasterData\SaveTaxRate;
@@ -80,6 +84,10 @@ class PmsServer extends Server
         SaveGuestCategory::class,
         ListMealTypes::class,
         SaveMealType::class,
+        ListArticleGroups::class,
+        SaveArticleGroup::class,
+        ListArticles::class,
+        SaveArticle::class,
         ListTaxRates::class,
         SaveTaxRate::class,
         SetTaxRateValue::class,

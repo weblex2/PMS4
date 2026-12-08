@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AmenityController;
+use App\Http\Controllers\Api\V1\ArticleController;
+use App\Http\Controllers\Api\V1\ArticleGroupController;
 use App\Http\Controllers\Api\V1\GuestCategoryController;
 use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\HouseUserController;
@@ -53,6 +55,12 @@ Route::prefix('v1')
             Route::get('meal-types', [MealTypeController::class, 'index']);
             Route::post('meal-types', [MealTypeController::class, 'store']);
             Route::patch('meal-types/{id}', [MealTypeController::class, 'update'])->where('id', $number);
+            Route::get('article-groups', [ArticleGroupController::class, 'index']);
+            Route::post('article-groups', [ArticleGroupController::class, 'store']);
+            Route::patch('article-groups/{id}', [ArticleGroupController::class, 'update'])->where('id', $number);
+            Route::get('articles', [ArticleController::class, 'index']);
+            Route::post('articles', [ArticleController::class, 'store']);
+            Route::patch('articles/{id}', [ArticleController::class, 'update'])->where('id', $number);
             Route::get('amenities', [AmenityController::class, 'index']);
             Route::post('amenities', [AmenityController::class, 'store']);
             Route::patch('amenities/{id}', [AmenityController::class, 'update'])->where('id', $number);
