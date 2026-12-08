@@ -561,6 +561,7 @@ return [
         'notifications' => ['revoked' => 'Token revoked'],
     ],
     'api_error' => [
+        'confirm_house_removal' => 'This would delete roles or exceptions (houses: :houses). Set confirm_house_removal to true to confirm.',
         'unauthenticated' => 'A valid token is required.',
         'forbidden' => 'Not permitted.',
         'not_found' => 'Not found.',

@@ -561,6 +561,7 @@ return [
         'notifications' => ['revoked' => 'Token widerrufen'],
     ],
     'api_error' => [
+        'confirm_house_removal' => 'Dabei gingen Rollen oder Ausnahmen verloren (Häuser: :houses). Zum Bestätigen confirm_house_removal auf true setzen.',
         'unauthenticated' => 'Anmeldung mit gültigem Token erforderlich.',
         'forbidden' => 'Keine Berechtigung.',
         'not_found' => 'Nicht gefunden.',

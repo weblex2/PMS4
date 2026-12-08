@@ -33,6 +33,6 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*', 'mcp', 'mcp/*') || $request->expectsJson(),
         );
         $exceptions->render(
-            fn (Throwable $e, Request $request) => $request->is('api/*') ? ApiErrors::render($e) : null,
+            fn (Throwable $e, Request $request) => $request->is('api/*', 'mcp', 'mcp/*') ? ApiErrors::render($e) : null,
         );
     })->create();
