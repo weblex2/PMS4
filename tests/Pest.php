@@ -50,3 +50,13 @@ function apiGet(?string $token, string $path = 'me', array $headers = [])
 
     return ($token ? $test->withToken($token) : $test)->getJson(apiUrl($path), $headers);
 }
+
+/** Schreibender API-Aufruf, sonst wie apiGet. */
+function apiSend(string $method, ?string $token, string $path, array $data = [])
+{
+    app('auth')->forgetGuards();
+
+    $test = test()->flushHeaders();
+
+    return ($token ? $test->withToken($token) : $test)->json($method, apiUrl($path), $data);
+}
