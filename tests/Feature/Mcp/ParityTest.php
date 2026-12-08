@@ -18,6 +18,10 @@ use App\Mcp\Tools\Inventory\SaveRoomType;
 use App\Mcp\Tools\Inventory\UpdateUnit;
 use App\Mcp\Tools\MasterData\ListAmenities;
 use App\Mcp\Tools\MasterData\SaveAmenity;
+use App\Mcp\Tools\MasterData\DeleteTaxRateValue;
+use App\Mcp\Tools\MasterData\ListTaxRates;
+use App\Mcp\Tools\MasterData\SaveTaxRate;
+use App\Mcp\Tools\MasterData\SetTaxRateValue;
 use App\Mcp\Tools\Rights\GetUserRights;
 use App\Mcp\Tools\Rights\ListHouseUsers;
 use App\Mcp\Tools\Rights\ListRoles;
@@ -63,6 +67,11 @@ const PARITY = [
     'POST rooms/{id}/beds' => AddBed::class,
     'GET units' => ListUnits::class,
     'PATCH units/{id}' => UpdateUnit::class,
+    'GET tax-rates' => ListTaxRates::class,
+    'POST tax-rates' => SaveTaxRate::class,
+    'PATCH tax-rates/{id}' => SaveTaxRate::class,
+    'PUT tax-rates/{id}/values' => SetTaxRateValue::class,
+    'DELETE tax-rates/{id}/values/{valueId}' => DeleteTaxRateValue::class,
     'GET unit-blocks' => ListUnitBlocks::class,
     'POST unit-blocks' => SaveUnitBlock::class,
     'PATCH unit-blocks/{id}' => SaveUnitBlock::class,
