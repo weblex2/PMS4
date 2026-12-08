@@ -19,7 +19,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 ### API und MCP
 
 - [ ] **API-01**: Admin erstellt und widerruft API-Tokens je Benutzer (laravel/sanctum); Token-Rechte = Rollen des Benutzers (D-R14)
-- [ ] **API-02**: REST-API unter `/api/v1` mit Token-Auth; Haus-Auswahl per Header `X-House-Id` mit derselben Prüfung wie `SetCurrentHouse` (D-R8)
+- [x] **API-02**: REST-API unter `/api/v1` mit Token-Auth; Haus-Auswahl per Header `X-House-Id` mit derselben Prüfung wie `SetCurrentHouse` (D-R8)
 - [x] **API-03**: Einheitliches JSON-Fehlerformat und Versionierung der API
 - [ ] **API-04**: OpenAPI-Dokumentation der API abrufbar
 - [ ] **API-05**: API- und MCP-Zugriffe werden mit Benutzer/Token im Audit-Log protokolliert
@@ -209,7 +209,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | AUDIT-01 | Phase 1 | Complete |
 | AUDIT-02 | Phase 1 | Complete |
 | API-01 | Phase 2 | Pending |
-| API-02 | Phase 2 | Pending |
+| API-02 | Phase 2 | Complete |
 | API-03 | Phase 2 | Complete |
 | API-04 | Phase 2 | Pending |
 | API-05 | Phase 2 | Pending |

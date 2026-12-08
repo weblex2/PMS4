@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-05-PLAN.md
-last_updated: "2026-12-08T11:32:55.303Z"
+stopped_at: Completed 02-06-PLAN.md
+last_updated: "2026-12-08T11:41:53.901Z"
 last_activity: 2026-12-08
 progress:
   total_phases: 12
   completed_phases: 2
   total_plans: 43
-  completed_plans: 39
+  completed_plans: 40
   percent: 17
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 ## Current Position
 
 Phase: 2 (api-und-mcp) — EXECUTING
-Plan: 6 of 9
+Plan: 7 of 9
 Status: Ready to execute
 Last activity: 2026-12-08
 
-Progress: [█████████░] 91%
+Progress: [█████████░] 93%
 
 ## Performance Metrics
 
@@ -64,6 +64,7 @@ Progress: [█████████░] 91%
 | Phase 02 P03 | 10min | 2 tasks | 10 files |
 | Phase 02 PP04 | 10min | 2 tasks | 19 files |
 | Phase 02 P05 | 10min | 2 tasks | 12 files |
+| Phase 02 P06 | 10min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -97,6 +98,7 @@ Decisions sind in PROJECT.md (Key Decisions) protokolliert. Aktuell wichtig:
 - [Phase 02]: Token-Klartext nur in privater Livewire-Eigenschaft; Tokens erstellen nur in der Oberfläche
 - [Phase 02]: API/MCP/Doku nur HTTPS aus privaten Netzen; Hauszugang für REST und MCP nur über EnterHouse
 - [Phase 02]: Remote-Schreibwege (API/MCP) über CreateUserRemotely, UpdateUserRemotely, RemoteHouseInput
+- [Phase 02]: Rollen setzen (Oberfläche, REST, MCP) nur über AssignUserHouseRoles
 
 ### Pending Todos
 
@@ -125,6 +127,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-12-08T11:32:55.226Z
-Stopped at: Completed 02-05-PLAN.md
+Last session: 2026-12-08T11:41:53.856Z
+Stopped at: Completed 02-06-PLAN.md
 Resume file: None
