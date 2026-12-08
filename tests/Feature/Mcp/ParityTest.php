@@ -6,6 +6,13 @@ use App\Mcp\Tools\Houses\GetHouse;
 use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\Inventory\AddBed;
+use App\Mcp\Tools\Inventory\ListRooms;
+use App\Mcp\Tools\Inventory\ListRoomTypes;
+use App\Mcp\Tools\Inventory\ListUnits;
+use App\Mcp\Tools\Inventory\SaveRoom;
+use App\Mcp\Tools\Inventory\SaveRoomType;
+use App\Mcp\Tools\Inventory\UpdateUnit;
 use App\Mcp\Tools\MasterData\ListAmenities;
 use App\Mcp\Tools\MasterData\SaveAmenity;
 use App\Mcp\Tools\Rights\GetUserRights;
@@ -44,6 +51,15 @@ const PARITY = [
     'GET amenities' => ListAmenities::class,
     'POST amenities' => SaveAmenity::class,
     'PATCH amenities/{id}' => SaveAmenity::class,
+    'GET room-types' => ListRoomTypes::class,
+    'POST room-types' => SaveRoomType::class,
+    'PATCH room-types/{id}' => SaveRoomType::class,
+    'GET rooms' => ListRooms::class,
+    'POST rooms' => SaveRoom::class,
+    'PATCH rooms/{id}' => SaveRoom::class,
+    'POST rooms/{id}/beds' => AddBed::class,
+    'GET units' => ListUnits::class,
+    'PATCH units/{id}' => UpdateUnit::class,
 ];
 
 function registeredTools(): array

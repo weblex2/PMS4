@@ -7,6 +7,13 @@ use App\Mcp\Tools\Houses\GetHouse;
 use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\Inventory\AddBed;
+use App\Mcp\Tools\Inventory\ListRooms;
+use App\Mcp\Tools\Inventory\ListRoomTypes;
+use App\Mcp\Tools\Inventory\ListUnits;
+use App\Mcp\Tools\Inventory\SaveRoom;
+use App\Mcp\Tools\Inventory\SaveRoomType;
+use App\Mcp\Tools\Inventory\UpdateUnit;
 use App\Mcp\Tools\MasterData\ListAmenities;
 use App\Mcp\Tools\MasterData\SaveAmenity;
 use App\Mcp\Tools\Rights\GetUserRights;
@@ -55,5 +62,12 @@ class PmsServer extends Server
         ListRoles::class,
         ListAmenities::class,
         SaveAmenity::class,
+        ListRoomTypes::class,
+        SaveRoomType::class,
+        ListRooms::class,
+        SaveRoom::class,
+        AddBed::class,
+        ListUnits::class,
+        UpdateUnit::class,
     ];
 }
