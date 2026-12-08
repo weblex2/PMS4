@@ -42,7 +42,7 @@ it('requires a unique code and both names', function () {
 it('changes components, audits it and keeps them when not sent', function () {
     $hb = ($this->meal)('HB');
     $ids = [($this->meal)('BF')->id, ($this->meal)('LP')->id];
-    $audits = fn () => Audit::query()->where('auditable_type', $hb->getMorphClass())->where('auditable_id', $hb->id)->count();
+    $audits = fn () => Audit::on('house')->where('auditable_type', $hb->getMorphClass())->where('auditable_id', $hb->id)->count();
 
     ($this->save)(['component_ids' => $ids], $hb->id);
     expect(($this->parts)('HB'))->toBe(['BF', 'LP'])->and($audits())->toBe(1);
