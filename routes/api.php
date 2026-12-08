@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AmenityController;
+use App\Http\Controllers\Api\V1\TaxRateController;
 use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\HouseUserController;
 use App\Http\Controllers\Api\V1\MeController;
@@ -39,6 +40,11 @@ Route::prefix('v1')
             Route::get('roles', [RoleController::class, 'index']);
 
             // Stammdaten.
+            Route::get('tax-rates', [TaxRateController::class, 'index']);
+            Route::post('tax-rates', [TaxRateController::class, 'store']);
+            Route::patch('tax-rates/{id}', [TaxRateController::class, 'update'])->where('id', $number);
+            Route::put('tax-rates/{id}/values', [TaxRateController::class, 'setValue'])->where('id', $number);
+            Route::delete('tax-rates/{id}/values/{valueId}', [TaxRateController::class, 'destroyValue'])->where(['id' => $number, 'valueId' => $number]);
             Route::get('amenities', [AmenityController::class, 'index']);
             Route::post('amenities', [AmenityController::class, 'store']);
             Route::patch('amenities/{id}', [AmenityController::class, 'update'])->where('id', $number);

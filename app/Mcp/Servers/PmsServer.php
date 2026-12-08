@@ -19,6 +19,10 @@ use App\Mcp\Tools\Inventory\ListUnitBlocks;
 use App\Mcp\Tools\Inventory\SaveUnitBlock;
 use App\Mcp\Tools\MasterData\ListAmenities;
 use App\Mcp\Tools\MasterData\SaveAmenity;
+use App\Mcp\Tools\MasterData\DeleteTaxRateValue;
+use App\Mcp\Tools\MasterData\SetTaxRateValue;
+use App\Mcp\Tools\MasterData\SaveTaxRate;
+use App\Mcp\Tools\MasterData\ListTaxRates;
 use App\Mcp\Tools\Rights\GetUserRights;
 use App\Mcp\Tools\Rights\ListHouseUsers;
 use App\Mcp\Tools\Rights\ListRoles;
@@ -68,6 +72,10 @@ class PmsServer extends Server
         DeleteUnitBlock::class,
         ListAmenities::class,
         SaveAmenity::class,
+        ListTaxRates::class,
+        SaveTaxRate::class,
+        SetTaxRateValue::class,
+        DeleteTaxRateValue::class,
         ListRoomTypes::class,
         SaveRoomType::class,
         ListRooms::class,
