@@ -18,6 +18,8 @@ use App\Mcp\Tools\Inventory\SaveRoomType;
 use App\Mcp\Tools\Inventory\UpdateUnit;
 use App\Mcp\Tools\MasterData\ListAmenities;
 use App\Mcp\Tools\MasterData\SaveAmenity;
+use App\Mcp\Tools\MasterData\ListGuestCategories;
+use App\Mcp\Tools\MasterData\SaveGuestCategory;
 use App\Mcp\Tools\MasterData\DeleteTaxRateValue;
 use App\Mcp\Tools\MasterData\ListTaxRates;
 use App\Mcp\Tools\MasterData\SaveTaxRate;
@@ -72,6 +74,9 @@ const PARITY = [
     'PATCH tax-rates/{id}' => SaveTaxRate::class,
     'PUT tax-rates/{id}/values' => SetTaxRateValue::class,
     'DELETE tax-rates/{id}/values/{valueId}' => DeleteTaxRateValue::class,
+    'GET guest-categories' => ListGuestCategories::class,
+    'POST guest-categories' => SaveGuestCategory::class,
+    'PATCH guest-categories/{id}' => SaveGuestCategory::class,
     'GET unit-blocks' => ListUnitBlocks::class,
     'POST unit-blocks' => SaveUnitBlock::class,
     'PATCH unit-blocks/{id}' => SaveUnitBlock::class,
