@@ -128,8 +128,9 @@ it('verweigert Selbst, Admin-Ziel und Akteure ohne users.view (D-25)', function 
 })->with(['selbst', 'Admin-Ziel', 'Admin-Ziel als Admin', 'ohne users.view', 'nur users.view']);
 
 it('schreibt Änderungen mit dem Token-Benutzer ins Audit', function () {
-    rightsPut($this->actor, "house-users/{$this->target->id}/roles", ['role_ids' => []])->assertOk();
+    // Ausnahme zuerst: ein Ziel ohne Rollen darf ein Nicht-Admin nicht mehr bearbeiten.
     rightsPut($this->actor, "house-users/{$this->target->id}/rights/audit.view", ['effect' => 'deny'])->assertOk();
+    rightsPut($this->actor, "house-users/{$this->target->id}/roles", ['role_ids' => []])->assertOk();
 
     $audits = Audit::query()->whereIn('event', ['role_removed', 'right_set'])->get();
 

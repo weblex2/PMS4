@@ -16,12 +16,12 @@ beforeEach(function () {
     DB::table('access_role_grants')->insert(['role_id' => $manager->id, 'target_role_id' => $this->clerk->id, 'kind' => 'assign']);
 
     $this->actor = User::factory()->withRoleIn($this->house, $manager)->create();
-    $this->target = User::factory()->withRoleIn($this->house, $this->locked)->create();
+    $this->member = User::factory()->withRoleIn($this->house, $this->locked)->create();
 });
 
 function assignRoles(array $roleIds, ?User $target = null): array
 {
-    $target ??= test()->target;
+    $target ??= test()->member;
     app(AssignUserHouseRoles::class)->handle(test()->actor, $target, test()->house->id, $roleIds);
 
     return app(EffectivePermissions::class)->roleIds($target, test()->house->id);
@@ -36,7 +36,7 @@ it('verwirft die ganze Änderung bei einer nicht zuweisbaren Rolle', function ()
     $other = AccessRole::factory()->create();
 
     expect(fn () => assignRoles([$this->clerk->id, $other->id]))->toThrow(AuthorizationException::class)
-        ->and(app(EffectivePermissions::class)->roleIds($this->target, $this->house->id))->toBe([$this->locked->id]);
+        ->and(app(EffectivePermissions::class)->roleIds($this->member, $this->house->id))->toBe([$this->locked->id]);
 });
 
 it('lehnt die Zuweisung an sich selbst ab', function () {

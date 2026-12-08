@@ -28,6 +28,8 @@ Route::prefix('v1')
 
             Route::get('house-users', [HouseUserController::class, 'index']);
             Route::get('house-users/{id}/rights', [HouseUserController::class, 'rights'])->where('id', $number);
+            Route::put('house-users/{id}/roles', [HouseUserController::class, 'setRoles'])->where('id', $number);
+            Route::put('house-users/{id}/rights/{permission}', [HouseUserController::class, 'setRight'])->where('id', $number);
             // Rollenvorlagen sind nur lesbar.
             Route::get('roles', [RoleController::class, 'index']);
         });

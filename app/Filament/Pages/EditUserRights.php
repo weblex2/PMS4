@@ -2,10 +2,10 @@
 
 namespace App\Filament\Pages;
 
+use App\Actions\Rights\AssignUserHouseRoles;
 use App\Actions\Rights\DelegationRules;
 use App\Actions\Rights\HouseUsers;
 use App\Actions\Rights\SetUserHouseRight;
-use App\Actions\Rights\SyncUserHouseRoles;
 use App\Models\AccessRole;
 use App\Models\House;
 use App\Models\User;
@@ -199,13 +199,8 @@ class EditUserRights extends Page
                 throw new AuthorizationException;
             }
 
-            // Deaktivierte Optionen kommen nicht zuverlässig mit: vorhandene, nicht zuweisbare Rollen bleiben.
-            $keep = array_diff(
-                app(EffectivePermissions::class)->roleIds($target, $this->houseId),
-                $this->assignableRoleIds(),
-            );
-
-            app(SyncUserHouseRoles::class)->handle(auth()->user(), $target, $this->houseId, [...array_values($selected), ...$keep]);
+            // Deaktivierte Optionen kommen nicht zuverlässig mit: die Action behält nicht zuweisbare Rollen.
+            app(AssignUserHouseRoles::class)->handle(auth()->user(), $target, $this->houseId, $selected);
         } catch (AuthorizationException) {
             $this->deny();
 
