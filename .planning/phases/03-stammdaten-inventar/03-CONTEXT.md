@@ -41,6 +41,7 @@ Pro Haus pflegbar: Zimmertypen, Zimmer, buchbare Units, Sperren, Steuersätze, V
 - **D-20:** Nummernkreise Gast und Debitor firmenweit; Rechnung, Storno und Reservierung je Haus (alles änderbar)
 - **D-21:** Sperrzeitraum wie bei Buchungen: "10. bis 12." = Nächte 10 und 11, am 12. wieder frei
 - **D-22:** Artikelgruppen als pflegbare Liste; Mengeneinheit als feste Auswahl
+- **D-23:** Neue Steuerwerte mit "gültig ab" in der Vergangenheit sind erlaubt (Nachträge); bestehende Rechnungen ändern sich nicht
 
 ### Weiterhin gültig
 - Nach dem Speichern zurück zur Übersicht (Wunsch Alex 08.12.)
