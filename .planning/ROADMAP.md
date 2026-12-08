@@ -145,7 +145,20 @@ Plans:
   5. Admin kann Nummernkreise (Präfix, Startwert, Stellen, Geltungsbereich je Haus oder firmenweit) anlegen; zwei parallele Vergaben liefern nie dieselbe Nummer (Test)
   6. Die Funktionen dieser Phase sind per REST-API und MCP-Tool nutzbar, mit denselben Rechten wie in der Oberfläche, und getestet (D-R14)
 
-**Plans**: TBD
+**Plans**: 11 plans (Wellen 1-11, nacheinander)
+
+Plans:
+- [ ] 03-01-PLAN.md — Rechte und Startrollen (live)
+- [ ] 03-02-PLAN.md — Haus-Schema mit Vorbelegungen, house:migrate (live)
+- [ ] 03-03-PLAN.md — Haus-Muster (Hausbindung, REST/MCP) und Ausstattung
+- [ ] 03-04-PLAN.md — Zimmertypen, Zimmer, Units
+- [ ] 03-05-PLAN.md — Inventar per REST und MCP
+- [ ] 03-06-PLAN.md — Sperren
+- [ ] 03-07-PLAN.md — Steuersätze und Gästekategorien
+- [ ] 03-08-PLAN.md — Verpflegung, Artikelgruppen, Artikel
+- [ ] 03-09-PLAN.md — Nummernkreise: Vergabe und Concurrency-Suite (live)
+- [ ] 03-10-PLAN.md — Nummernkreise: Verwaltung, REST, MCP
+- [ ] 03-11-PLAN.md — Gesamtprüfung und Abnahme
 **UI hint**: yes
 
 ### Phase 4: Preise & Artikel

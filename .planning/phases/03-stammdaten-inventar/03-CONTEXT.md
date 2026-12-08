@@ -37,6 +37,11 @@ Pro Haus pflegbar: Zimmertypen, Zimmer, buchbare Units, Sperren, Steuersätze, V
 ### Rechte
 - **D-18:** Neue Rechte "Stammdaten ansehen", "Stammdaten ändern", "Zimmer sperren", frei an Rollen vergebbar; Nummernkreise nur Admin
 
+- **D-19:** Startrollen erhalten die neuen Rechte: Rezeption "ansehen" + "sperren"; Buchhaltung "ansehen" + "ändern"; Housekeeping "ansehen" + "sperren"
+- **D-20:** Nummernkreise Gast und Debitor firmenweit; Rechnung, Storno und Reservierung je Haus (alles änderbar)
+- **D-21:** Sperrzeitraum wie bei Buchungen: "10. bis 12." = Nächte 10 und 11, am 12. wieder frei
+- **D-22:** Artikelgruppen als pflegbare Liste; Mengeneinheit als feste Auswahl
+
 ### Weiterhin gültig
 - Nach dem Speichern zurück zur Übersicht (Wunsch Alex 08.12.)
 - Jede Funktion auch als REST-Endpunkt und MCP-Tool (`.planning/API-MCP-KONVENTION.md`)
