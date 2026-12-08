@@ -638,7 +638,7 @@ return [
         'plural' => 'Rooms',
         'fields' => ['number' => 'Room number', 'floor' => 'Floor', 'type' => 'Room type', 'gender' => 'Gender'],
         'genders' => ['mixed' => 'Mixed', 'female' => 'Women only', 'male' => 'Men only'],
-        'errors' => ['has_beds' => 'The room still has active beds.', 'not_dorm' => 'Only dormitories have beds.'],
+        'errors' => ['has_beds' => 'The room still has active beds.', 'not_dorm' => 'Only dormitories have beds.', 'inactive_type' => 'This room type is inactive.'],
         'actions' => ['create' => 'Create room', 'submit' => 'Create', 'save' => 'Save room'],
         'notifications' => ['created' => 'Room created', 'saved' => 'Room saved'],
         'empty' => ['heading' => 'No rooms yet', 'body' => 'Add the rooms of this house one by one.'],

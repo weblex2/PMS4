@@ -43,6 +43,12 @@ final class SaveRoom
             'gender' => __('pms.room.fields.gender'),
         ])->validate();
 
+        // Ein bereits zugeordneter, inzwischen inaktiver Typ bleibt speicherbar.
+        if (isset($validated['room_type_id']) && (int) $validated['room_type_id'] !== $room->room_type_id
+            && ! RoomType::query()->findOrFail($validated['room_type_id'])->is_active) {
+            throw ValidationException::withMessages(['room_type_id' => __('pms.room.errors.inactive_type')]);
+        }
+
         DB::connection('house')->transaction(function () use ($room, $validated) {
             if ($room->exists && isset($validated['room_type_id'])
                 && ! RoomType::query()->findOrFail($validated['room_type_id'])->is_dorm

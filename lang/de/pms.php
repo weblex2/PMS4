@@ -638,7 +638,7 @@ return [
         'plural' => 'Zimmer',
         'fields' => ['number' => 'Zimmernummer', 'floor' => 'Etage', 'type' => 'Zimmertyp', 'gender' => 'Geschlecht'],
         'genders' => ['mixed' => 'Gemischt', 'female' => 'Nur Frauen', 'male' => 'Nur Männer'],
-        'errors' => ['has_beds' => 'Das Zimmer hat noch aktive Betten.', 'not_dorm' => 'Betten gibt es nur in Schlafsälen.'],
+        'errors' => ['has_beds' => 'Das Zimmer hat noch aktive Betten.', 'not_dorm' => 'Betten gibt es nur in Schlafsälen.', 'inactive_type' => 'Dieser Zimmertyp ist inaktiv.'],
         'actions' => ['create' => 'Zimmer anlegen', 'submit' => 'Anlegen', 'save' => 'Zimmer speichern'],
         'notifications' => ['created' => 'Zimmer angelegt', 'saved' => 'Zimmer gespeichert'],
         'empty' => ['heading' => 'Noch keine Zimmer', 'body' => 'Legen Sie die Zimmer des Hauses einzeln an.'],
