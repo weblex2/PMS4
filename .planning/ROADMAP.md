@@ -107,7 +107,7 @@ Plans:
 
 **Goal**: Das PMS lässt sich über eine versionierte REST-API und einen MCP-Server steuern; Zugriff nur mit Token, mit den Rechten der Rolle des Benutzers; alle Phase-1-Funktionen (Häuser, Benutzer, Hauswahl) sind darüber nutzbar.
 **Depends on**: Phase 01.1
-**Übertrag aus 01.1 (D-07)**: Ohne Leserecht liefert die API 403; Prüfung über `EffectivePermissions`, Delegation über `DelegationRules` (mit Test)
+**Übertrag aus 01.1 (01.1 D-07)**: Ohne Leserecht liefert die API 403; Prüfung über `EffectivePermissions`, Delegation über `DelegationRules` (mit Test)
 **Requirements**: API-01, API-02, API-03, API-04, API-05, API-06, MCP-01, MCP-02, MCP-03
 **Success Criteria** (what must be TRUE):
 
@@ -117,7 +117,7 @@ Plans:
   4. Der MCP-Server (`laravel/mcp`) bietet Tools für Häuser, Benutzer und Hauswahl, die dieselben Actions aufrufen wie Filament und REST-API, mit denselben Rechten
   5. API- und MCP-Zugriffe (Benutzer, Token, Aktion) stehen im Audit-Log; ein Rate-Limit begrenzt Aufrufe pro Token (Test: Überschreitung ergibt 429)
 
-**Plans:** 8 plans
+**Plans:** 9 plans
 
 Plans:
 
@@ -127,8 +127,9 @@ Plans:
 - [ ] 02-04-PLAN.md — API-Gerüst: HTTPS-Schranke, Fehlerformat, Hauswahl, Audit, Limit (Wave 4)
 - [ ] 02-05-PLAN.md — Häuser- und Benutzer-Endpunkte (Wave 5)
 - [ ] 02-06-PLAN.md — Rollen- und Rechte-Endpunkte (Wave 6)
-- [ ] 02-07-PLAN.md — MCP-Server, Tools, Parität (Wave 7)
-- [ ] 02-08-PLAN.md — OpenAPI-Doku und Abnahme (Wave 8)
+- [ ] 02-07-PLAN.md — MCP-Server, Basis-Tool, Haus- und Benutzer-Tools (Wave 7)
+- [ ] 02-08-PLAN.md — Rechte-Tools, Paritätstest, Konvention (Wave 8)
+- [ ] 02-09-PLAN.md — OpenAPI-Doku und Abnahme (Wave 9)
 
 ### Phase 3: Stammdaten & Inventar
 

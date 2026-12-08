@@ -220,7 +220,7 @@ Zugriff: Standard ist "in `local` für alle offen", und live läuft `APP_ENV=loc
 | Req | Nachweis (Wave 0: alle Dateien fehlen) |
 |-----|----------|
 | API-01 | `Tokens/TokenActionsTest`: selbst/Admin ja, fremd 403; widerrufen/fehlend/inaktiv 401; kein Ablauf |
-| API-02 | `Api/HouseHeaderTest`: 400/403/Admin alle; `Api/PermissionTest`: ohne `users.view` 403 (D-07); Delegation über API |
+| API-02 | `Api/HouseHeaderTest`: 400/403/Admin alle; `Api/PermissionTest`: ohne `users.view` 403 (01.1 D-07); Delegation über API |
 | API-03 | `Api/ErrorFormatTest` je Statuscode, kein Trace |
 | API-04 | `Api/OpenApiTest`: Gast abgewiesen; jede `api/v1`-Route steht in `api.json` |
 | API-05 | `Api/AccessLogTest` für REST und MCP, ohne Geheimnisse |
@@ -248,14 +248,14 @@ Restrisiko: nie ablaufende Admin-Tokens (D-02) bedeuten Vollzugriff bis zum Wide
 6. MCP-Server + Tools
 7. OpenAPI, Abnahme mit echtem Client
 
-## Assumptions / Open Questions
+## Assumptions / Open Questions (RESOLVED)
 | # | Annahme/Frage | Empfehlung |
 |---|---------------|------------|
 | A1 | MCP-Hauswahl als Argument statt Zustand | so umsetzen |
 | A2 | Auch Lesezugriffe 10 Jahre im Audit | so lassen, Menge klein |
 | A3 | 120 Aufrufe/min je Token | konfigurierbar |
 | A4 | `confirm_house_removal` bildet die UI-Rückfrage ab | so umsetzen |
-| Q1 | Eigenes Profil (Name, E-Mail, Sprache) für Nicht-Admins per API? Die UI kann es, eine Action fehlt | an Alex; D-03 spricht dafür |
+| Q1 | Eigenes Profil (Name, E-Mail, Sprache) für Nicht-Admins per API? Die UI kann es, eine Action fehlt | RESOLVED 2026-12-08: nein (D-06). Haus-Logo ebenfalls nein (D-07) |
 
 ## Sources
 - laravel.com/docs/13.x/sanctum, laravel.com/docs/13.x/mcp

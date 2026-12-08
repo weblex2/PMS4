@@ -22,6 +22,12 @@ Versionierte REST-API (`/api/v1`) und MCP-Server für Häuser, Benutzer, Hauswah
 ### Erreichbarkeit
 - **D-05:** MCP und API nur per HTTPS im LAN/Tailscale (`pms.home.noppenberger.org`), nicht öffentlich
 
+### Entscheidungen nach Research (Alex, 2026-12-08)
+- **D-06:** Das eigene Profil ist per API/MCP NICHT änderbar (kein Endpunkt, kein Tool; Ausnahme von D-03)
+- **D-07:** Das Haus-Logo ist per API/MCP NICHT setzbar oder entfernbar (Ausnahme von D-03)
+
+Hinweis: "01.1 D-07" meint in den Plänen die Entscheidung aus Phase 01.1 (403 ohne Leserecht), nicht D-07 oben.
+
 ### Claude's Discretion (Annahmen, Alex kann widersprechen)
 - Per API/MCP angelegte Benutzer erhalten ein zufälliges, nirgends ausgegebenes Passwort; Login erst nach Passwortsetzen durch einen Admin in der Oberfläche (folgt aus D-03)
 - Tokens deaktivierter Benutzer wirken nicht (401); Token-Klartext wird nur einmal angezeigt
