@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages\Auth;
 
+use App\Filament\Pages\ApiTokens;
 use Filament\Actions\Action;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Forms\Components\Select;
@@ -30,6 +31,14 @@ class EditProfile extends BaseEditProfile
             $this->getPasswordConfirmationFormComponent()->label(__('pms.profile.fields.password_confirmation')),
             $this->getCurrentPasswordFormComponent(),
         ]);
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('apiTokens')->label(__('pms.api_token.heading'))->color('gray')
+                ->url(ApiTokens::getUrl()),
+        ];
     }
 
     protected function afterSave(): void

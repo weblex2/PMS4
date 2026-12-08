@@ -549,4 +549,15 @@ return [
             ],
         ],
     ],
+    'api_token' => [
+        'heading' => 'API-Tokens',
+        'subheading' => 'Tokens von :name',
+        'fields' => ['name' => 'Name'],
+        'columns' => ['name' => 'Name', 'created_at' => 'Erstellt', 'last_used_at' => 'Zuletzt benutzt', 'never' => 'Noch nie'],
+        'actions' => ['create' => 'Token erstellen', 'submit' => 'Erstellen', 'revoke' => 'Widerrufen'],
+        'modal' => ['heading' => 'Token widerrufen?', 'body' => 'Anwendungen mit diesem Token („:name“) verlieren sofort den Zugriff.', 'confirm' => 'Token widerrufen', 'cancel' => 'Token behalten'],
+        'plain' => ['heading' => 'Neuer Token', 'body' => 'Jetzt kopieren und sicher ablegen. Der Token wird nur dieses eine Mal angezeigt.'],
+        'empty' => ['heading' => 'Keine Tokens', 'body' => 'Mit einem Token greifen Anwendungen auf die API zu.'],
+        'notifications' => ['revoked' => 'Token widerrufen'],
+    ],
 ];

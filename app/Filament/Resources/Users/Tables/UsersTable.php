@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Tables;
 
 use App\Actions\Users\SetUserActive;
+use App\Filament\Pages\ApiTokens;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -67,6 +68,8 @@ class UsersTable
             ])
             ->recordActions([
                 EditAction::make()->label(__('pms.common.edit')),
+                Action::make('apiTokens')->label(__('pms.api_token.heading'))->color('gray')
+                    ->url(fn (User $record): string => ApiTokens::getUrl(['user' => $record->id])),
                 Action::make('deactivate')->label(__('pms.common.deactivate'))->color('danger')
                     ->visible(fn (User $record): bool => $record->is_active && ! $record->is(auth()->user()))
                     ->requiresConfirmation()

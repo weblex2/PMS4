@@ -549,4 +549,15 @@ return [
             ],
         ],
     ],
+    'api_token' => [
+        'heading' => 'API tokens',
+        'subheading' => 'Tokens of :name',
+        'fields' => ['name' => 'Name'],
+        'columns' => ['name' => 'Name', 'created_at' => 'Created', 'last_used_at' => 'Last used', 'never' => 'Never'],
+        'actions' => ['create' => 'Create token', 'submit' => 'Create', 'revoke' => 'Revoke'],
+        'modal' => ['heading' => 'Revoke token?', 'body' => 'Applications using this token (":name") lose access immediately.', 'confirm' => 'Revoke token', 'cancel' => 'Keep token'],
+        'plain' => ['heading' => 'New token', 'body' => 'Copy it now and store it safely. The token is shown only this once.'],
+        'empty' => ['heading' => 'No tokens', 'body' => 'Applications use a token to access the API.'],
+        'notifications' => ['revoked' => 'Token revoked'],
+    ],
 ];
