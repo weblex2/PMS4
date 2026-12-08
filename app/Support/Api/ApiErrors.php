@@ -2,6 +2,7 @@
 
 namespace App\Support\Api;
 
+use App\Exceptions\HouseUnavailable;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\JsonResponse;
@@ -47,6 +48,10 @@ final class ApiErrors
 
         if ($e instanceof AuthenticationException) {
             return self::response(401, self::codeFor(401));
+        }
+
+        if ($e instanceof HouseUnavailable) {
+            return self::response(503, 'house_unavailable');
         }
 
         if ($e instanceof HttpExceptionInterface) {

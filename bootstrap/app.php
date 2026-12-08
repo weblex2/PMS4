@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Middleware\LogTokenAccess;
 use App\Http\Middleware\RestrictApiTransport;
+use App\Http\Middleware\SetLocale;
 use App\Support\Api\ApiErrors;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -20,6 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo('/admin/login');
         // Global und nach TrustProxies, damit secure() und ip() den Proxy berücksichtigen.
         $middleware->append(RestrictApiTransport::class);
+        // ThrottleRequests wird sonst direkt hinter auth sortiert: abgewiesene Aufrufe (429) fehlten im Log.
+        $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: LogTokenAccess::class);
+        // Fehlermeldungen (auch 429) in der Sprache des Benutzers.
+        $middleware->prependToPriorityList(before: LogTokenAccess::class, prepend: SetLocale::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

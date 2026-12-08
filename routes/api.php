@@ -1,10 +1,22 @@
 <?php
 
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Middleware\LogTokenAccess;
+use App\Http\Middleware\ResolveApiHouse;
 use App\Http\Middleware\SetLocale;
+use App\Http\Resources\V1\HouseResource;
+use App\Support\CurrentHouse;
 use Illuminate\Support\Facades\Route;
 
 // Transport-Schranke (HTTPS, LAN/Tailscale) ist global registriert, siehe bootstrap/app.php.
-Route::prefix('v1')->middleware(['auth:sanctum', SetLocale::class])->group(function () {
-    Route::get('me', MeController::class);
-});
+// Die Reihenfolge Log vor Limit erzwingt zusätzlich die Prioritätsliste dort.
+Route::prefix('v1')
+    ->middleware(['auth:sanctum', SetLocale::class, LogTokenAccess::class, 'throttle:pms-token'])
+    ->group(function () {
+        Route::get('me', MeController::class);
+
+        // Hausgebundene Routen.
+        Route::middleware(ResolveApiHouse::class)->group(function () {
+            Route::get('houses/current', fn () => new HouseResource(app(CurrentHouse::class)->house));
+        });
+    });
