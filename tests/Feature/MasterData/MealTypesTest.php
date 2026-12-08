@@ -4,6 +4,10 @@ use App\Actions\MasterData\SaveMealType;
 use App\Filament\Resources\MealTypes\Pages\CreateMealType;
 use App\Filament\Resources\MealTypes\Pages\EditMealType;
 use App\Filament\Resources\MealTypes\Pages\ListMealTypes;
+use App\Mcp\Servers\PmsServer;
+use App\Mcp\Tools\MasterData\ListMealTypes as ListTool;
+use App\Mcp\Tools\MasterData\SaveMealType as SaveTool;
+use App\Models\AccessRole;
 use App\Models\Audit;
 use App\Models\House\MealType;
 use App\Models\User;
@@ -97,3 +101,46 @@ it('refuses saving without the manage right', function () {
 
     ($this->save)(['code' => 'SN', 'name_de' => 'Snack', 'name_en' => 'Snack']);
 })->throws(AuthorizationException::class);
+
+function mealApi(User $user, string $method, string $path, array $data = [])
+{
+    app('auth')->forgetGuards();
+
+    return test()->flushHeaders()->withToken($user->createToken('t')->plainTextToken)
+        ->json($method, apiUrl($path), $data, ['X-House-Id' => (string) test()->house->id]);
+}
+
+it('keeps components and fields that a PATCH does not send', function () {
+    $hb = ($this->meal)('HB');
+    $parts = [($this->meal)('BF')->id, ($this->meal)('DI')->id];
+    $expected = ['id' => $hb->id, 'code' => 'HB', 'name_de' => 'Halbpension', 'name_en' => 'Half', 'is_active' => true, 'component_ids' => $parts];
+
+    mealApi($this->actor, 'PATCH', "meal-types/{$hb->id}", ['name_en' => 'Half'])->assertOk()->assertJsonPath('data', $expected);
+    mealApi($this->actor, 'PATCH', "meal-types/{$hb->id}", ['component_ids' => []])->assertOk()
+        ->assertJsonPath('data', [...$expected, 'component_ids' => []]);
+});
+
+it('guards every REST route', function () {
+    $nobody = User::factory()->withRoleIn($this->house, AccessRole::factory()->create())->create();
+    $data = ['code' => 'SN', 'name_de' => 'Snack', 'name_en' => 'Snack'];
+
+    mealApi($this->viewer, 'POST', 'meal-types', $data)->assertForbidden();
+    $id = mealApi($this->actor, 'POST', 'meal-types', $data)->assertCreated()->json('data.id');
+    mealApi($this->viewer, 'GET', 'meal-types')->assertOk()->assertJsonPath('meta.total', 7);
+    mealApi($nobody, 'GET', 'meal-types')->assertForbidden();
+    mealApi($this->viewer, 'PATCH', "meal-types/{$id}", ['name_en' => 'x'])->assertForbidden();
+});
+
+it('guards every MCP tool and passes components', function () {
+    $as = fn (User $user, string $tool, array $args = []) => PmsServer::actingAs($user)
+        ->tool($tool, ['house_id' => $this->house->id, ...$args]);
+    $data = ['code' => 'SN', 'name_de' => 'Snack', 'name_en' => 'Snack', 'component_ids' => [($this->meal)('BF')->id]];
+
+    $as($this->viewer, ListTool::class)->assertOk()->assertSee('Halbpension');
+    $as(User::factory()->create(), ListTool::class)->assertHasErrors();
+    $as($this->viewer, SaveTool::class, $data)->assertHasErrors();
+    $as($this->actor, SaveTool::class, $data)->assertOk();
+    $as($this->actor, SaveTool::class, ['id' => ($this->meal)('SN')->id, 'name_en' => 'Bite'])->assertOk();
+
+    expect(($this->parts)('SN'))->toBe(['BF']);
+});

@@ -19,9 +19,11 @@ use App\Mcp\Tools\Inventory\UpdateUnit;
 use App\Mcp\Tools\MasterData\DeleteTaxRateValue;
 use App\Mcp\Tools\MasterData\ListAmenities;
 use App\Mcp\Tools\MasterData\ListGuestCategories;
+use App\Mcp\Tools\MasterData\ListMealTypes;
 use App\Mcp\Tools\MasterData\ListTaxRates;
 use App\Mcp\Tools\MasterData\SaveAmenity;
 use App\Mcp\Tools\MasterData\SaveGuestCategory;
+use App\Mcp\Tools\MasterData\SaveMealType;
 use App\Mcp\Tools\MasterData\SaveTaxRate;
 use App\Mcp\Tools\MasterData\SetTaxRateValue;
 use App\Mcp\Tools\Rights\GetUserRights;
@@ -74,6 +76,9 @@ const PARITY = [
     'PATCH tax-rates/{id}' => SaveTaxRate::class,
     'PUT tax-rates/{id}/values' => SetTaxRateValue::class,
     'DELETE tax-rates/{id}/values/{valueId}' => DeleteTaxRateValue::class,
+    'GET meal-types' => ListMealTypes::class,
+    'POST meal-types' => SaveMealType::class,
+    'PATCH meal-types/{id}' => SaveMealType::class,
     'GET guest-categories' => ListGuestCategories::class,
     'POST guest-categories' => SaveGuestCategory::class,
     'PATCH guest-categories/{id}' => SaveGuestCategory::class,
