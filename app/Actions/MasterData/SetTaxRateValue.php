@@ -4,7 +4,6 @@ namespace App\Actions\MasterData;
 
 use App\Models\House\TaxRate;
 use App\Models\User;
-use App\Support\MasterData\HouseDate;
 use App\Support\MasterData\HouseGate;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -15,8 +14,8 @@ final class SetTaxRateValue
     public function __construct(private readonly HouseGate $gate) {}
 
     /**
-     * Wert anlegen oder ersetzen. Nachträge in der Vergangenheit sind erlaubt (D-23),
-     * ein bereits geltender Wert wird aber nie überschrieben.
+     * Wert anlegen oder ersetzen, auch in der Vergangenheit (D-23, D-24).
+     * Gesperrt ist nur ein bereits verwendeter Wert (TaxRateValueRules::isUsed).
      *
      * @param  array<string, mixed>  $data
      */
@@ -33,8 +32,8 @@ final class SetTaxRateValue
             if ($value === null) {
                 $tax->values()->create($validated);
             } elseif (bccomp($value->rate, number_format((float) $validated['rate'], 2, '.', ''), 2) !== 0) {
-                if ($validated['valid_from'] <= HouseDate::today()->toDateString()) {
-                    throw ValidationException::withMessages(['rate' => __('pms.tax_rate.errors.in_effect')]);
+                if (TaxRateValueRules::isUsed($value)) {
+                    throw ValidationException::withMessages(['rate' => __('pms.tax_rate.errors.used')]);
                 }
 
                 $value->update(['rate' => $validated['rate']]);

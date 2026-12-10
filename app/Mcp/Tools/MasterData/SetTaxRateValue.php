@@ -12,7 +12,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
 
-#[Description('Adds the value of a tax rate valid from a date, or replaces a future one. Values already in effect cannot be replaced.')]
+#[Description('Adds the value of a tax rate valid from a date, or replaces the value of that date, also a past one.')]
 class SetTaxRateValue extends HouseTool
 {
     public function schema(JsonSchema $schema): array

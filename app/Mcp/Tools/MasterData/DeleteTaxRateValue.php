@@ -10,7 +10,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
 
-#[Description('Deletes a future value of a tax rate. The only value of a tax rate stays.')]
+#[Description('Deletes a value of a tax rate, also a past one. The last remaining value of a tax rate stays.')]
 class DeleteTaxRateValue extends HouseTool
 {
     public function schema(JsonSchema $schema): array

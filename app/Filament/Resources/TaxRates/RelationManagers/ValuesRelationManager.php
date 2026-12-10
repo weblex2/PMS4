@@ -4,10 +4,10 @@ namespace App\Filament\Resources\TaxRates\RelationManagers;
 
 use App\Actions\MasterData\DeleteTaxRateValue;
 use App\Actions\MasterData\SetTaxRateValue;
+use App\Actions\MasterData\TaxRateValueRules;
 use App\Filament\Concerns\BoundToHouse;
 use App\Filament\Resources\TaxRates\TaxRateResource;
 use App\Models\House\TaxRateValue;
-use App\Support\MasterData\HouseDate;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
@@ -78,7 +78,7 @@ class ValuesRelationManager extends RelationManager
                     ->color('danger')
                     ->authorize($mayEdit)
                     // Dieselben Verbote erzwingt die Action; hier nur ausblenden.
-                    ->visible(fn (TaxRateValue $record): bool => $record->valid_from->toDateString() > HouseDate::today()->toDateString()
+                    ->visible(fn (TaxRateValue $record): bool => ! TaxRateValueRules::isUsed($record)
                         && $this->getOwnerRecord()->values()->count() > 1)
                     ->requiresConfirmation()
                     ->modalHeading(__('pms.tax_rate.modal.heading'))
