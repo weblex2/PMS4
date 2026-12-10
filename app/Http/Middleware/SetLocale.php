@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\I18n\Languages;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -14,7 +15,7 @@ class SetLocale
         $user = $request->user();
 
         if ($user) {
-            $locale = in_array($user->locale, ['de', 'en'], true)
+            $locale = in_array($user->locale, Languages::activeCodes(), true)
                 ? $user->locale
                 : config('app.fallback_locale');
 

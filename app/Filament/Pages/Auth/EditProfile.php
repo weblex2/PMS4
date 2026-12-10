@@ -3,6 +3,7 @@
 namespace App\Filament\Pages\Auth;
 
 use App\Filament\Pages\ApiTokens;
+use App\Support\I18n\Languages;
 use Filament\Actions\Action;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Forms\Components\Select;
@@ -21,9 +22,9 @@ class EditProfile extends BaseEditProfile
             $this->getEmailFormComponent()->label(__('pms.profile.fields.email')),
             Select::make('locale')
                 ->label(__('pms.profile.fields.language'))
-                ->options(['de' => __('pms.locale.de'), 'en' => __('pms.locale.en')])
+                ->options(fn (): array => Languages::active())
                 ->required()
-                ->in(['de', 'en'])
+                ->in(fn (): array => Languages::activeCodes())
                 ->helperText(__('pms.profile.helpers.language')),
             $this->getPasswordFormComponent()
                 ->label(__('pms.profile.fields.password'))
@@ -46,7 +47,7 @@ class EditProfile extends BaseEditProfile
         // Neue Sprache sofort setzen, damit die Erfolgsmeldung bereits in ihr erscheint.
         $locale = $this->getUser()->locale;
 
-        if (in_array($locale, ['de', 'en'], true)) {
+        if (in_array($locale, Languages::activeCodes(), true)) {
             app()->setLocale($locale);
             Carbon::setLocale($locale);
         }
@@ -67,12 +68,12 @@ class EditProfile extends BaseEditProfile
         return static::getUrl();
     }
 
-    public function getTitle(): string | Htmlable
+    public function getTitle(): string|Htmlable
     {
         return __('pms.profile.heading');
     }
 
-    public function getHeading(): string | Htmlable
+    public function getHeading(): string|Htmlable
     {
         return __('pms.profile.heading');
     }

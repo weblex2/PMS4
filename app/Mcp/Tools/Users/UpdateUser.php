@@ -7,6 +7,7 @@ use App\Actions\Users\UserDirectory;
 use App\Http\Resources\V1\UserResource;
 use App\Mcp\Tools\AdminOnly;
 use App\Mcp\Tools\PmsTool;
+use App\Support\I18n\Languages;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Arr;
 use Laravel\Mcp\Request;
@@ -26,7 +27,7 @@ class UpdateUser extends PmsTool
             'first_name' => $schema->string(),
             'name' => $schema->string()->description('Last name.'),
             'email' => $schema->string(),
-            'locale' => $schema->string()->enum(['de', 'en']),
+            'locale' => $schema->string()->enum(Languages::activeCodes()),
             'is_active' => $schema->boolean(),
             'houses' => $schema->array()->items($schema->integer())->description('Complete list of house ids.'),
             'confirm_house_removal' => $schema->boolean()->description('Must be true if removing a house deletes roles or exceptions.'),

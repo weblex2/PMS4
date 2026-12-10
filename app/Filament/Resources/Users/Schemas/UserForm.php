@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Schemas;
 
 use App\Models\House;
 use App\Models\User;
+use App\Support\I18n\Languages;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -56,7 +57,7 @@ class UserForm
             ]),
             Section::make(__('pms.user.sections.preferences'))->schema([
                 Select::make('locale')->label(__('pms.user.fields.locale'))->required()->default('de')
-                    ->options(['de' => __('pms.locale.de'), 'en' => __('pms.locale.en')])
+                    ->options(fn (): array => Languages::active())
                     ->helperText(__('pms.user.helpers.locale')),
             ]),
         ]);
