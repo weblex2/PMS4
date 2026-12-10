@@ -3,6 +3,7 @@
 use App\Actions\MasterData\DeleteTaxRateValue;
 use App\Actions\MasterData\SaveTaxRate;
 use App\Actions\MasterData\SetTaxRateValue;
+use App\Actions\MasterData\TaxRateValueRules;
 use App\Filament\Resources\TaxRates\Pages\CreateTaxRate;
 use App\Filament\Resources\TaxRates\Pages\EditTaxRate;
 use App\Filament\Resources\TaxRates\RelationManagers\ValuesRelationManager;
@@ -84,34 +85,62 @@ it('determines the rate valid on a date, also for late additions in the past', f
     expect(($this->on)($tax, '2027-02-01'))->toBe('16.00');
 });
 
-it('replaces only future values', function () {
+it('replaces values, also past ones (D-24)', function () {
     $tax = ($this->make)();
     ($this->set)($tax->id, '2027-03-11', 8);
     ($this->set)($tax->id, '2027-03-12', 9);
     ($this->set)($tax->id, '2027-03-12', 10);
+    ($this->set)($tax->id, '2027-01-01', 19);
+    ($this->set)($tax->id, '2027-03-11', '8.5');
 
     expect(($this->on)($tax, '2027-03-12'))->toBe('10.00')
-        ->and(taxErrors(fn () => ($this->set)($tax->id, '2027-01-01', 19)))->toBe(['rate'])
-        ->and(taxErrors(fn () => ($this->set)($tax->id, '2027-03-11', 19)))->toBe(['rate'])
+        ->and(($this->on)($tax, '2027-01-01'))->toBe('19.00')
+        ->and(($this->on)($tax, '2027-03-11'))->toBe('8.50')
         // derselbe Satz noch einmal ändert nichts
-        ->and(taxErrors(fn () => ($this->set)($tax->id, '2027-03-11', '8.00')))->toBe([])
+        ->and(taxErrors(fn () => ($this->set)($tax->id, '2027-03-11', '8.50')))->toBe([])
         ->and($tax->values()->count())->toBe(3);
 });
 
-it('deletes only future values and never the only one', function () {
+it('deletes values, also past ones, but never the last remaining one (D-24)', function () {
     $tax = ($this->make)();
     ($this->set)($tax->id, '2027-03-11', 8);
     ($this->set)($tax->id, '2027-03-12', 9);
 
-    foreach (['2027-01-01', '2027-03-11'] as $from) {
-        expect(taxErrors(fn () => ($this->delete)($tax->id, ($this->valueId)($tax, $from))))->toBe(['value']);
-    }
+    ($this->delete)($tax->id, ($this->valueId)($tax, '2027-01-01'));
+    ($this->delete)($tax->id, ($this->valueId)($tax, '2027-03-11'));
 
-    ($this->delete)($tax->id, ($this->valueId)($tax, '2027-03-12'));
+    expect($tax->values()->count())->toBe(1)
+        ->and(taxErrors(fn () => ($this->delete)($tax->id, ($this->valueId)($tax, '2027-03-12'))))->toBe(['value'])
+        ->and($tax->values()->count())->toBe(1);
+
     $future = ($this->save)(['name' => 'Neu', 'valid_from' => '2028-01-01', 'rate' => 5]);
 
-    expect($tax->values()->count())->toBe(2)
-        ->and(taxErrors(fn () => ($this->delete)($future->id, ($this->valueId)($future, '2028-01-01'))))->toBe(['value']);
+    expect(taxErrors(fn () => ($this->delete)($future->id, ($this->valueId)($future, '2028-01-01'))))->toBe(['value']);
+});
+
+it('has a single hook for invoice usage that locks nothing yet (Phase 10)', function () {
+    $tax = ($this->make)();
+
+    expect(TaxRateValueRules::isUsed($tax->values()->firstOrFail()))->toBeFalse();
+});
+
+it('changes and deletes past values per REST and MCP (D-24)', function () {
+    $tax = ($this->make)();
+
+    taxApi($this->actor, 'PUT', "tax-rates/{$tax->id}/values", ['valid_from' => '2027-01-01', 'rate' => 19])
+        ->assertOk()->assertJsonPath('data.values.0.rate', '19.00');
+    taxApi($this->actor, 'PUT', "tax-rates/{$tax->id}/values", ['valid_from' => '2027-02-01', 'rate' => 7])->assertOk();
+    taxApi($this->actor, 'DELETE', "tax-rates/{$tax->id}/values/".($this->valueId)($tax, '2027-01-01'))->assertNoContent();
+
+    $as = fn (string $tool, array $args) => PmsServer::actingAs($this->actor)
+        ->tool($tool, ['house_id' => $this->house->id, 'id' => $tax->id, ...$args]);
+    $as(SetTool::class, ['valid_from' => '2027-02-01', 'rate' => 16])->assertOk();
+    $as(SetTool::class, ['valid_from' => '2027-03-01', 'rate' => 7])->assertOk();
+    $as(DeleteTool::class, ['value_id' => ($this->valueId)($tax, '2027-02-01')])->assertOk();
+    $as(DeleteTool::class, ['value_id' => ($this->valueId)($tax, '2027-03-01')])->assertHasErrors();
+
+    expect($tax->values()->count())->toBe(1)
+        ->and(($this->on)($tax, '2027-03-01'))->toBe('7.00');
 });
 
 it('keeps is_active and the values when only the name changes', function () {
@@ -179,13 +208,15 @@ it('creates and maintains values in the panel through the actions', function () 
 
     $manager = Livewire::test(ValuesRelationManager::class, ['ownerRecord' => $tax, 'pageClass' => EditTaxRate::class])
         ->callTableAction('setValue', data: ['valid_from' => '2027-01-01', 'rate' => '19'])
-        ->assertHasTableActionErrors(['rate'])
-        ->unmountTableAction()
-        ->callTableAction('setValue', data: ['valid_from' => '2027-06-01', 'rate' => '19'])
+        ->assertHasNoTableActionErrors()
+        ->callTableAction('setValue', data: ['valid_from' => '2027-02-01', 'rate' => '7'])
         ->assertHasNoTableActionErrors();
 
-    $manager->assertTableActionHidden('deleteValue', $tax->values()->whereDate('valid_from', '2027-01-01')->first())
-        ->callTableAction('deleteValue', $tax->values()->whereDate('valid_from', '2027-06-01')->first());
+    expect(($this->on)($tax, '2027-01-01'))->toBe('19.00');
+
+    $manager->assertTableActionVisible('deleteValue', $tax->values()->whereDate('valid_from', '2027-01-01')->first())
+        ->callTableAction('deleteValue', $tax->values()->whereDate('valid_from', '2027-01-01')->first())
+        ->assertTableActionHidden('deleteValue', $tax->values()->whereDate('valid_from', '2027-02-01')->first());
 
     expect($tax->values()->count())->toBe(1);
 });
