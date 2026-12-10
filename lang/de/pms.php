@@ -781,6 +781,19 @@ return [
         'notifications' => ['created' => 'Nummernkreis angelegt', 'saved' => 'Nummernkreis gespeichert', 'deleted' => 'Nummernkreis gelöscht'],
     ],
     'translations' => [
+        'columns' => ['changed' => 'Geändert'],
+        'filters' => ['missing' => 'Fehlt in Sprache'],
+        'helpers' => [
+            'page' => 'Texte direkt in der Liste ändern. Ein leeres Feld setzt den Text auf den Wert aus der Sprachdatei zurück; fehlt er dort, erscheint Deutsch.',
+            'file_value' => 'Wert aus der Sprachdatei: :value',
+        ],
+        'actions' => ['reset' => 'Auf Dateiwert zurücksetzen', 'keep' => 'Text behalten'],
+        'notifications' => [
+            'saved' => 'Übersetzung gespeichert',
+            'reset' => 'Übersetzung zurückgesetzt',
+            'failed' => 'Übersetzung nicht gespeichert',
+        ],
+        'empty' => ['heading' => 'Keine Texte gefunden'],
         'fields' => [
             'namespace' => 'Bereich',
             'group' => 'Gruppe',

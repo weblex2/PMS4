@@ -781,6 +781,19 @@ return [
         'notifications' => ['created' => 'Number range created', 'saved' => 'Number range saved', 'deleted' => 'Number range deleted'],
     ],
     'translations' => [
+        'columns' => ['changed' => 'Changed'],
+        'filters' => ['missing' => 'Missing in language'],
+        'helpers' => [
+            'page' => 'Edit texts directly in the list. An empty field resets the text to the language file value; if there is none, German is shown.',
+            'file_value' => 'Language file value: :value',
+        ],
+        'actions' => ['reset' => 'Reset to file value', 'keep' => 'Keep text'],
+        'notifications' => [
+            'saved' => 'Translation saved',
+            'reset' => 'Translation reset',
+            'failed' => 'Translation not saved',
+        ],
+        'empty' => ['heading' => 'No texts found'],
         'fields' => [
             'namespace' => 'Namespace',
             'group' => 'Group',
