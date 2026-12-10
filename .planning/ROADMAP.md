@@ -163,6 +163,22 @@ Plans:
 - [ ] 03-13-PLAN.md — Gesamtprüfung und Abnahme
 **UI hint**: yes
 
+### Phase 03.1: Übersetzungen pflegbar (INSERTED)
+
+**Goal**: Alle Oberflächentexte liegen in einer Tabelle und sind über eine Seite "Übersetzungen" pflegbar; neue Sprachen lassen sich ohne Programmierung anlegen.
+
+**Entscheidungen Alex (10.12.2026):**
+- **D-01:** Nur Oberflächentexte (lang-Dateien inkl. Filament-Overrides); Stammdaten-Namen (`name_de`/`name_en`) bleiben in ihren Formularen
+- **D-02:** Neue Sprachen in der Oberfläche anlegbar; fehlende Texte fallen auf Deutsch zurück
+- **D-03:** Eigenes Recht "Übersetzungen pflegen", an Rollen vergebbar
+- Vorschlag Claude (in Discuss bestätigen): Dateien bleiben Ausgangsstand, Tabelle überschreibt; neue Schlüssel späterer Phasen kommen automatisch dazu; Suche, Filter "fehlt", Bearbeiten in der Liste; Änderungen im Audit-Log
+**Requirements**: TBD
+**Depends on:** Phase 3
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 03.1 to break down)
+
 ### Phase 4: Preise & Artikel
 
 **Goal**: Der Gesamtpreis für einen Aufenthalt wird automatisch und nachvollziehbar aus Artikeln, Saisons, Gästekategorien, Gruppenrabatten, Verpflegung und City-Tax berechnet.
