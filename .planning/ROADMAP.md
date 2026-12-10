@@ -172,12 +172,16 @@ Plans:
 - **D-02:** Neue Sprachen in der Oberfläche anlegbar; fehlende Texte fallen auf Deutsch zurück
 - **D-03:** Eigenes Recht "Übersetzungen pflegen", an Rollen vergebbar
 - Vorschlag Claude (in Discuss bestätigen): Dateien bleiben Ausgangsstand, Tabelle überschreibt; neue Schlüssel späterer Phasen kommen automatisch dazu; Suche, Filter "fehlt", Bearbeiten in der Liste; Änderungen im Audit-Log
-**Requirements**: TBD
+**Requirements**: I18N-03, I18N-04, I18N-05
 **Depends on:** Phase 3
-**Plans:** 0 plans
+**Plans:** 5 plans
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 03.1 to break down)
+- [ ] 03.1-01-PLAN.md — Tabellen languages/translations, Live-Migration mit Dump
+- [ ] 03.1-02-PLAN.md — Loader-Dekorator: DB überschreibt Datei, Cache, Ausfall-Fallback
+- [ ] 03.1-03-PLAN.md — Recht translations.manage (global), Katalog, Actions Übersetzungen/Sprachen
+- [ ] 03.1-04-PLAN.md — Sprachwahl dynamisch, Sprachen-Verwaltung, Seite "Übersetzungen"
+- [ ] 03.1-05-PLAN.md — REST/MCP + Parität, Gesamtprüfung, Abnahme Alex
 
 ### Phase 4: Preise & Artikel
 
