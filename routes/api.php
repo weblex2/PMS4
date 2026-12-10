@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\ArticleGroupController;
 use App\Http\Controllers\Api\V1\GuestCategoryController;
 use App\Http\Controllers\Api\V1\HouseController;
 use App\Http\Controllers\Api\V1\HouseUserController;
+use App\Http\Controllers\Api\V1\LanguageController;
 use App\Http\Controllers\Api\V1\MealTypeController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NumberSequenceController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\RoomTypeController;
 use App\Http\Controllers\Api\V1\TaxRateController;
+use App\Http\Controllers\Api\V1\TranslationController;
 use App\Http\Controllers\Api\V1\UnitBlockController;
 use App\Http\Controllers\Api\V1\UnitController;
 use App\Http\Controllers\Api\V1\UserController;
@@ -93,6 +95,14 @@ Route::prefix('v1')
         Route::post('number-sequences', [NumberSequenceController::class, 'store']);
         Route::patch('number-sequences/{id}', [NumberSequenceController::class, 'update'])->where('id', $number);
         Route::delete('number-sequences/{id}', [NumberSequenceController::class, 'destroy'])->where('id', $number);
+
+        // Oberflächentexte und Sprachen (global, Recht translations.manage); Schlüssel stehen im Body.
+        Route::get('translations', [TranslationController::class, 'index']);
+        Route::put('translations', [TranslationController::class, 'update']);
+        Route::post('translations/reset', [TranslationController::class, 'reset']);
+        Route::get('languages', [LanguageController::class, 'index']);
+        Route::post('languages', [LanguageController::class, 'store']);
+        Route::patch('languages/{id}', [LanguageController::class, 'update'])->where('id', $number);
 
         Route::get('users', [UserController::class, 'index']);
         Route::post('users', [UserController::class, 'store']);

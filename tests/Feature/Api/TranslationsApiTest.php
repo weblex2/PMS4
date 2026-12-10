@@ -56,7 +56,7 @@ it('saves a text, lists it as db and resets it to the file value', function () {
 
 it('rejects a value without the placeholder with a field error', function () {
     apiSend('PUT', $this->admin, 'translations', ['group' => 'validation', 'key' => 'required', 'locale' => 'de', 'value' => 'Pflichtfeld'])
-        ->assertUnprocessable()->assertJsonValidationErrors('value');
+        ->assertUnprocessable()->assertJsonStructure(['error' => ['details' => ['value']]]);
 
     expect(Translation::query()->count())->toBe(0);
 });
@@ -82,5 +82,5 @@ it('creates and patches languages; patch changes only sent fields', function () 
     apiSend('PATCH', $this->translator, "languages/{$id}", ['name' => 'Français'])
         ->assertOk()->assertJsonPath('data.name', 'Français')->assertJsonPath('data.is_active', false);
 
-    apiSend('PATCH', $this->translator, "languages/{$id}", ['code' => 'es'])->assertUnprocessable()->assertJsonValidationErrors('code');
+    apiSend('PATCH', $this->translator, "languages/{$id}", ['code' => 'es'])->assertUnprocessable()->assertJsonStructure(['error' => ['details' => ['code']]]);
 });
