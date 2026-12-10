@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Fundament** - Auth, Rollen, Filament-Panel, Mehrsprachigkeit DE/EN, Audit-Log, Häuser mit eigener DB, Pest-Basis (completed 2026-12-07)
 - [x] **Phase 2: API & MCP-Grundlage** - Sanctum-Token, REST-API `/api/v1`, OpenAPI-Doku, MCP-Server, Audit und Rate-Limit für API/MCP
-- [ ] **Phase 3: Stammdaten & Inventar** - Zimmertypen, Zimmer, Betten/Units, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikelstamm, Nummernkreise
+- [x] **Phase 3: Stammdaten & Inventar** - Zimmertypen, Zimmer, Betten/Units, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikelstamm, Nummernkreise (completed 2026-12-10)
 - [ ] **Phase 4: Preise & Artikel** - Artikelmodell (Preis/Steuersatz/Konto), Ratenpläne, Saisons, Extras, City-Tax-Regel, automatische Preisberechnung
 - [ ] **Phase 5: Reservierungen & Gäste** - Gästestamm (per Haus oder firmenweit) mit Blacklist, Reservierung, Verfügbarkeit ohne Überbuchung, Bettzuweisung, Gruppen + Rooming-List
 - [ ] **Phase 6: Gruppen-Zimmerbelegung** - Automatische Verteilung von Gruppen/Schulklassen auf Zimmer und Betten, manuell korrigierbar
@@ -160,7 +160,7 @@ Plans:
 - [x] 03-10-PLAN.md — Artikelgruppen und Artikel
 - [x] 03-11-PLAN.md — Nummernkreise: Vergabe und Concurrency-Suite (live)
 - [x] 03-12-PLAN.md — Nummernkreise: Verwaltung, REST, MCP
-- [ ] 03-13-PLAN.md — Gesamtprüfung und Abnahme
+- [x] 03-13-PLAN.md — Gesamtprüfung und Abnahme
 **UI hint**: yes
 
 ### Phase 03.1: Übersetzungen pflegbar (INSERTED)
@@ -283,6 +283,7 @@ Plans:
 **Depends on**: Phase 9
 **Requirements**: BILL-01, BILL-02, BILL-03, BILL-04, BILL-05, ACC-02, NUM-03
 **Hinweis**: ACC-02 — **Detailklärung mit Alex vor Phase-Planung nötig** (Konten/Erlöskonten, Steuerschlüssel, Folio-Zuordnung je Artikel). NUM-03: Lücken in Rechnungsnummern sind GoBD-relevant — Behandlung fachlich ungeprüft, vor Planung klären.
+**Hinweis D-24**: Steuerwerte sind bis hier frei korrigierbar. Phase 10 muss `TaxRateValueRules::isUsed` gegen Rechnungen prüfen lassen (Sperre ab Verwendung).
 **Success Criteria** (what must be TRUE):
 
   1. Aus einem Folio entsteht eine Rechnung mit Nummer aus dem Nummernkreis, korrekter MwSt. je Artikel und PDF
@@ -321,7 +322,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 |-------|----------------|--------|-----------|
 | 1. Fundament | 20/20 | Complete    | 2026-12-07 |
 | 2. API & MCP-Grundlage | 9/9 | Complete | 2026-12-08 |
-| 3. Stammdaten & Inventar | 12/13 | In Progress|  |
+| 3. Stammdaten & Inventar | 13/13 | Complete   | 2026-12-10 |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
 | 5. Reservierungen & Gäste | 0/TBD | Not started | - |
 | 6. Gruppen-Zimmerbelegung | 0/TBD | Not started | - |
