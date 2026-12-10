@@ -88,3 +88,68 @@ it('falls back to german for an unknown stored locale', function () {
 it('registers SetLocale as persistent livewire middleware', function () {
     expect(Livewire::getPersistentMiddleware())->toContain(SetLocale::class);
 });
+
+function addFrench(): void
+{
+    \App\Models\Language::query()->create(['code' => 'fr', 'name' => 'Français', 'is_active' => true]);
+    \App\Support\I18n\Languages::forget();
+}
+
+it('offers and saves an active new language in the profile (D-02)', function () {
+    addFrench();
+    $user = User::factory()->create(['locale' => 'de']);
+    $this->actingAs($user);
+
+    Livewire::test(EditProfile::class)
+        ->assertFormFieldExists('locale', fn ($field) => array_key_exists('fr', $field->getOptions()))
+        ->fillForm(['locale' => 'fr'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($user->fresh()->locale)->toBe('fr');
+});
+
+it('renders an active new language with db overrides and german fallback', function () {
+    addFrench();
+    \App\Models\Translation::query()->create(['namespace' => '*', 'group' => 'pms', 'key' => 'profile.actions.save', 'locale' => 'fr', 'value' => 'Enregistrer le profil']);
+    app('translator')->setLoaded([]);
+    $user = User::factory()->create(['locale' => 'fr']);
+
+    $this->actingAs($user)->get('/admin/profile')
+        ->assertOk()
+        ->assertSee('lang="fr"', false)
+        ->assertSee('Enregistrer le profil')
+        ->assertSee('Profil – PMS');
+});
+
+it('falls back to german and rejects a deactivated language', function () {
+    addFrench();
+    $user = User::factory()->create(['locale' => 'fr']);
+    \App\Models\Language::query()->where('code', 'fr')->update(['is_active' => false]);
+    \App\Support\I18n\Languages::forget();
+
+    $this->actingAs($user->fresh())->get('/admin/profile')->assertOk()->assertSee('lang="de"', false);
+
+    Livewire::test(EditProfile::class)
+        ->fillForm(['locale' => 'fr'])
+        ->call('save')
+        ->assertHasFormErrors(['locale']);
+});
+
+it('uses exactly the active codes in user rules and mcp schemas', function () {
+    addFrench();
+    $schema = fn (string $tool) => app($tool)->toArray()['inputSchema']['properties']['locale']['enum'];
+
+    expect(validator(['locale' => 'fr'], ['locale' => \App\Actions\Users\UserRules::forCreate()['locale']])->passes())->toBeTrue()
+        ->and(validator(['locale' => 'es'], ['locale' => \App\Actions\Users\UserRules::forCreate()['locale']])->passes())->toBeFalse()
+        ->and($schema(\App\Mcp\Tools\Users\CreateUser::class))->toBe(['de', 'en', 'fr'])
+        ->and($schema(\App\Mcp\Tools\Users\UpdateUser::class))->toBe(['de', 'en', 'fr']);
+});
+
+it('offers active languages in the user form', function () {
+    addFrench();
+    $this->actingAs(User::factory()->admin()->create());
+
+    Livewire::test(\App\Filament\Resources\Users\Pages\CreateUser::class)
+        ->assertFormFieldExists('locale', fn ($field) => array_keys($field->getOptions()) === ['de', 'en', 'fr']);
+});
