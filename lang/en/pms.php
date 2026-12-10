@@ -2,6 +2,8 @@
 
 return [
     'nav' => [
+        'languages' => 'Languages',
+        'translations' => 'Translations',
         'number_sequences' => 'Number ranges',
         'room_types' => 'Room types',
         'rooms' => 'Rooms',
@@ -48,6 +50,10 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'languages' => 'Languages',
+            'language_create' => 'Create language',
+            'language_edit' => 'Edit language',
+            'translations' => 'Translations',
             'number_sequences' => 'Number ranges',
             'number_sequence_create' => 'Create number range',
             'number_sequence_edit' => 'Edit number range',
@@ -791,6 +797,11 @@ return [
         ],
     ],
     'languages' => [
+        'model' => 'Language',
+        'plural' => 'Languages',
+        'helpers' => ['code' => 'Two lowercase letters, optionally a region (e.g. fr, pt_BR). Cannot be changed later.'],
+        'actions' => ['create' => 'Create language', 'submit' => 'Create language', 'save' => 'Save language'],
+        'notifications' => ['created' => 'Language created', 'saved' => 'Language saved'],
         'fields' => [
             'code' => 'Language code',
             'name' => 'Name',

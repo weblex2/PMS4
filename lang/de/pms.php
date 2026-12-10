@@ -2,6 +2,8 @@
 
 return [
     'nav' => [
+        'languages' => 'Sprachen',
+        'translations' => 'Übersetzungen',
         'number_sequences' => 'Nummernkreise',
         'room_types' => 'Zimmertypen',
         'rooms' => 'Zimmer',
@@ -48,6 +50,10 @@ return [
     'meta' => [
         'title' => ':page – PMS',
         'page' => [
+            'languages' => 'Sprachen',
+            'language_create' => 'Sprache anlegen',
+            'language_edit' => 'Sprache bearbeiten',
+            'translations' => 'Übersetzungen',
             'number_sequences' => 'Nummernkreise',
             'number_sequence_create' => 'Nummernkreis anlegen',
             'number_sequence_edit' => 'Nummernkreis bearbeiten',
@@ -791,6 +797,11 @@ return [
         ],
     ],
     'languages' => [
+        'model' => 'Sprache',
+        'plural' => 'Sprachen',
+        'helpers' => ['code' => 'Zwei Kleinbuchstaben, optional Region (z. B. fr, pt_BR). Lässt sich später nicht ändern.'],
+        'actions' => ['create' => 'Sprache anlegen', 'submit' => 'Sprache anlegen', 'save' => 'Sprache speichern'],
+        'notifications' => ['created' => 'Sprache angelegt', 'saved' => 'Sprache gespeichert'],
         'fields' => [
             'code' => 'Sprachcode',
             'name' => 'Name',
