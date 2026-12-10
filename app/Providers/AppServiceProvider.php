@@ -6,6 +6,8 @@ use App\Http\Middleware\ResolveApiHouse;
 use App\Models\House;
 use App\Observers\HouseObserver;
 use App\Support\CurrentHouse;
+use App\Support\I18n\DatabaseOverlayLoader;
+use App\Support\I18n\TranslationOverrides;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\Operation;
 use Dedoc\Scramble\Support\Generator\Parameter;
@@ -13,6 +15,7 @@ use Dedoc\Scramble\Support\Generator\Schema;
 use Dedoc\Scramble\Support\Generator\Types\IntegerType;
 use Dedoc\Scramble\Support\RouteInfo;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -26,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(CurrentHouse::class, fn () => new CurrentHouse());
+
+        // DB-Overrides über den Sprachdateien (I18N-03), Dateien bleiben Fallback.
+        $this->app->singleton(TranslationOverrides::class);
+        $this->app->extend('translation.loader', fn (Loader $inner, $app) => new DatabaseOverlayLoader($inner, $app->make(TranslationOverrides::class)));
     }
 
     /**
