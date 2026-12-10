@@ -774,4 +774,20 @@ return [
         'actions' => ['create' => 'Nummernkreis anlegen', 'submit' => 'Anlegen', 'save' => 'Nummernkreis speichern', 'delete' => 'Löschen'],
         'notifications' => ['created' => 'Nummernkreis angelegt', 'saved' => 'Nummernkreis gespeichert', 'deleted' => 'Nummernkreis gelöscht'],
     ],
+    'translations' => [
+        'fields' => [
+            'namespace' => 'Bereich',
+            'group' => 'Gruppe',
+            'key' => 'Schlüssel',
+            'locale' => 'Sprache',
+            'value' => 'Text',
+        ],
+        'errors' => [
+            'unknown_key' => 'Diesen Schlüssel gibt es in den Sprachdateien nicht.',
+            'placeholders' => 'Der Text muss genau diese Platzhalter enthalten: :placeholders.',
+            'no_placeholders' => 'Der Text darf keine Platzhalter (z. B. :example) enthalten.',
+            'html' => 'HTML ist nicht erlaubt. Bitte nur Text eingeben.',
+            'plural' => 'Der Text muss :count durch „|“ getrennte Teile haben wie das Original.',
+        ],
+    ],
 ];

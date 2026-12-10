@@ -774,4 +774,20 @@ return [
         'actions' => ['create' => 'Create number range', 'submit' => 'Create', 'save' => 'Save number range', 'delete' => 'Delete'],
         'notifications' => ['created' => 'Number range created', 'saved' => 'Number range saved', 'deleted' => 'Number range deleted'],
     ],
+    'translations' => [
+        'fields' => [
+            'namespace' => 'Namespace',
+            'group' => 'Group',
+            'key' => 'Key',
+            'locale' => 'Language',
+            'value' => 'Text',
+        ],
+        'errors' => [
+            'unknown_key' => 'This key does not exist in the language files.',
+            'placeholders' => 'The text must contain exactly these placeholders: :placeholders.',
+            'no_placeholders' => 'The text must not contain placeholders (e.g. :example).',
+            'html' => 'HTML is not allowed. Please enter plain text.',
+            'plural' => 'The text must have :count parts separated by "|" like the original.',
+        ],
+    ],
 ];
