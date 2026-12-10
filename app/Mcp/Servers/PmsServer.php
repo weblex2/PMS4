@@ -7,6 +7,11 @@ use App\Mcp\Tools\Houses\GetHouse;
 use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\I18n\ListLanguages;
+use App\Mcp\Tools\I18n\ListTranslations;
+use App\Mcp\Tools\I18n\ResetTranslation;
+use App\Mcp\Tools\I18n\SaveLanguage;
+use App\Mcp\Tools\I18n\SetTranslation;
 use App\Mcp\Tools\Inventory\AddBed;
 use App\Mcp\Tools\Inventory\DeleteUnitBlock;
 use App\Mcp\Tools\Inventory\ListRooms;
@@ -105,5 +110,10 @@ class PmsServer extends Server
         ListNumberSequences::class,
         SaveNumberSequence::class,
         DeleteNumberSequence::class,
+        ListTranslations::class,
+        SetTranslation::class,
+        ResetTranslation::class,
+        ListLanguages::class,
+        SaveLanguage::class,
     ];
 }
