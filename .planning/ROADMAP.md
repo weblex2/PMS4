@@ -174,10 +174,10 @@ Plans:
 - Vorschlag Claude (in Discuss bestätigen): Dateien bleiben Ausgangsstand, Tabelle überschreibt; neue Schlüssel späterer Phasen kommen automatisch dazu; Suche, Filter "fehlt", Bearbeiten in der Liste; Änderungen im Audit-Log
 **Requirements**: I18N-03, I18N-04, I18N-05
 **Depends on:** Phase 3
-**Plans:** 5 plans
+**Plans:** 1/5 plans executed
 
 Plans:
-- [ ] 03.1-01-PLAN.md — Tabellen languages/translations, Live-Migration mit Dump
+- [x] 03.1-01-PLAN.md — Tabellen languages/translations, Live-Migration mit Dump
 - [ ] 03.1-02-PLAN.md — Loader-Dekorator: DB überschreibt Datei, Cache, Ausfall-Fallback
 - [ ] 03.1-03-PLAN.md — Recht translations.manage (global), Katalog, Actions Übersetzungen/Sprachen
 - [ ] 03.1-04-PLAN.md — Sprachwahl dynamisch, Sprachen-Verwaltung, Seite "Übersetzungen"
