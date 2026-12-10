@@ -790,4 +790,16 @@ return [
             'plural' => 'The text must have :count parts separated by "|" like the original.',
         ],
     ],
+    'languages' => [
+        'fields' => [
+            'code' => 'Language code',
+            'name' => 'Name',
+            'is_active' => 'Active',
+        ],
+        'errors' => [
+            'code_format' => 'Please enter a language code like "fr" or "pt_BR".',
+            'code_fixed' => 'The language code cannot be changed after creation.',
+            'de_required' => 'German is the base language and always stays active.',
+        ],
+    ],
 ];

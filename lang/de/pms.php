@@ -790,4 +790,16 @@ return [
             'plural' => 'Der Text muss :count durch „|“ getrennte Teile haben wie das Original.',
         ],
     ],
+    'languages' => [
+        'fields' => [
+            'code' => 'Sprachcode',
+            'name' => 'Name',
+            'is_active' => 'Aktiv',
+        ],
+        'errors' => [
+            'code_format' => 'Bitte einen Sprachcode wie „fr“ oder „pt_BR“ eingeben.',
+            'code_fixed' => 'Der Sprachcode lässt sich nach dem Anlegen nicht mehr ändern.',
+            'de_required' => 'Deutsch ist die Ausgangssprache und bleibt immer aktiv.',
+        ],
+    ],
 ];

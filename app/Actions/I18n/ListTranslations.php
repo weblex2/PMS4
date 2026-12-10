@@ -2,8 +2,8 @@
 
 namespace App\Actions\I18n;
 
-use App\Models\Language;
 use App\Models\User;
+use App\Support\I18n\Languages;
 use App\Support\I18n\TranslationCatalog;
 use App\Support\Rights\GlobalPermission;
 
@@ -20,7 +20,7 @@ final class ListTranslations
     {
         GlobalPermission::authorize($actor, 'translations.manage');
 
-        $locales = $filters['locales'] ?? $this->activeLocales();
+        $locales = $filters['locales'] ?? Languages::activeCodes();
         $missing = $filters['missing'] ?? null;
         if ($missing !== null && $missing !== '' && ! in_array($missing, $locales, true)) {
             $locales[] = $missing;
@@ -54,11 +54,5 @@ final class ListTranslations
         }
 
         return false;
-    }
-
-    /** @return list<string> */
-    private function activeLocales(): array
-    {
-        return Language::query()->where('is_active', true)->orderBy('code')->pluck('code')->all();
     }
 }
