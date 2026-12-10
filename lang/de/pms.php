@@ -477,6 +477,7 @@ return [
             'audit' => 'Protokoll',
             'masterdata' => 'Stammdaten',
             'units' => 'Zimmer',
+            'translations' => 'Übersetzungen',
         ],
         'users' => [
             'view' => [
@@ -516,6 +517,12 @@ return [
             'block' => [
                 'label' => 'Zimmer sperren',
                 'helper' => 'Sperrt Zimmer und Betten für einen Zeitraum und hebt Sperren auf.',
+            ],
+        ],
+        'translations' => [
+            'manage' => [
+                'label' => 'Übersetzungen pflegen',
+                'helper' => 'Ändert Oberflächentexte und Sprachen. Gilt für die ganze Installation, unabhängig vom Haus.',
             ],
         ],
     ],

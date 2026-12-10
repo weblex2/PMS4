@@ -17,4 +17,7 @@ return [
     'units' => [
         'units.block',
     ],
+    'translations' => [
+        'translations.manage',
+    ],
 ];

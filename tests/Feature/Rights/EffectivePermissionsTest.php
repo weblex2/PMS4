@@ -165,5 +165,6 @@ it('explains every catalog key', function () {
         'masterdata.view' => ['effect' => null, 'roles' => [], 'allowed' => false],
         'masterdata.manage' => ['effect' => null, 'roles' => [], 'allowed' => false],
         'units.block' => ['effect' => null, 'roles' => [], 'allowed' => false],
+        'translations.manage' => ['effect' => null, 'roles' => [], 'allowed' => false],
     ]);
 });

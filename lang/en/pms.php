@@ -477,6 +477,7 @@ return [
             'audit' => 'Audit log',
             'masterdata' => 'Master data',
             'units' => 'Rooms',
+            'translations' => 'Translations',
         ],
         'users' => [
             'view' => [
@@ -516,6 +517,12 @@ return [
             'block' => [
                 'label' => 'Block rooms',
                 'helper' => 'Blocks rooms and beds for a period and lifts blocks.',
+            ],
+        ],
+        'translations' => [
+            'manage' => [
+                'label' => 'Manage translations',
+                'helper' => 'Changes interface texts and languages. Applies to the whole installation, regardless of the house.',
             ],
         ],
     ],
