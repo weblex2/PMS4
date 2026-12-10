@@ -42,6 +42,7 @@ Pro Haus pflegbar: Zimmertypen, Zimmer, buchbare Units, Sperren, Steuersätze, V
 - **D-21:** Sperrzeitraum wie bei Buchungen: "10. bis 12." = Nächte 10 und 11, am 12. wieder frei
 - **D-22:** Artikelgruppen als pflegbare Liste; Mengeneinheit als feste Auswahl
 - **D-23:** Neue Steuerwerte mit "gültig ab" in der Vergangenheit sind erlaubt (Nachträge); bestehende Rechnungen ändern sich nicht
+- **D-24:** Steuerwerte (auch mit "gültig ab" in der Vergangenheit) sind änderbar und löschbar, solange damit nichts abgerechnet ist; der einzige Wert eines Satzes bleibt unlöschbar. Bis es Rechnungen gibt (Phase 10), gilt "nicht abgerechnet" immer; Phase 10 muss die Sperre ab Verwendung ergänzen (Alex 10.12.2026)
 
 ### Weiterhin gültig
 - Nach dem Speichern zurück zur Übersicht (Wunsch Alex 08.12.)

@@ -21,6 +21,12 @@ Inhaber/Entscheider: Alex. Sprache mit Alex: Deutsch, kurz; Details in Dateien.
 - Fachdaten (units, Preise, Reservierungen, Gäste, Rechnungen, Audit-Log) liegen in der Haus-DB, Migrationen in `database/migrations/house`.
 - Hotel- und Hostel-Zimmer/Betten einheitlich als `units`.
 
+## Haus-Muster (seit Phase 3)
+- Actions auf Haus-Daten prüfen Haus und Recht über `HouseGate`.
+- Jede Filament-Page und jeder RelationManager mit Haus-Daten nutzt `BoundToHouse` (ein alter Tab darf nach Hauswechsel nicht ins neue Haus schreiben).
+- `tests/Concurrency` läuft mit echten Commits (`migrate:fresh`, nur `pms_test`).
+- Nach dem Speichern zurück zur Übersicht. Jede Funktion auch als REST-Endpunkt und MCP-Tool (`.planning/API-MCP-KONVENTION.md`).
+
 ## Tests – harte Regeln
 - Nur gegen `pms_test` (MariaDB, nie SQLite, nie `pms`). Haus-Test-DBs: Präfix `pms_test_house_` (in `phpunit.xml`).
 - Cleanup-Helper in `tests/Pest.php` löscht nach jedem Test alle `pms_test_house_*`; bricht ab, wenn Präfix nicht mit `pms_test_` beginnt.
