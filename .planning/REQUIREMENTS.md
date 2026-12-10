@@ -34,7 +34,7 @@ Requirements für den MVP. Jedes ist genau einer Phase zugeordnet.
 - [x] **I18N-02**: Sprache wird pro Benutzer gespeichert (`users.locale`, Default `de`) und im Profil gewählt (D-R10)
 - [x] **I18N-03**: Oberflächentexte (lang-Gruppen + Filament-Overrides) werden zusätzlich aus der zentralen Tabelle `translations` gelesen (DB überschreibt Datei, Dateien bleiben Fallback, auch bei DB-Ausfall) und auf der Seite "Übersetzungen" gepflegt (Suche, Filter "fehlt", Bearbeiten in der Liste, Zurücksetzen, Audit) (Phase 03.1)
 - [x] **I18N-04**: Neue Sprachen sind in der Oberfläche anlegbar; fehlende Texte fallen auf Deutsch zurück; aktive Sprachen sind im Profil wählbar (Phase 03.1, D-02)
-- [ ] **I18N-05**: Recht "Übersetzungen pflegen" (`translations.manage`), an Rollen vergebbar, gilt installationsweit (Recht in irgendeinem Haus oder Admin); Funktionen auch per REST und MCP (Phase 03.1, D-03)
+- [x] **I18N-05**: Recht "Übersetzungen pflegen" (`translations.manage`), an Rollen vergebbar, gilt installationsweit (Recht in irgendeinem Haus oder Admin); Funktionen auch per REST und MCP (Phase 03.1, D-03)
 
 ### Authentifizierung und Rollen
 
@@ -264,7 +264,7 @@ Zurückgestellt, nicht in der aktuellen Roadmap.
 | I18N-02 | Phase 1 | Complete |
 | I18N-03 | Phase 03.1 | Complete |
 | I18N-04 | Phase 03.1 | Complete |
-| I18N-05 | Phase 03.1 | Pending |
+| I18N-05 | Phase 03.1 | Complete |
 | AUTH-05 | Phase 01.1 | Complete |
 | AUTH-06 | Phase 01.1 | Complete |
 | MD-01 | Phase 3 | Complete |

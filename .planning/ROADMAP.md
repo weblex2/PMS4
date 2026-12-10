@@ -16,6 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Fundament** - Auth, Rollen, Filament-Panel, Mehrsprachigkeit DE/EN, Audit-Log, Häuser mit eigener DB, Pest-Basis (completed 2026-12-07)
 - [x] **Phase 2: API & MCP-Grundlage** - Sanctum-Token, REST-API `/api/v1`, OpenAPI-Doku, MCP-Server, Audit und Rate-Limit für API/MCP
 - [x] **Phase 3: Stammdaten & Inventar** - Zimmertypen, Zimmer, Betten/Units, Sperren, Steuersätze, Verpflegungsarten, Gästekategorien, Artikelstamm, Nummernkreise (completed 2026-12-10)
+- [x] **Phase 03.1: Übersetzungen pflegbar (INSERTED)** - Oberflächentexte aus Tabelle, Seite Übersetzungen, Sprachen anlegbar, Recht translations.manage, REST/MCP (completed 2026-12-10)
 - [ ] **Phase 4: Preise & Artikel** - Artikelmodell (Preis/Steuersatz/Konto), Ratenpläne, Saisons, Extras, City-Tax-Regel, automatische Preisberechnung
 - [ ] **Phase 5: Reservierungen & Gäste** - Gästestamm (per Haus oder firmenweit) mit Blacklist, Reservierung, Verfügbarkeit ohne Überbuchung, Bettzuweisung, Gruppen + Rooming-List
 - [ ] **Phase 6: Gruppen-Zimmerbelegung** - Automatische Verteilung von Gruppen/Schulklassen auf Zimmer und Betten, manuell korrigierbar
@@ -174,14 +175,14 @@ Plans:
 - Vorschlag Claude (in Discuss bestätigen): Dateien bleiben Ausgangsstand, Tabelle überschreibt; neue Schlüssel späterer Phasen kommen automatisch dazu; Suche, Filter "fehlt", Bearbeiten in der Liste; Änderungen im Audit-Log
 **Requirements**: I18N-03, I18N-04, I18N-05
 **Depends on:** Phase 3
-**Plans:** 4/5 plans executed
+**Plans:** 5/5 plans complete
 
 Plans:
 - [x] 03.1-01-PLAN.md — Tabellen languages/translations, Live-Migration mit Dump
 - [x] 03.1-02-PLAN.md — Loader-Dekorator: DB überschreibt Datei, Cache, Ausfall-Fallback
 - [x] 03.1-03-PLAN.md — Recht translations.manage (global), Katalog, Actions Übersetzungen/Sprachen
 - [x] 03.1-04-PLAN.md — Sprachwahl dynamisch, Sprachen-Verwaltung, Seite "Übersetzungen"
-- [ ] 03.1-05-PLAN.md — REST/MCP + Parität, Gesamtprüfung, Abnahme Alex
+- [x] 03.1-05-PLAN.md — REST/MCP + Parität, Gesamtprüfung, Abnahme Alex
 
 ### Phase 4: Preise & Artikel
 
@@ -327,6 +328,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 1. Fundament | 20/20 | Complete    | 2026-12-07 |
 | 2. API & MCP-Grundlage | 9/9 | Complete | 2026-12-08 |
 | 3. Stammdaten & Inventar | 13/13 | Complete   | 2026-12-10 |
+| 03.1 Übersetzungen pflegbar | 5/5 | Complete | 2026-12-10 |
 | 4. Preise & Artikel | 0/TBD | Not started | - |
 | 5. Reservierungen & Gäste | 0/TBD | Not started | - |
 | 6. Gruppen-Zimmerbelegung | 0/TBD | Not started | - |
