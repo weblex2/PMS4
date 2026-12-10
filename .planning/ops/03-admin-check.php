@@ -60,6 +60,12 @@ try {
     foreach ($masterData as $page) {
         $paths[] = "/admin/{$page}";
     }
+    // Globale Seiten aus Phase 03.1 (nicht hausgebunden).
+    foreach (['translations', 'languages'] as $page) {
+        if ($uris->contains("admin/{$page}")) {
+            $paths[] = "/admin/{$page}";
+        }
+    }
 
     foreach ($admins as $admin) {
         $houses = app(AccessibleHouses::class)->forUser($admin)->count();
