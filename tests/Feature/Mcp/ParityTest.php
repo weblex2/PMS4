@@ -6,6 +6,11 @@ use App\Mcp\Tools\Houses\GetHouse;
 use App\Mcp\Tools\Houses\ListHouses;
 use App\Mcp\Tools\Houses\SetHouseActive;
 use App\Mcp\Tools\Houses\UpdateHouse;
+use App\Mcp\Tools\I18n\ListLanguages;
+use App\Mcp\Tools\I18n\ListTranslations;
+use App\Mcp\Tools\I18n\ResetTranslation;
+use App\Mcp\Tools\I18n\SaveLanguage;
+use App\Mcp\Tools\I18n\SetTranslation;
 use App\Mcp\Tools\Inventory\AddBed;
 use App\Mcp\Tools\Inventory\DeleteUnitBlock;
 use App\Mcp\Tools\Inventory\ListRooms;
@@ -103,6 +108,13 @@ const PARITY = [
     'POST number-sequences' => SaveNumberSequence::class,
     'PATCH number-sequences/{id}' => SaveNumberSequence::class,
     'DELETE number-sequences/{id}' => DeleteNumberSequence::class,
+    // Schlüssel stehen im Body (Gruppen mit "/", Schlüssel mit Punkten).
+    'GET translations' => ListTranslations::class,
+    'PUT translations' => SetTranslation::class,
+    'POST translations/reset' => ResetTranslation::class,
+    'GET languages' => ListLanguages::class,
+    'POST languages' => SaveLanguage::class,
+    'PATCH languages/{id}' => SaveLanguage::class,
 ];
 
 function registeredTools(): array
