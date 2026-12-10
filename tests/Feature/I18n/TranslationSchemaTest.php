@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Language;
+use App\Models\Translation;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -46,4 +48,33 @@ it('fits the longest file key into the key column', function () {
         ->max();
 
     expect($longest)->toBeLessThanOrEqual(191);
+});
+
+function translationAudits(string $type)
+{
+    return DB::table('audits')->where('auditable_type', $type)->orderBy('id');
+}
+
+it('audits translation create, update and delete centrally', function () {
+    $t = Translation::create(['group' => 'pms', 'key' => 'nav.houses', 'locale' => 'de', 'value' => 'Häuser']);
+    $t->update(['value' => 'Objekte']);
+    $t->delete();
+
+    $rows = translationAudits(Translation::class)->where('auditable_id', $t->id)->get();
+
+    expect($rows->pluck('event')->all())->toBe(['created', 'updated', 'deleted'])
+        ->and(json_decode($rows[1]->old_values, true))->toBe(['value' => 'Häuser'])
+        ->and(json_decode($rows[1]->new_values, true))->toBe(['value' => 'Objekte'])
+        ->and(json_decode($rows[2]->old_values, true)['key'])->toBe('nav.houses');
+});
+
+it('audits language changes centrally', function () {
+    $en = Language::where('code', 'en')->firstOrFail();
+    $en->update(['is_active' => false]);
+
+    $row = translationAudits(Language::class)->where('event', 'updated')->first();
+
+    expect($en->fresh()->is_active)->toBeFalse()
+        ->and(json_decode($row->old_values, true))->toBe(['is_active' => true])
+        ->and(json_decode($row->new_values, true))->toBe(['is_active' => false]);
 });
